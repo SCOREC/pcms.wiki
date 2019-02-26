@@ -32,4 +32,9 @@ This has a few small calls to the `coupling_module` mostly. It doesn't look like
 # XGC1 
 This seems to have the bulk of the mathematical transforms to initialize the `coupling_module` and code to actually transmit field data. This is what we need to look at most.
 
+`es_main.f90` doesn't do any coupling initialization, though it calls setup where that is probably handled. However in the particle push (RK2) loop the `coupling_core_edge` module is used (under specific circumstances (`.not. (sml_special == 1 .or. sml_special == 4)`) to send a field, receive a field, and process that field (all through `cce` module functions). It looks like only the first process on each plane is involved in the core-coupling field communication (`sml_plane_mype .eq. 0`).
+
+> We want to allow usage of our library in the same fashion for the simplest case (send field, receive field, process field, possibly rolling in the process operation to the receive operation if we decide to do that) Although to be most general we may want to break the operation down further, such as pre-process field -> send field -> receive field -> post-process field. 
+
 ## coupling_core_edge module
+
