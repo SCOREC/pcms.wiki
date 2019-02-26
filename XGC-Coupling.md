@@ -5,4 +5,4 @@ XGC_Core has the `coupling_module` which is used to store and communicate the co
 
 XCGA has a few small calls to the `coupling_module` mostly. It doesn't look like this actually supports coupling, but we should know exactly what is going on.
 
-XGC1 seems to have the bulk of the mathematical transforms to initialize the coupling module, and code to actually transmit field data. This is what we need to look at most.
+XGC1 seems to have the bulk of the mathematical transforms to initialize the `coupling_module` and code to actually transmit field data. This is what we need to look at most.
