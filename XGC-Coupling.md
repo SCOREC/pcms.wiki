@@ -46,3 +46,8 @@ At the end of the simulation (`istep .eq. final_istep-1`), `es_main` will also w
 
 ## Usage of `coupling_core_edge` module (`cce`)
 
+`charge.f90` uses `cce` in the `chargei` function, which 'obtains charge density from gyro-centered particles'. On the first time through it calls `init_coupling` (seems like a duplicate since this is also called in setup..., but the namelist params aren't set here so this call should happen first?). 
+
+If coupling is active, the `chargei` calls `set_boundary2_values`, after which is makes calls to the `cce` module to `_send_density`, `_receive_density` and `_process_density`, this is followed by a few mpi calls to allreduce and broadcast the results of the coupling operation, since only the first process on each plane makes the coupling call (again). 
+
+Finally a call is made to `convert_grid_2_001d`, this might be the conversion function we need to look at most.
