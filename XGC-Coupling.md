@@ -30,6 +30,8 @@ real(8), allocatable :: turb_pot0(:,:,:)
 
 ## `convert_grid_2_001d`
 
+This function seems to be used to compute the linear interpolation (in y) portion of the G2X coupling procedure.
+
 There are two versions of this function, the old version is only enabled when the `OLD_CONVERT_GRID` preprocessor symbol is defined. The new version is simpler but requires that we look at the construction of a matrix as the entire function is a matrix transpose and multiply followed by a normalization. The matrix is `grid%cnv_2d_00`, the input vector is `v2d` and is of size `grid%nnode` (number of nodes in the grid, this is verified at some point to be the same as the number of grid points in GENE), the output vector is `v1d` and is of size `grid%npsi00` or `grid%npsi_surface` (depending on another preprocessor symbol: `CONVERT_GRID2`). The matrix is initialized and the nonzeros are set in `search.f90::convert_grid_init`. 
 
 ### Matrix `grid_class%cnv_2d_00`
