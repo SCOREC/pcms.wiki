@@ -50,10 +50,18 @@ At the end of the simulation (`istep .eq. final_istep-1`), `es_main` will also w
 
 If coupling is active, the `chargei` calls `set_boundary2_values`, after which is makes calls to the `cce` module to `_send_density`, `_receive_density` and `_process_density`, this is followed by a few mpi calls to allreduce and broadcast the results of the coupling operation, since only the first process on each plane makes the coupling call (again). 
 
-Finally a call is made to `convert_grid_2_001d`, this might be the conversion function we need to look at most.
+Finally a call is made to `convert_grid_2_001d`, this function appears to facilitate one of the three steps of the field/coordinate conversion process. 
 
 ## `convert_grid_2_001d`
 
-There are two versions of this function, the old version is only enabled when the `OLD_CONVERT_GRID` preprocessor symbol is defined. The new version is simpler but requires that we look at the construction of a matrix as the entire function is a matrix transpose and multiply followed by a normalization. The matrix is `grid%cnv_2d_00`, the input vector is `v2d` and is of size `grid%nnode` (number of nodes in the grid), the output vector is `v1d` and is of size `grid%npsi00` or `grid%npsi_surface` (depending on another preprocessor symbol: `CONVERT_GRID2`). The matrix is initialized and the nonzeros are set in `search.f90::convert_grid_init`. 
+There are two versions of this function, the old version is only enabled when the `OLD_CONVERT_GRID` preprocessor symbol is defined. The new version is simpler but requires that we look at the construction of a matrix as the entire function is a matrix transpose and multiply followed by a normalization. The matrix is `grid%cnv_2d_00`, the input vector is `v2d` and is of size `grid%nnode` (number of nodes in the grid, this is verified at some point to be the same as the number of grid points in GENE), the output vector is `v1d` and is of size `grid%npsi00` or `grid%npsi_surface` (depending on another preprocessor symbol: `CONVERT_GRID2`). The matrix is initialized and the nonzeros are set in `search.f90::convert_grid_init`. 
+
+### Matrix `grid_class%cnv_2d_00`
+
+As discussed above this matrix is used to convert the grid 
+
+## `convert_001d_2_grid`
+
+### Matrix `grid_class
 
 
