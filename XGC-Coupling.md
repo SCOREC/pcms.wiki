@@ -1,4 +1,4 @@
-![Coupling Diagram](https://github.com/wrtobin/wdmapp_coupling/blob/master/doc/gene-xgc-coupling-phases.png)
+![XGC Coupling Phases](https://github.com/wrtobin/wdmapp_coupling/blob/master/doc/coupling-phases-xgc-highlight.png?raw=true)
 
 The XGC project is broken into three pieces: XGC_core, XGC1, and XGCA. Each of these libraries has some coupling functionality:
 
