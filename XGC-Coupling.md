@@ -40,7 +40,7 @@ As discussed above this matrix is used to convert the
 
 ## `convert_001d_2_grid`
 
-### Matrix `grid_class
+### Matrix `grid_class%cnv_00_2d`
 
 # XCGA 
 This has a few small calls to the `coupling_module` mostly. It doesn't look like this actually supports coupling yet, but we should know exactly what is going on.
