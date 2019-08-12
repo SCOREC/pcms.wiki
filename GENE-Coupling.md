@@ -2,7 +2,7 @@
 
 The gene repo at https://gitta.rzg.mpg.de/GENE/ has many access issues, though we need to commit the code back to the ecp_experimental branch because there are several code modifications required to make the code work at all, since that state of the code we were given wasn't actually functional.
 
-This environment variable determines which makefiles/${MACHINE}/${MACHINE}.mk file is copied to bin/${MACHINE}.mk and used for the build.
+This environment variable determines which `makefiles/${MACHINE}/${MACHINE}.mk` file is copied to `bin/${MACHINE}.mk` and used for the build.
 ```
 export MACHINE=scorec
 ```
