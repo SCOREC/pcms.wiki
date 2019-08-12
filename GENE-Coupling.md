@@ -17,7 +17,7 @@ Additionally a patch is required to get the current in-development state of the 
 
 ### Building GENE on NERSC CORI
 
-Building the code using the `cori_ecp.mk` file on Cori is in-progress, but there are currently Fortran standard issues between Cori and RHEL7 that are causing the build to fail, plus a know issue after the Cori upgrade with the `adios_config` utility that is causing the linkage to fail due to libzfp not being installed/located correctly.
+Building the code using the `cori_ecp.mk` file on Cori is in-progress, an issue with `adios_config` supplying incorrect flags for the final linkage is holding this up and a support ticket to NERSC is in for the issue.
 
 ![GENE Coupling Phases](https://github.com/wrtobin/wdmapp_coupling/blob/master/doc/coupling-phases-gene-highlight.png?raw=true)
 
