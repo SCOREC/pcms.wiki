@@ -1,5 +1,4 @@
-### Build notes for GENE
-
+### Building GENE on SCOREC RHEL7
 The gene repo at https://gitta.rzg.mpg.de/GENE/ has many access issues, though we need to commit the code back to the ecp_experimental branch because there are several code modifications required to make the code work at all, since that state of the code we were given wasn't actually functional.
 
 This environment variable determines which `makefiles/${MACHINE}/${MACHINE}.mk` file is copied to `bin/${MACHINE}.mk` and used for the build.
@@ -15,6 +14,8 @@ module load hdf5/1.8.21-ftn-nqg53a4
 The correct directory is hard-coded in the `scorec.mk` file, but this is important to remember, switching to 1.10 will break the code.
 
 Additionally a patch is required to get the current in-development state of the code as push/pulling to the upstream repo, even with SSH enabled, hasn't worked since we initially checked out the code.
+
+### Building on NERSC CORI
 
 Building the code using the `cori_ecp.mk` file on Cori is in-progress, but there are currently Fortran standard issues between Cori and RHEL7 that are causing the build to fail, plus a know issue after the Cori upgrade with the `adios_config` utility that is causing the linkage to fail due to libzfp not being installed/located correctly.
 
