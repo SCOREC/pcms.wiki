@@ -15,7 +15,7 @@ The correct directory is hard-coded in the `scorec.mk` file, but this is importa
 
 Additionally a patch is required to get the current in-development state of the code as push/pulling to the upstream repo, even with SSH enabled, hasn't worked since we initially checked out the code.
 
-### Building on NERSC CORI
+### Building GENE on NERSC CORI
 
 Building the code using the `cori_ecp.mk` file on Cori is in-progress, but there are currently Fortran standard issues between Cori and RHEL7 that are causing the build to fail, plus a know issue after the Cori upgrade with the `adios_config` utility that is causing the linkage to fail due to libzfp not being installed/located correctly.
 
