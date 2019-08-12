@@ -6,17 +6,17 @@ This environment variable determines which `makefiles/${MACHINE}/${MACHINE}.mk` 
 ```
 export MACHINE=scorec
 ```
-The makefiles/scorec/scorec.mk file should build the code using all the correct options and spack-installed dependencies to get the code built on RHEL7 with the coupling operations activated. This file should be included in the gene-patch.
+The `makefiles/scorec/scorec.mk` file should build the code using all the correct options and spack-installed dependencies to get the code built on RHEL7 with the coupling operations activated. This file should be included in the gene-patch.
 
 This must be built with an HDF5_parallel +fortran prior to 1.10, I've installed 1.8.21+parallel+fortran with spack which is working so far. 
 ```
 module load hdf5/1.8.21-ftn-nqg53a4
 ```
-The correct directory is hard-coded in the scorec.mk file, but this is important to remember, switching to 1.10 will break the code.
+The correct directory is hard-coded in the `scorec.mk` file, but this is important to remember, switching to 1.10 will break the code.
 
 Additionally a patch is required to get the current in-development state of the code as push/pulling to the upstream repo, even with SSH enabled, hasn't worked since we initially checked out the code.
 
-Building the code using the cori_ecp.mk file on Cori is in-progress, but there are currently Fortran standard issues between Cori and RHEL7 that are causing the build to fail, plus a know issue after the Cori upgrade with the adios_config utility that is causing the linkage to fail due to libzfp and libbzip2 not being installed/located correctly.
+Building the code using the `cori_ecp.mk` file on Cori is in-progress, but there are currently Fortran standard issues between Cori and RHEL7 that are causing the build to fail, plus a know issue after the Cori upgrade with the `adios_config` utility that is causing the linkage to fail due to libzfp not being installed/located correctly.
 
 ![GENE Coupling Phases](https://github.com/wrtobin/wdmapp_coupling/blob/master/doc/coupling-phases-gene-highlight.png?raw=true)
 
