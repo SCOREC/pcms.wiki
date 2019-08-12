@@ -1,11 +1,13 @@
-### Build notes for XGC
+### Building XGC on SCOREC RHEL7
 
 ```
 module load adios
 module load netcdf
+
+git clone git@github.com:SCOREC/WDM_XGC.git xgc
 ```
 
-The makefile and defs.mk makefiles for this project have been directly modified to get things building on the SCOREC RHEL7 systems with the coupling operations activated. Since this is a defunct, specific commit of the XGC-Devel repo, the intent is to get the coupling tested and stable and then to update/fix whatever is necessary in the main XGC-Devel repo to get the coupling working with that repo, and delete this repo at that time.
+The `makefile` and `defs.mk` makefiles for this project have been directly modified to get things building on the SCOREC RHEL7 systems with the coupling operations activated. Since this is a defunct, specific commit of the XGC-Devel repo, the intent is to get the coupling tested and stable and then to update/fix whatever is necessary in the main XGC-Devel repo to get the coupling working with that repo, and delete this repo at that time.
 
 This requires petsc-3.7.7, built with the following options: 
 ```
