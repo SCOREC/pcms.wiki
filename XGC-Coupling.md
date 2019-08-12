@@ -20,6 +20,10 @@ The version present in the repo currently only supports using the internal coupl
 
 There is support for building this with HDF5, but it shouldn't be required for the coupling.
 
+### Building XGC on Cori
+
+
+### XGC Coupling Operations
 
 ![XGC Coupling Phases](https://github.com/wrtobin/wdmapp_coupling/blob/master/doc/coupling-phases-xgc-highlight.png?raw=true)
 
