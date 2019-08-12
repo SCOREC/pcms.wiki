@@ -1,3 +1,25 @@
+### Build notes for XGC
+
+```
+module load adios
+module load netcdf
+```
+
+The makefile and defs.mk makefiles for this project have been directly modified to get things building on the SCOREC RHEL7 systems with the coupling operations activated. Since this is a defunct, specific commit of the XGC-Devel repo, the intent is to get the coupling tested and stable and then to update/fix whatever is necessary in the main XGC-Devel repo to get the coupling working with that repo, and delete this repo at that time.
+
+This requires petsc-3.7.7, built with the following options: 
+```
+./configure PETSC-AVOID-MPIF-H=1 --prefix=${INSTALL_PREFIX} --download-parmetis --download-metis --download-superlu_dist --with-mpi-dir=${MPICH_ROOT} --download-fblaslapack
+```
+
+Further it requires installs of camtimers and pspline which are available in the XGC-Devel repository, and should have initial support for being built with the ongoing deployment of CMake for that project which should be the most direct way to build them at the moment. 
+
+The version present in the repo currently only supports using the internal coupling module, we need to do some work to allow switching between the internal coupling module and our version of that module in development in the wdmapp_coupling repository, but that may be better left for the switch over to XGC-Devel rather than building a robust capability in the repo intended to be destroyed.
+
+
+There is support for building this with HDF5, but it shouldn't be required for the coupling.
+
+
 ![XGC Coupling Phases](https://github.com/wrtobin/wdmapp_coupling/blob/master/doc/coupling-phases-xgc-highlight.png?raw=true)
 
 The XGC project is broken into three pieces: XGC_core, XGC1, and XGCA. Each of these libraries has some coupling functionality:
