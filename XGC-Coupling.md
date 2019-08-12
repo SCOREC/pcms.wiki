@@ -20,7 +20,7 @@ The version present in the repo currently only supports using the internal coupl
 
 There is support for building this with HDF5, but it shouldn't be required for the coupling.
 
-### Building XGC on Cori
+### Building XGC on NERSC CORI
 
 In-progress
 
