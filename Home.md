@@ -7,6 +7,8 @@
 
 ## Component Codes:
 
+Build instructions for each code on the SCOREC RHEL7 and NERSC CORI systems are in the links below.
+
 [[XGC Coupling]]
 
 [[GENE Coupling]]
