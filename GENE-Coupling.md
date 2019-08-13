@@ -17,6 +17,14 @@ Additionally a patch is required to get the current in-development state of the 
 
 ### Building GENE on NERSC CORI
 
+After cloning the repo:
+```
+export MACHINE=cori_ecp
+mkdir makefiles/cori_ecp
+cp makefiles/cori/cori_ecp.mk makefiles/cori_ecp/
+make
+```
+
 Building the code using the `cori_ecp.mk` file on Cori is in-progress, an issue with `adios_config` supplying incorrect flags for the final linkage is holding this up and a support ticket to NERSC is in for the issue.
 
 ![GENE Coupling Phases](https://github.com/wrtobin/wdmapp_coupling/blob/master/doc/coupling-phases-gene-highlight.png?raw=true)
