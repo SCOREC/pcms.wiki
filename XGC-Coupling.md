@@ -1,6 +1,7 @@
 ### Building XGC on SCOREC RHEL7
 
 ```
+module load gcc/7.3.0-bt47fwr  mpich/3.3-diz4f6i
 module load adios
 module load netcdf
 
