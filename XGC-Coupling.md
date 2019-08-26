@@ -11,14 +11,18 @@ make
 executable "xgc_es_coupling" is generated
 ```
 
-The `makefile` and `defs.mk` makefiles for this project have been directly modified to get things building on the SCOREC RHEL7 systems with the coupling operations activated. Since this is a defunct, specific commit of the XGC-Devel repo, the intent is to get the coupling tested and stable and then to update/fix whatever is necessary in the main XGC-Devel repo to get the coupling working with that repo, and delete the SCOREC/WDM_XGC repo at that time.
+The `Makefile` and `defs.mk` makefiles for this project have been directly modified to get things building on the SCOREC RHEL7 systems with the coupling operations activated. Since this is a defunct, specific commit of the XGC-Devel repo, the intent is to get the coupling tested and stable and then to update/fix whatever is necessary in the main XGC-Devel repo to get the coupling working with that repo, and delete the SCOREC/WDM_XGC repo at that time.
 
 This requires petsc-3.7.7, built with the following options: 
 ```
 ./configure PETSC-AVOID-MPIF-H=1 --prefix=${INSTALL_PREFIX} --download-parmetis --download-metis --download-superlu_dist --with-mpi-dir=${MPICH_ROOT} --download-fblaslapack
 ```
 
+Petsc 3.7.7 is currently installed in /lore/wtobin/dev/wdm/petsc/3.7.7/real-32 and /users/adesoa/dev/petsc/3.7.7
+
 Further it requires installs of `camtimers` and `pspline` which are available in the XGC-Devel repository, and should have initial support for being built with the ongoing deployment of CMake for that project which should be the most direct way to build them at the moment. 
+
+`camtimers` and `pspline` are currently installed in /users/adesoa/dev/XGCM/xgc_scorec/scripts/XGC1/.
 
 The version present in the repo currently only supports using the internal coupling module, we need to do some work to allow switching between the internal coupling module and our version of the coupling in this repository, but that may be better left for the switch over to XGC-Devel rather than building a robust capability in the repo intended to be destroyed.
 
