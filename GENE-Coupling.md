@@ -5,16 +5,21 @@ Given our current issues with committing to the upstream GENE repo, we're retain
 ### Building GENE on SCOREC RHEL7
 The gene repo at https://gitta.rzg.mpg.de/GENE/ has many access issues, though we need to commit the code back to the ecp_experimental branch because there are several code modifications required to make the code work at all, since that state of the code we were given wasn't actually functional.
 
-This environment variable determines which `makefiles/${MACHINE}/${MACHINE}.mk` file is copied to `bin/${MACHINE}.mk` and used for the build.
-```
-export MACHINE=scorec
-```
+If you cannot access to gene repo, please cp /lore/wtobin/dev/wdm/gene-scorec.tar.gz
+
+The environment variable 'MACHIINE' determines which `makefiles/${MACHINE}/${MACHINE}.mk` file is copied to `bin/${MACHINE}.mk` and used for the build.
+
 The `makefiles/scorec/scorec.mk` file should build the code using all the correct options and spack-installed dependencies to get the code built on RHEL7 with the coupling operations activated. This file should be included in the gene-patch.
 
-This must be built with an HDF5_parallel +fortran prior to 1.10, I've installed 1.8.21+parallel+fortran with spack which is working so far. 
+This must be built with an HDF5_parallel +fortran prior to 1.10. The HDF5 1.8.2 module is available.
+
 ```
-module load hdf5/1.8.21-ftn-nqg53a4
+export MACHINE=scorec
+module load module load gcc/7.3.0-bt47fwr  mpich/3.3-diz4f6i adios/1.13.1-ootbumw hdf5/1.8.21-ftn-nqg53a4
+make
+An executable "./bin/gene_scorec" is generated
 ```
+
 The correct directory is hard-coded in the `scorec.mk` file, but this is important to remember, switching to 1.10 will break the code.
 
 Additionally a patch is required to get the current in-development state of the code as push/pulling to the upstream repo, even with SSH enabled, hasn't worked since we initially checked out the code.
