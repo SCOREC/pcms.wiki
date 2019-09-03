@@ -20,7 +20,8 @@ The `Makefile` and `defs.mk` makefiles for this project have been directly modif
 This requires petsc-3.7.7, built with the following options: 
 ```
 ./configure PETSC-AVOID-MPIF-H=1 --prefix=${INSTALL_PREFIX} --download-parmetis \
---download-metis --download-superlu_dist --with-mpi-dir=${MPICH_ROOT} --download-fblaslapack
+--download-metis --download-superlu_dist --with-mpi-dir=${MPICH_ROOT} \
+--download-fblaslapack
 ```
 
 Petsc 3.7.7 is currently installed in /lore/wtobin/dev/wdm/petsc/3.7.7/real-32 and /users/adesoa/dev/petsc/3.7.7
