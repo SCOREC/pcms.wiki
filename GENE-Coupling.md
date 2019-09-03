@@ -1,4 +1,4 @@
-### GENE Patch file
+### GENE Source Code
 
 To get the gene code from the repo,
 
