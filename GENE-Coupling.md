@@ -3,7 +3,15 @@
 Given our current issues with committing to the upstream GENE repo, we're retaining a path in this repo that can be applied to the GENE repository to get the needed code/makefile modifications to build and run the code on our platforms.
 
 ### Building GENE on SCOREC RHEL7
-The gene repo at https://gitta.rzg.mpg.de/GENE/ has many access issues, though we need to commit the code back to the ecp_experimental branch because there are several code modifications required to make the code work at all, since that state of the code we were given wasn't actually functional.
+
+To get the gene code from the repo at https://gitta.rzg.mpg.de/GENE/,
+1. log on with ID and password
+2. Click "Logout / Manage Access" in the top right corner
+3. Click "Manage your account"
+4. Enter SSHKEY (the content of "~/.ssh/*.pub") of your machine and submit
+5. From your machine, git clone https://your_id@gitta.rzg.mpg.de/~GENE/guest/git.py/gene.git -b release-1.8 
+
+ has many access issues, though we need to commit the code back to the ecp_experimental branch because there are several code modifications required to make the code work at all, since that state of the code we were given wasn't actually functional.
 
 If you cannot access to gene repo, please cp /lore/wtobin/dev/wdm/gene-scorec.tar.gz
 
