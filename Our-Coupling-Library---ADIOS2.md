@@ -1,1 +1,0 @@
-to get ADIOS2, visit https://github.com/ornladios/ADIOS2
