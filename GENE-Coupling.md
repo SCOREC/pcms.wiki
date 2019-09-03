@@ -1,21 +1,27 @@
 ### GENE Patch file
 
-Given our current issues with committing to the upstream GENE repo, we're retaining a path in this repo that can be applied to the GENE repository to get the needed code/makefile modifications to build and run the code on our platforms.
+To get the gene code from the repo,
 
-### Building GENE on SCOREC RHEL7
-
-To get the gene code from the repo at https://gitta.rzg.mpg.de/GENE/,
-1. log on with ID and password
+1. request access ID in http://genecode.org/
+2. When you receive an ID, set a password within 3 days and then log onto https://gitta.rzg.mpg.de/GENE
 2. Click "Logout / Manage Access" in the top right corner
 3. Click "Manage your account"
 4. Enter SSHKEY (the content of "~/.ssh/*.pub") of your machine and submit
-5. From your machine, git clone https://your_id@gitta.rzg.mpg.de/~GENE/guest/git.py/gene.git -b release-1.8 
+5. From your machine, git clone https://your_id@gitta.rzg.mpg.de/~GENE/guest/git.py/gene.git -b release-1.8 genecode
 
- has many access issues, though we need to commit the code back to the ecp_experimental branch because there are several code modifications required to make the code work at all, since that state of the code we were given wasn't actually functional.
+The code will then be copied to a directory called "genecode" (in this
+example). Note that the use of GIT is highly recommended since code
+patches can later be merged automatically by simply typing "git pull".
 
-If you cannot access to gene repo, please do
-1. cp /lore/wtobin/dev/wdm/gene-scorec.tar.gz OR
+If you cannot access to gene repo, please copy from
+1. /lore/wtobin/dev/wdm/gene-scorec.tar.gz OR
 2. https://gitta.rzg.mpg.de/GENE/?p=gene.git;a=snapshot;h=refs/heads/release-1.8
+
+When you use a tarball, given issues with committing to the upstream GENE repo, we're retaining a path in this repo that can be applied to the GENE repository to get the needed code/makefile modifications to build and run the code on our platforms.
+
+Note from Dr. Tobin: "We need to commit the code back to the ecp_experimental branch because there are several code modifications required to make the code work at all, since that state of the code we were given wasn't actually functional."
+
+### Building GENE on SCOREC RHEL7
 
 The environment variable 'MACHIINE' determines which `makefiles/${MACHINE}/${MACHINE}.mk` file is copied to `bin/${MACHINE}.mk` and used for the build.
 
