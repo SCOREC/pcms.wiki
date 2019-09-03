@@ -1,9 +1,9 @@
 ### Building XGC on SCOREC RHEL7
 
 We use a replicated repo "SCOREC/WDM_XGC" instead of XGC-Devel repo for now. See the note from Dr. Tobin on Aug 31, 2019 for the reason below:
->
+>> 
 The reason we are using our own repo of XGC is that that XGC code was provided for us by Gabrielle after I tried using XGC-Devel and was unable to get the coupling functional, inquired about it, and was told they only knew the coupling to work with this specific state of the code. Technically the XGC-Devel repo should have all the code for the coupling operation, but something was non-functional (it was too long ago for me to remember exactly what the roadblock was) and getting the coupling functional at all was the first priority before fixing whatever needed to be fixed in XGC-Devel to allow us to use that version of the code, which is definitely what we want.
->
+>> 
 
 ```
 module load gcc/7.3.0-bt47fwr  mpich/3.3-diz4f6i
