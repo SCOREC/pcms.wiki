@@ -23,7 +23,7 @@ Note from Dr. Tobin: "We need to commit the code back to the ecp_experimental br
 
 ### Building GENE on SCOREC RHEL7
 
-The environment variable 'MACHIINE' determines which `makefiles/${MACHINE}/${MACHINE}.mk` file is copied to `bin/${MACHINE}.mk` and used for the build.
+The environment variable 'MACHINE' determines which `makefiles/${MACHINE}/${MACHINE}.mk` file is copied to `bin/${MACHINE}.mk` and used for the build.
 
 The `makefiles/scorec/scorec.mk` file should build the code using all the correct options and spack-installed dependencies to get the code built on RHEL7 with the coupling operations activated. This file should be included in the gene-patch.
 
@@ -31,7 +31,8 @@ This must be built with an HDF5_parallel +fortran prior to 1.10. The HDF5 1.8.2 
 
 ```
 export MACHINE=scorec
-module load module load gcc/7.3.0-bt47fwr  mpich/3.3-diz4f6i adios/1.13.1-ootbumw hdf5/1.8.21-ftn-nqg53a4
+module load module load gcc/7.3.0-bt47fwr  mpich/3.3-diz4f6i 
+module load adios/1.13.1-ootbumw hdf5/1.8.21-ftn-nqg53a4
 make
 An executable "./bin/gene_scorec" is generated
 ```
