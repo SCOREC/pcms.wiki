@@ -36,7 +36,9 @@ There is support for building this with HDF5, but it shouldn't be required for t
 
 ### Building XGC on NERSC CORI
 
-In-progress
+```
+git clone https://github.com/SCOREC/WDM_XGC.git xgc
+```
 
 ### XGC Coupling Operations
 
