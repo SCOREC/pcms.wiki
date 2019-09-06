@@ -39,8 +39,8 @@ There is support for building this with HDF5, but it shouldn't be required for t
 First install camtimer, pspline, Adios2, and PETSc.
 
 ```
-module load cray-netcdf-hdf5parallel
 git clone https://github.com/SCOREC/xgc_scorec
+module load cray-netcdf-hdf5parallel
 cd xgc_scorec/XGC1
 for camtimer, pspline/portlib, pspline/ezcdf, pspline/pspline (in order)
 mkdir build
@@ -52,9 +52,8 @@ make install
 
 For the details of ADIOS2 installation, see https://github.com/ornladios/ADIOS2/wiki/Building-and-installing-with-CMake
 ```
-module load cray-hdf5-parallel 
-module load python adios
 git clone https://github.com/ornladios/ADIOS2
+module load cray-hdf5-parallel python adios
 cd ADIOS2
 for camtimer, pspline/portlib, pspline/ezcdf, pspline/pspline (in order)
 mkdir build
