@@ -53,8 +53,7 @@ make install
 For the details of ADIOS2 installation, see https://github.com/ornladios/ADIOS2/wiki/Building-and-installing-with-CMake
 ```
 module load cray-hdf5-parallel 
-module load libfabric
-module load adios1
+module load python adios
 git clone https://github.com/ornladios/ADIOS2
 cd ADIOS2
 for camtimer, pspline/portlib, pspline/ezcdf, pspline/pspline (in order)
