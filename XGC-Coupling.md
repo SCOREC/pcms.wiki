@@ -45,13 +45,14 @@ cd xgc_scorec/XGC1
 for camtimer, pspline/portlib, pspline/ezcdf, pspline/pspline (in order)
 mkdir build
 cd build
-../cori-haswell-config.sh (edit EZCDF_DIR in pspline/pspline/cori-haswell-config.sh)
+../cori-haswell-config.sh 
+* edit EZCDF_DIR in pspline/pspline/cori-haswell-config.sh *
 make install
 ```
 
 ```
-git clone https://github.com/SCOREC/WDM_XGC.git xgc
-module load cray-netcdf-hdf5parallel
+git clone https://github.com/SCOREC/WDM_XGC.git xgc_coupling
+
 ```
 
 ### XGC Coupling Operations
