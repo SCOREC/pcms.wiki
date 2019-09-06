@@ -36,8 +36,22 @@ There is support for building this with HDF5, but it shouldn't be required for t
 
 ### Building XGC on NERSC CORI
 
+First install camtimer, pspline, 
+
+```
+module load cray-netcdf-hdf5parallel
+git clone https://github.com/SCOREC/xgc_scorec
+cd xgc_scorec/XGC1
+for camtimer, pspline/portlib, pspline/ezcdf, pspline/pspline (in order)
+mkdir build
+cd build
+../cori-haswell-config.sh (edit EZCDF_DIR in pspline/pspline/cori-haswell-config.sh)
+make install
+```
+
 ```
 git clone https://github.com/SCOREC/WDM_XGC.git xgc
+module load cray-netcdf-hdf5parallel
 ```
 
 ### XGC Coupling Operations
