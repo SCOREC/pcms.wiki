@@ -69,7 +69,10 @@ make install (debugging in progress as of Sep 9, 2019)
 ```
 
 ```
-git clone https://github.com/SCOREC/WDM_XGC.git xgc_coupling
+export PETSC_DIR=/global/project/projectdirs/m499/cori/petsc/petsc-3.7.6
+export PETSC_ARCH=real-intel19.0-mpich7.7.6-hsw
+module load git cmake cray-hdf5-parallel python
+git clone https://github.com/SCOREC/WDM_XGC.git xgc-coupling
 
 ```
 
