@@ -39,28 +39,33 @@ There is support for building this with HDF5, but it shouldn't be required for t
 First install camtimer, pspline, Adios2, and PETSc.
 
 ```
+module load git cmake cray-netcdf-hdf5parallel
+
 git clone https://github.com/SCOREC/xgc_scorec
-module load cray-netcdf-hdf5parallel
 cd xgc_scorec/XGC1
-for camtimer, pspline/portlib, pspline/ezcdf, pspline/pspline (in order)
+for each {camtimer, pspline/portlib, pspline/ezcdf, pspline/pspline}, do (in order)
 mkdir build
 cd build
-../cori-haswell-config.sh 
-* edit EZCDF_DIR in pspline/pspline/cori-haswell-config.sh *
+edit $PREFIX and EZCDF_DIR@/cori-haswell-config.sh and run
 make install
 ```
 
-For the details of ADIOS2 installation, see https://github.com/ornladios/ADIOS2/wiki/Building-and-installing-with-CMake
+Load "adios2" module or install (see below). For the details of ADIOS2 installation, see https://github.com/ornladios/ADIOS2/wiki/Building-and-installing-with-CMake. Note that ADIOS2_Use_ADIOS1 is deprecated.
 ```
+module load git cmake cray-hdf5-parallel python bzip2  zlib
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/lib64
+
 git clone https://github.com/ornladios/ADIOS2
-module load cray-hdf5-parallel python adios
 cd ADIOS2
-for camtimer, pspline/portlib, pspline/ezcdf, pspline/pspline (in order)
+cp /global/project/projectdirs/m499/cori/scorec/adios-cori-haswell-config.sh 
 mkdir build
 cd build
-../cori-haswell-config.sh 
-* edit EZCDF_DIR in pspline/pspline/cori-haswell-config.sh *
-make install
+edit $PREFIX@adios-cori-haswell-config.sh and run
+make install (debugging in progress as of Sep 9, 2019)
+==> Scanning dependencies of target sst_conn_tool
+[ 38%] Building C object source/adios2/toolkit/sst/util/CMakeFiles/sst_conn_tool.dir/sst_conn_tool.c.o
+[ 38%] Linking CXX executable ../../../../../bin/sst_conn_tool
+/usr/bin/ld: cannot find -lffi
 ```
 
 ```
