@@ -41,12 +41,12 @@ First install camtimer, pspline, Adios2, and PETSc.
 ```
 module load git cmake cray-netcdf-hdf5parallel
 
-git clone https://github.com/SCOREC/xgc_scorec
-cd xgc_scorec/XGC1
+git clone https://github.com/SCOREC/xgc_scorec XGCM
+cd XGCM/XGC1
 for each {camtimer, pspline/portlib, pspline/ezcdf, pspline/pspline}, do (in order)
 mkdir build
 cd build
-edit $PREFIX and EZCDF_DIR@/cori-haswell-config.sh and run
+edit $PREFIX and EZCDF_INCLUDE_DIR@cori-haswell-config.sh and run
 make install
 ```
 
@@ -57,7 +57,7 @@ export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/lib64
 
 git clone https://github.com/ornladios/ADIOS2
 cd ADIOS2
-cp /global/project/projectdirs/m499/cori/scorec/adios-cori-haswell-config.sh 
+cp /global/project/projectdirs/m499/cori/scorec/adios-cori-haswell-config.sh .
 mkdir build
 cd build
 edit $PREFIX@adios-cori-haswell-config.sh and run
