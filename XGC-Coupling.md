@@ -88,7 +88,7 @@ $cd WDM_XGC
 Edit Makefile.cori accordingly
 $make -f Makefile.cori
 
-This should generate the xgc-es-coupling binary
+Currently, this fails due to wrong adios2 configuration. Debugging is in progress.
 ```
 
 ### XGC Coupling Operations
