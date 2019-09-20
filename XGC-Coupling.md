@@ -41,13 +41,15 @@ There is support for building this with HDF5, but it shouldn't be required for t
 ```
 module load git cmake cray-netcdf-hdf5parallel
 
-git clone https://github.com/SCOREC/xgc_scorec XGCM
-cd XGCM/XGC1
+$git clone https://github.com/SCOREC/xgc_scorec XGCM
+$cd XGCM/XGC1
 for each {camtimer, pspline/portlib, pspline/ezcdf, pspline/pspline}, do (in order)
-mkdir build
-cd build
-edit $PREFIX and EZCDF_INCLUDE_DIR@cori-haswell-config.sh and run
-make install
+$cp /global/project/projectdirs/m499/cori/scorec/pspline-cori-haswell-config.sh .
+edit pspline-cori-haswell-config.sh accordingly 
+$mkdir build
+$cd build
+$../pspline-cori-haswell-config.sh
+$make install
 ```
 
 2. Load "adios2" module or install. Adios2 is currently available in /global/project/projectdirs/m499/cori/intel19.0-mpich7.7.6/hsw.
@@ -61,17 +63,18 @@ $git clone https://github.com/ornladios/ADIOS2
 $cd ADIOS2
 ```
 ***IMPORTANT*** Comment out [#142 of thirdparty/dill/dill/CMakeLists.txt](https://github.com/ornladios/ADIOS2/blob/master/thirdparty/dill/dill/CMakeLists.txt#L142)
-Otherwise, cori will pick up wrong ffi library and you will get the following error:
+Otherwise, cori will pick up a wrong ffi library and you will get the following error:
 ```
   [ 38%] Linking CXX executable ../../../../../bin/sst_conn_tool
   /usr/bin/ld: cannot find -lffi
 ```
 
 ```
-$cp /global/project/projectdirs/m499/cori/scorec/adios-cori-haswell-config.sh .
+$cp /global/project/projectdirs/m499/cori/scorec/adios2-cori-haswell-config.sh .
+edit adios2-cori-haswell-config.sh accordingly
 $mkdir build
 $cd build
-$edit $PREFIX@adios-cori-haswell-config.sh and run
+$../adios2-cori-haswell-config.sh
 $make install
 ```
 
