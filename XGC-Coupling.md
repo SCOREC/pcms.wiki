@@ -36,7 +36,7 @@ There is support for building this with HDF5, but it shouldn't be required for t
 
 ### Building XGC on NERSC CORI
 
-1. Install camtimer and pspline. They are available in /global/project/projectdirs/m499/cori/intel19.0-mpich7.7.6/hsw.
+1. Install camtimer and pspline - these are available in /global/project/projectdirs/m499/cori/intel19.0-mpich7.7.6/hsw.
 
 ```
 module load git cmake cray-netcdf-hdf5parallel
@@ -50,30 +50,33 @@ edit $PREFIX and EZCDF_INCLUDE_DIR@cori-haswell-config.sh and run
 make install
 ```
 
-2. Load "adios2" module or install (see below). 
-
-Adios2 is currently available in /global/project/projectdirs/m499/cori/intel19.0-mpich7.7.6/hsw.
+2. Load "adios2" module or install. Adios2 is currently available in /global/project/projectdirs/m499/cori/intel19.0-mpich7.7.6/hsw.
 
 For the details of ADIOS2 installation, see [ADIOS Wiki](https://github.com/ornladios/ADIOS2/wiki/Building-and-installing-with-CMake). Note that ADIOS2_Use_ADIOS1 is deprecated. 
 
 ```
-module load git cmake cray-hdf5-parallel python bzip2  zlib
-export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/lib64
+$module load git cmake cray-hdf5-parallel python bzip2  zlib
 
-git clone https://github.com/ornladios/ADIOS2
-cd ADIOS2
-cp /global/project/projectdirs/m499/cori/scorec/adios-cori-haswell-config.sh .
-mkdir build
-cd build
-edit $PREFIX@adios-cori-haswell-config.sh and run
-make install (debugging in progress as of Sep 9, 2019)
+$git clone https://github.com/ornladios/ADIOS2
+$cd ADIOS2
+$cp /global/project/projectdirs/m499/cori/scorec/adios-cori-haswell-config.sh .
+
+***IMPORTANT*** Comment out L142 (find_package(LibFFI)) of thirdparty/dill/dill/CMakeLists.txt
+Otherwise, cori will pick up wrong ffi library and you will get the following error:
+  [ 38%] Linking CXX executable ../../../../../bin/sst_conn_tool
+  /usr/bin/ld: cannot find -lffi
+
+$mkdir build
+$cd build
+$edit $PREFIX@adios-cori-haswell-config.sh and run
+$make install (debugging in progress as of Sep 9, 2019)
 ==> Scanning dependencies of target sst_conn_tool
 [ 38%] Building C object source/adios2/toolkit/sst/util/CMakeFiles/sst_conn_tool.dir/sst_conn_tool.c.o
 [ 38%] Linking CXX executable ../../../../../bin/sst_conn_tool
 /usr/bin/ld: cannot find -lffi
 ```
 
-3. Install PETSc and HDF5 1.8.12 - they are available in /global/project/projectdirs/m499/cori/petsc/petsc-3.7.6/real-intel19.0-mpich7.7.6-hsw.
+3. Install PETSc and HDF5 1.8.12 - these are available in /global/project/projectdirs/m499/cori/petsc/petsc-3.7.6/real-intel19.0-mpich7.7.6-hsw.
 
 ```
 module load git cmake cray-hdf5-parallel  cray-hdf5-parallel adios
