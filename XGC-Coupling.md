@@ -53,7 +53,7 @@ $make install
 
 2. Install PETSc and HDF5 1.8.12 - these are available in /global/project/projectdirs/m499/cori/petsc/petsc-3.7.6/real-intel19.0-mpich7.7.6-hsw. For the details of PETsc/HDF5 installation, see /global/project/projectdirs/m499/cori/petsc/compile.sh
 
-3. Install Adios2. It is currently available in /global/project/projectdirs/m499/cori/intel19.0-mpich7.7.6/hsw.
+3. Install Adios2. It is currently available in /global/project/projectdirs/m499/cori/adios2/intel19.0-mpich7.7.6/hsw.
 
 For the details of ADIOS2 installation, see [ADIOS Wiki](https://github.com/ornladios/ADIOS2/wiki/Building-and-installing-with-CMake). Note that ADIOS2_Use_ADIOS1 is deprecated. 
 
