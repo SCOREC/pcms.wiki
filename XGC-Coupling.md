@@ -36,7 +36,7 @@ There is support for building this with HDF5, but it shouldn't be required for t
 
 ### Building XGC on NERSC CORI
 
-1. First install camtimer and pspline.
+1. Install camtimer and pspline. They are available in /global/project/projectdirs/m499/cori/intel19.0-mpich7.7.6/hsw.
 
 ```
 module load git cmake cray-netcdf-hdf5parallel
