@@ -61,7 +61,7 @@ $git clone https://github.com/ornladios/ADIOS2
 $cd ADIOS2
 $cp /global/project/projectdirs/m499/cori/scorec/adios-cori-haswell-config.sh .
 
-***IMPORTANT*** Comment out L142 (find_package(LibFFI)) of thirdparty/dill/dill/CMakeLists.txt
+*IMPORTANT* Comment out [#142 of thirdparty/dill/dill/CMakeLists.txt](https://github.com/ornladios/ADIOS2/blob/master/thirdparty/dill/dill/CMakeLists.txt#L142)
 Otherwise, cori will pick up wrong ffi library and you will get the following error:
   [ 38%] Linking CXX executable ../../../../../bin/sst_conn_tool
   /usr/bin/ld: cannot find -lffi
@@ -69,11 +69,7 @@ Otherwise, cori will pick up wrong ffi library and you will get the following er
 $mkdir build
 $cd build
 $edit $PREFIX@adios-cori-haswell-config.sh and run
-$make install (debugging in progress as of Sep 9, 2019)
-==> Scanning dependencies of target sst_conn_tool
-[ 38%] Building C object source/adios2/toolkit/sst/util/CMakeFiles/sst_conn_tool.dir/sst_conn_tool.c.o
-[ 38%] Linking CXX executable ../../../../../bin/sst_conn_tool
-/usr/bin/ld: cannot find -lffi
+$make install
 ```
 
 3. Install PETSc and HDF5 1.8.12 - these are available in /global/project/projectdirs/m499/cori/petsc/petsc-3.7.6/real-intel19.0-mpich7.7.6-hsw.
