@@ -52,12 +52,14 @@ $../pspline-cori-haswell-config.sh
 $make install
 ```
 
-2. Load "adios2" module or install. Adios2 is currently available in /global/project/projectdirs/m499/cori/intel19.0-mpich7.7.6/hsw.
+2. Install PETSc and HDF5 1.8.12 - these are available in /global/project/projectdirs/m499/cori/petsc/petsc-3.7.6/real-intel19.0-mpich7.7.6-hsw. For the details of PETsc/HDF5 installation, see /global/project/projectdirs/m499/cori/petsc/compile.sh
+
+3. Install Adios2. It is currently available in /global/project/projectdirs/m499/cori/intel19.0-mpich7.7.6/hsw.
 
 For the details of ADIOS2 installation, see [ADIOS Wiki](https://github.com/ornladios/ADIOS2/wiki/Building-and-installing-with-CMake). Note that ADIOS2_Use_ADIOS1 is deprecated. 
 
 ```
-$module load git cmake cray-hdf5-parallel python bzip2  zlib
+$module load git cmake python bzip2  zlib
 
 $git clone https://github.com/ornladios/ADIOS2
 $cd ADIOS2
@@ -78,10 +80,10 @@ $../adios2-cori-haswell-config.sh
 $make install
 ```
 
-3. Install PETSc and HDF5 1.8.12 - these are available in /global/project/projectdirs/m499/cori/petsc/petsc-3.7.6/real-intel19.0-mpich7.7.6-hsw.
+
 
 ```
-module load git cmake cray-hdf5-parallel  cray-hdf5-parallel adios
+module load git cmake
 git clone https://github.com/SCOREC/WDM_XGC.git 
 cd WDM_XGC
 make -f Makefile.cori
