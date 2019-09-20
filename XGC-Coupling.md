@@ -55,7 +55,7 @@ $make install
 
 3. Install Adios2. It is currently available in /global/project/projectdirs/m499/cori/adios2/intel19.0-mpich7.7.6/hsw.
 
-For the details of ADIOS2 installation, see [ADIOS Wiki](https://github.com/ornladios/ADIOS2/wiki/Building-and-installing-with-CMake). Note that ADIOS2_Use_ADIOS1 is deprecated. 
+For the details of ADIOS2 installation, see [Wiki](https://github.com/ornladios/ADIOS2/wiki/Building-and-installing-with-CMake) or [Manual](https://adios2.readthedocs.io/en/latest/setting_up/setting_up.html). Note that ADIOS2_Use_ADIOS1 is deprecated. 
 
 ```
 $module load git cmake python bzip2  zlib
