@@ -9,8 +9,8 @@ module load gcc/7.3.0-bt47fwr  mpich/3.3-diz4f6i
 module load adios
 module load netcdf
 
-git clone git@github.com:SCOREC/WDM_XGC.git xgc
-cd xgc
+git clone git@github.com:SCOREC/WDM_XGC.git 
+cd WDM_XGC
 make
 executable "xgc_es_coupling" is generated
 ```
@@ -67,14 +67,16 @@ make install (debugging in progress as of Sep 9, 2019)
 [ 38%] Linking CXX executable ../../../../../bin/sst_conn_tool
 /usr/bin/ld: cannot find -lffi
 ```
+PETSc and HDF5 1.8.12 are installed in /global/project/projectdirs/m499/cori/petsc/petsc-3.7.6/real-intel19.0-mpich7.7.6-hsw.
 
 ```
 export PETSC_DIR=/global/project/projectdirs/m499/cori/petsc/petsc-3.7.6
 export PETSC_ARCH=real-intel19.0-mpich7.7.6-hsw
 
 module load git cmake cray-hdf5-parallel  cray-hdf5-parallel adios
-git clone https://github.com/SCOREC/WDM_XGC.git xgc-coupling
-make
+git clone https://github.com/SCOREC/WDM_XGC.git 
+cd WDM_XGC
+make -f Makefile.cori
 
 This should generate the xgc-es-coupling binary
 
