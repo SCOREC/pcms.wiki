@@ -50,7 +50,7 @@ edit $PREFIX and EZCDF_INCLUDE_DIR@cori-haswell-config.sh and run
 make install
 ```
 
-Load "adios2" module or install (see below). For the details of ADIOS2 installation, see https://github.com/ornladios/ADIOS2/wiki/Building-and-installing-with-CMake. Note that ADIOS2_Use_ADIOS1 is deprecated.
+Load "adios2" module or install (see below). For the details of ADIOS2 installation, see [ADIOS Wiki](https://github.com/ornladios/ADIOS2/wiki/Building-and-installing-with-CMake). Note that ADIOS2_Use_ADIOS1 is deprecated.
 ```
 module load git cmake cray-hdf5-parallel python bzip2  zlib
 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/lib64
