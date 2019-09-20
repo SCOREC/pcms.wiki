@@ -36,7 +36,7 @@ There is support for building this with HDF5, but it shouldn't be required for t
 
 ### Building XGC on NERSC CORI
 
-First install camtimer, pspline, Adios2, and PETSc.
+1. First install camtimer and pspline.
 
 ```
 module load git cmake cray-netcdf-hdf5parallel
@@ -50,7 +50,12 @@ edit $PREFIX and EZCDF_INCLUDE_DIR@cori-haswell-config.sh and run
 make install
 ```
 
-Load "adios2" module or install (see below). For the details of ADIOS2 installation, see [ADIOS Wiki](https://github.com/ornladios/ADIOS2/wiki/Building-and-installing-with-CMake). Note that ADIOS2_Use_ADIOS1 is deprecated.
+2. Load "adios2" module or install (see below). 
+
+Adios2 is currently available in /global/project/projectdirs/m499/cori/intel19.0-mpich7.7.6/hsw.
+
+For the details of ADIOS2 installation, see [ADIOS Wiki](https://github.com/ornladios/ADIOS2/wiki/Building-and-installing-with-CMake). Note that ADIOS2_Use_ADIOS1 is deprecated. 
+
 ```
 module load git cmake cray-hdf5-parallel python bzip2  zlib
 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/lib64
@@ -67,19 +72,16 @@ make install (debugging in progress as of Sep 9, 2019)
 [ 38%] Linking CXX executable ../../../../../bin/sst_conn_tool
 /usr/bin/ld: cannot find -lffi
 ```
-PETSc and HDF5 1.8.12 are installed in /global/project/projectdirs/m499/cori/petsc/petsc-3.7.6/real-intel19.0-mpich7.7.6-hsw.
+
+3. Install PETSc and HDF5 1.8.12 - they are available in /global/project/projectdirs/m499/cori/petsc/petsc-3.7.6/real-intel19.0-mpich7.7.6-hsw.
 
 ```
-export PETSC_DIR=/global/project/projectdirs/m499/cori/petsc/petsc-3.7.6
-export PETSC_ARCH=real-intel19.0-mpich7.7.6-hsw
-
 module load git cmake cray-hdf5-parallel  cray-hdf5-parallel adios
 git clone https://github.com/SCOREC/WDM_XGC.git 
 cd WDM_XGC
 make -f Makefile.cori
 
 This should generate the xgc-es-coupling binary
-
 ```
 
 ### XGC Coupling Operations
