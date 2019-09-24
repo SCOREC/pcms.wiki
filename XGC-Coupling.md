@@ -88,7 +88,10 @@ $cd WDM_XGC
 Edit Makefile.cori accordingly
 $make -f Makefile.cori
 
-Currently, this fails due to wrong adios2 configuration. Debugging is in progress.
+Currently, this fails at the linking stage with /global/common/sw/cray/cnl7/haswell/c-blosc/1.16.3/intel/19.0.3.199/tn4uoyl/lib/libblosc.a (referred by libadiosf.a).
+
+Debugging is in progress with NERSC Help Desk.
+
 ```
 
 ### XGC Coupling Operations
