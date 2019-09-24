@@ -35,7 +35,7 @@ There is support for building this with HDF5, but it shouldn't be required for t
 
 ### Building XGC on NERSC CORI
 
-1. Install camtimer and pspline - these are available in /global/project/projectdirs/m499/cori/intel19.0-mpich7.7.6/hsw.
+1. Load module "pspline/nersc1.0" or install pspline and ezcdf.
 
 ```
 module load git cmake cray-netcdf-hdf5parallel
@@ -82,7 +82,7 @@ $make install
 4. Install XGC
 
 ```
-$module load git cmake
+$module load git python bzip2  zlib adios cray-netcdf-hdf5parallel pspline/nersc1.0
 $git clone https://github.com/SCOREC/WDM_XGC.git 
 $cd WDM_XGC
 Edit Makefile.cori accordingly
