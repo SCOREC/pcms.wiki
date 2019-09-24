@@ -78,8 +78,27 @@ $cd build
 $../adios2-cori-haswell-config.sh
 $make install
 ```
+4. Install wdmapp_coupling
 
-4. Install XGC
+wdmapp_coupling is an interface between XGC and GENE.
+
+```
+$module load git adios bzip2  zlib
+$git clone https://github.com/SCOREC/wdmapp_coupling
+$cd drv/src
+$mkdir build
+$cd build
+$cmake . -DCMAKE_C_COMPILER="cc" -DCMAKE_CXX_COMPILER="CC" -DCMAKE_Fortran_COMPILER="ftn" \
+ -DHDF5_DIR=/global/project/projectdirs/m499/cori/petsc/petsc-3.7.6/real-intel19.0-mpich7.7.6-hsw
+$make install
+$cd ../build
+$cmake .. -DCMAKE_C_COMPILER="cc" -DCMAKE_CXX_COMPILER="CC" -DCMAKE_Fortran_COMPILER="ftn" \
+  -DHDF5_DIR=/global/project/projectdirs/m499/cori/petsc/petsc-3.7.6/real-intel19.0-mpich7.7.6-hsw 
+$make install
+
+```
+
+5. Install XGC
 
 ```
 $module load git python bzip2  zlib adios cray-netcdf-hdf5parallel pspline/nersc1.0
