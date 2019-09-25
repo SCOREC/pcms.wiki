@@ -45,10 +45,13 @@ Additionally a patch is required to get the current in-development state of the 
 
 After cloning the repo and applying the patch:
 ```
-export MACHINE=cori_ecp
-mkdir makefiles/cori_ecp
-cp makefiles/cori/cori_ecp.mk makefiles/cori_ecp/
-make
+$module load fftw
+$scp your_account@jumpgate.scorec.rpi.edu:/lore/wtobin/dev/wdm/gene-scorec.tar.gz .
+untar gene-scorec
+$export MACHINE=cori_ecp
+$cd gene/makefiles/cori_ecp
+$cd gene
+$make
 ```
 
 Building the code using the `cori_ecp.mk` file on Cori is in-progress, an issue with `adios_config` supplying incorrect flags for the final linkage is holding this up and a support ticket to NERSC is in for the issue.
