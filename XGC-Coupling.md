@@ -85,17 +85,11 @@ wdmapp_coupling is an interface between XGC and GENE.
 ```
 $module load git adios bzip2  zlib
 $git clone https://github.com/SCOREC/wdmapp_coupling
-$cd drv/src
-$mkdir build
-$cd build
-$cmake . -DCMAKE_C_COMPILER="cc" -DCMAKE_CXX_COMPILER="CC" -DCMAKE_Fortran_COMPILER="ftn" \
- -DHDF5_DIR=/global/project/projectdirs/m499/cori/petsc/petsc-3.7.6/real-intel19.0-mpich7.7.6-hsw
-$make install
-$cd ../build
+$cd wdmapp_coupling/drv/build
 $cmake .. -DCMAKE_C_COMPILER="cc" -DCMAKE_CXX_COMPILER="CC" -DCMAKE_Fortran_COMPILER="ftn" \
-  -DHDF5_DIR=/global/project/projectdirs/m499/cori/petsc/petsc-3.7.6/real-intel19.0-mpich7.7.6-hsw 
+  -DHDF5_DIR=/global/project/projectdirs/m499/cori/petsc/petsc-3.7.6/real-intel19.0-mpich7.7.6-hsw \
+  -DADIOS_INCLUDE_DIRS=../../cpl/cmake/adios
 $make install
-
 ```
 
 5. Install XGC
