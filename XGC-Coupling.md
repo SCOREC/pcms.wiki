@@ -106,6 +106,7 @@ $make -f Makefile.cori
 scp your_account@jumpgate.scorec.rpi.edu:/lore/wtobin/dev/wdm/benchmark.tar .
 tar xvf benchmark.tar
 cd benchmark/XGC
+sbatch XCG_script
 ```
 
 ### XGC Coupling Operations
