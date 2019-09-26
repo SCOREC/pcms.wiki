@@ -14,16 +14,17 @@ example). Note that the use of GIT is highly recommended since code
 patches can later be merged automatically by simply typing "git pull".
 
 If you cannot access to gene repo, please copy from
-1. /lore/wtobin/dev/wdm/gene-scorec.tar.gz OR
+1. git clone https://github.com/SCOREC/wdmapp_coupling and cd wdmapp_coupling/gene (downloaded on September 26, 2019)
 2. https://gitta.rzg.mpg.de/GENE/?p=gene.git;a=snapshot;h=refs/heads/release-1.8
 
-When you use a tarball, given issues with committing to the upstream GENE repo, we're retaining a path in this repo that can be applied to the GENE repository to get the needed code/makefile modifications to build and run the code on our platforms.
+Herein, we maintain the code in https://github.com/SCOREC/wdmapp_coupling/gene. Given issues with committing to the upstream GENE repo, we're retaining a path in this repo that can be applied to the GENE repository to get the needed code/makefile modifications to build and run the code on our platforms.
 
 Note from Dr. Tobin: "We need to commit the code back to the ecp_experimental branch because there are several code modifications required to make the code work at all, since that state of the code we were given wasn't actually functional."
 
+
 ### Building GENE on SCOREC RHEL7
 
-The environment variable 'MACHINE' determines which `makefiles/${MACHINE}/${MACHINE}.mk` file is copied to `bin/${MACHINE}.mk` and used for the build.
+For gene installations, the environment variable 'MACHINE' determines which `makefiles/${MACHINE}/${MACHINE}.mk` file is copied to `bin/${MACHINE}.mk` and used for the build.
 
 The `makefiles/scorec/scorec.mk` file should build the code using all the correct options and spack-installed dependencies to get the code built on RHEL7 with the coupling operations activated. This file should be included in the gene-patch.
 
@@ -33,9 +34,8 @@ This must be built with an HDF5_parallel +fortran prior to 1.10. The HDF5 1.8.2 
 export MACHINE=scorec
 module load gcc/7.3.0-bt47fwr  mpich/3.3-diz4f6i 
 module load adios/1.13.1-ootbumw hdf5/1.8.21-ftn-nqg53a4
-cp your_account@jumpgate.scorec.rpi.edu:/lore/wtobin/dev/wdm/gene-scorec.tar.gz .
-untar gene-scorec
-cd gene
+git clone https://github.com/SCOREC/wdmapp_coupling
+cd wdmapp_coupling/gene
 make
 The "./bin/gene_scorec" binary should be generated
 ```
@@ -49,11 +49,9 @@ Additionally a patch is required to get the current in-development state of the 
 After cloning the repo and applying the patch:
 ```
 $module load cray-fftw
-$scp your_account@jumpgate.scorec.rpi.edu:/lore/wtobin/dev/wdm/gene-scorec.tar.gz .
-untar gene-scorec
-$cd gene
+$git clone https://github.com/SCOREC/wdmapp_coupling
+$cd wdmapp_coupling/gene
 $export MACHINE=cori_ecp
-$cp -rf makefiles/cori makefiles/cori_ecp
 $make
 ```
 
