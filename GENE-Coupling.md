@@ -33,8 +33,11 @@ This must be built with an HDF5_parallel +fortran prior to 1.10. The HDF5 1.8.2 
 export MACHINE=scorec
 module load gcc/7.3.0-bt47fwr  mpich/3.3-diz4f6i 
 module load adios/1.13.1-ootbumw hdf5/1.8.21-ftn-nqg53a4
+cp your_account@jumpgate.scorec.rpi.edu:/lore/wtobin/dev/wdm/gene-scorec.tar.gz .
+untar gene-scorec
+cd gene
 make
-An executable "./bin/gene_scorec" is generated
+The "./bin/gene_scorec" binary should be generated
 ```
 
 The correct directory is hard-coded in the `scorec.mk` file, but this is important to remember, switching to 1.10 will break the code.
@@ -48,9 +51,9 @@ After cloning the repo and applying the patch:
 $module load fftw
 $scp your_account@jumpgate.scorec.rpi.edu:/lore/wtobin/dev/wdm/gene-scorec.tar.gz .
 untar gene-scorec
-$export MACHINE=cori_ecp
-$cd gene/makefiles/cori_ecp
 $cd gene
+$export MACHINE=cori_ecp
+$cp -rf makefiles/cori makefiles/cori_ecp
 $make
 ```
 
