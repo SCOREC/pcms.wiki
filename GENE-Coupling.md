@@ -48,7 +48,7 @@ Additionally a patch is required to get the current in-development state of the 
 
 After cloning the repo and applying the patch:
 ```
-$module load fftw
+$module load cray-fftw
 $scp your_account@jumpgate.scorec.rpi.edu:/lore/wtobin/dev/wdm/gene-scorec.tar.gz .
 untar gene-scorec
 $cd gene
