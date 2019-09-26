@@ -101,6 +101,7 @@ $cd WDM_XGC
 Edit Makefile.cori accordingly
 $make -f Makefile.cori
 ```
+
 6. Run a benchmark case
 ```
 scp your_account@jumpgate.scorec.rpi.edu:/lore/wtobin/dev/wdm/benchmark.tar .
