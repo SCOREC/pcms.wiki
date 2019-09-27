@@ -53,9 +53,8 @@ $git clone https://github.com/SCOREC/wdmapp_coupling
 $cd wdmapp_coupling/gene
 $export MACHINE=cori_ecp
 $make
+The "./bin/gene_cori_ecp" binary should be generated
 ```
-
-Building the code using the `cori_ecp.mk` file on Cori is in-progress, an issue with `adios_config` supplying incorrect flags for the final linkage is holding this up and a support ticket to NERSC is in for the issue.
 
 ![GENE Coupling Phases](https://github.com/wrtobin/wdmapp_coupling/blob/master/doc/coupling-phases-gene-highlight.png?raw=true)
 
