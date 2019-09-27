@@ -48,7 +48,7 @@ Additionally a patch is required to get the current in-development state of the 
 
 After cloning the repo and applying the patch:
 ```
-$module load cray-fftw
+$module load cray-fftw adios cray-hdf5-parallel 
 $git clone https://github.com/SCOREC/wdmapp_coupling
 $cd wdmapp_coupling/gene
 $export MACHINE=cori_ecp
