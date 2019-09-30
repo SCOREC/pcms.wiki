@@ -48,9 +48,9 @@ Additionally a patch is required to get the current in-development state of the 
 
 After cloning the repo and applying the patch:
 ```
-$module load cray-fftw adios cray-hdf5-parallel 
+$module load git cray-fftw adios cray-hdf5-parallel 
 $git clone https://github.com/SCOREC/wdmapp_coupling
-$cd wdmapp_coupling/gene
+$cd wdmapp_coupling/gene-coupling
 $export MACHINE=cori_ecp
 $make
 The "./bin/gene_cori_ecp" binary should be generated
