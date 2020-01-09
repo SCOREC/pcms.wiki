@@ -15,9 +15,11 @@ This source contains all the adios2 calls that are used in transferring data. Pa
 # GENE
 
 ### gene_subroutine.F90
-GENE utilizes and finalizes adios2 at lines ~ 153
+ADIOS2 gets initialized [here](https://github.com/SCOREC/wdmapp_coupling/blob/61b9fbf2556629b7cb2b54a15d4e232030560ff8/gene_adios2/src/gene_subroutine.F90#L155) on line 155
+
+and it gets finalized on [line 229](https://github.com/SCOREC/wdmapp_coupling/blob/61b9fbf2556629b7cb2b54a15d4e232030560ff8/gene_adios2/src/gene_subroutine.F90#L229)
 
 ### coupling_core_gene.F90
-This contains all the adios2 calls that are used in transferring data. Particularly:
+This contains all the adios2 calls that are used in transferring data. Particularly in:
 * subroutine [send_density](https://github.com/SCOREC/wdmapp_coupling/blob/116fe3eef51d74962001db64fc5b2bdda34da188/gene_adios2/src/coupling_core_gene.F90#L96-L163)
-* subroutine receive_field
+* subroutine [receive_field](https://github.com/SCOREC/wdmapp_coupling/blob/116fe3eef51d74962001db64fc5b2bdda34da188/gene_adios2/src/coupling_core_gene.F90#L219-L298)
