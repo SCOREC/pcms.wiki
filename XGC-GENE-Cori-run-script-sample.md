@@ -1,6 +1,3 @@
-# SAMPLE RUN SCRIPT FOR RUNNING XGC & SCRIPT ON CORI
-
-
 #!/bin/bash -l<br/>
 #SBATCH -A m499<br/>
 #SBATCH -p regular<br/>
