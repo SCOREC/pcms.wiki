@@ -1,83 +1,84 @@
 # SAMPLE RUN SCRIPT FOR RUNNING XGC & SCRIPT ON CORI
 
 
-#!/bin/bash -l
-#SBATCH -A m499
-#SBATCH -p regular
-#SBATCH -N 32
-#SBATCH -C knl,quad,cache
-#SBATCH --time-min=4:00:00
-#SBATCH --time=4:00:00
-#SBATCH --job-name=XGC_GENE_D3D
-#SBATCH --mail-type=BEGIN,END,FAIL
-#SBATCH --mail-user=email
-#SBATCH -o xgc_gene.%j.out
-#SBATCH -e xgc_gene.%j.err
+#!/bin/bash -l<br/>
+#SBATCH -A m499<br/>
+#SBATCH -p regular<br/>
+#SBATCH -N 32<br/>
+#SBATCH -C knl,quad,cache<br/>
+#SBATCH --time-min=4:00:00<br/>
+#SBATCH --time=4:00:00<br/>
+#SBATCH --job-name=XGC_GENE_D3D<br/>
+#SBATCH --mail-type=BEGIN,END,FAIL<br/>
+#SBATCH --mail-user=email<br/>
+#SBATCH -o xgc_gene.%j.out<br/>
+#SBATCH -e xgc_gene.%j.err<br/>
 
-echo $(date)
-## node count 
-export n_nodes_XGC=24
-export n_nodes_GENE=8
+echo $(date)<br/>
 
-## XGC set up
-export n_mpi_ranks_per_node_XGC=16
-export n_mpi_ranks_XGC=$((${n_mpi_ranks_per_node_XGC} * ${n_nodes_XGC}))
+##node count <br/>
+export n_nodes_XGC=24<br/>
+export n_nodes_GENE=8<br/>
 
-export OMP_NUM_THREADS=8
-export OMP_PLACES=threads
-export OMP_PROC_BIND=spread
-export OMP_MAX_ACTIVE_LEVELS=2
-export OMP_NESTED=TRUE
-export OMP_STACKSIZE=2G
-export SWDIR=/project/projectdirs/m499/Software
-export XGC_EXEC=/global/homes/z/zhangc20/wdm/XGC_GENE/XGC/xgc-es
-export GENE_EXEC=/global/homes/z/zhangc20/wdm/XGC_GENE/GENE/bin/gene_cori_ecp
+##XGC set up<br/>
+export n_mpi_ranks_per_node_XGC=16<br/>
+export n_mpi_ranks_XGC=$((${n_mpi_ranks_per_node_XGC} * ${n_nodes_XGC}))<br/>
 
-echo ''
-echo 'XGC run:'
-echo 'Number of nodes: '                  $n_nodes_XGC
-echo 'MPI ranks (total): '                $n_mpi_ranks_XGC
-echo 'MPI ranks per node: '               $n_mpi_ranks_per_node_XGC
-echo 'Number of OMP threads: '            ${OMP_NUM_THREADS}
-echo 'XGC executable: '                   ${XGC_EXEC}
+export OMP_NUM_THREADS=8<br/>
+export OMP_PLACES=threads<br/>
+export OMP_PROC_BIND=spread<br/>
+export OMP_MAX_ACTIVE_LEVELS=2<br/>
+export OMP_NESTED=TRUE<br/>
+export OMP_STACKSIZE=2G<br/>
+export SWDIR=/project/projectdirs/m499/Software<br/>
+export XGC_EXEC=/global/homes/z/zhangc20/wdm/XGC_GENE/XGC/xgc-es<br/>
+export GENE_EXEC=/global/homes/z/zhangc20/wdm/XGC_GENE/GENE/bin/gene_cori_ecp<br/>
 
-rm coupling/*
+echo ''<br/>
+echo 'XGC run:'<br/>
+echo 'Number of nodes: '                $n_nodes_XGC<br/>
+echo 'MPI ranks (total): '                $n_mpi_ranks_XGC<br/>
+echo 'MPI ranks per node: '               $n_mpi_ranks_per_node_XGC<br/>
+echo 'Number of OMP threads: '            ${OMP_NUM_THREADS}<br/>
+echo 'XGC executable: '                   ${XGC_EXEC}<br/>
 
-cd XGC/
+rm coupling/*<br/>
 
-mkdir -p restart_dir
+cd XGC/<br/>
 
-sleep 20
+mkdir -p restart_dir<br/>
 
-OUTFILE=xgc1_${SLURM_JOB_ID}.out
-ERRFILE=xgc1_${SLURM_JOB_ID}.err
+sleep 20<br/>
 
-srun --exclusive -N ${n_nodes_XGC} -n ${n_mpi_ranks_XGC} -c ${OMP_NUM_THREADS} --cpu_bind=cores ${XGC_EXEC} > ${OUTFILE} 2>${ERRFILE} &
+OUTFILE=xgc1_${SLURM_JOB_ID}.out<br/>
+ERRFILE=xgc1_${SLURM_JOB_ID}.err<br/>
 
-## GENE set up
-export HDF5_USE_FILE_LOCKING=FALSE
-export n_mpi_ranks_per_node_GENE=16
-export n_mpi_ranks_GENE=$((${n_mpi_ranks_per_node_GENE} * ${n_nodes_GENE}))
-export OMP_NUM_THREADS=1
+srun --exclusive -N ${n_nodes_XGC} -n ${n_mpi_ranks_XGC} -c ${OMP_NUM_THREADS} --cpu_bind=cores ${XGC_EXEC} > ${OUTFILE} 2>${ERRFILE} & <br/>
 
-echo ' '
-echo 'GENE run:'
-echo 'Number of nodes: '                  $n_nodes_GENE
-echo 'MPI ranks (total): '                $n_mpi_ranks_GENE
-echo 'MPI ranks per node: '               $n_mpi_ranks_per_node_GENE
-echo 'Number of OMP threads: '            ${OMP_NUM_THREADS}
+##GENE set up<br/>
+export HDF5_USE_FILE_LOCKING=FALSE<br/>
+export n_mpi_ranks_per_node_GENE=16<br/>
+export n_mpi_ranks_GENE=$((${n_mpi_ranks_per_node_GENE} * ${n_nodes_GENE}))<br/>
+export OMP_NUM_THREADS=1<br/>
 
-sleep 15
+echo ' '<br/>
+echo 'GENE run:'<br/>
+echo 'Number of nodes: '                  $n_nodes_GENE<br/>
+echo 'MPI ranks (total): '                $n_mpi_ranks_GENE<br/>
+echo 'MPI ranks per node: '               $n_mpi_ranks_per_node_GENE<br/>
+echo 'Number of OMP threads: '            ${OMP_NUM_THREADS}<br/>
 
-cd ../GENE
+sleep 15<br/>
 
-mkdir -p out
+cd ../GENE<br/>
 
-OUTFILE=GENE_${SLURM_JOB_ID}.out
-ERRFILE=GENE_${SLURM_JOB_ID}.err
+mkdir -p out<br/>
 
-srun --exclusive -N ${n_nodes_GENE} -n ${n_mpi_ranks_GENE} -l -K --cpu_bind=cores ${GENE_EXEC} > ${OUTFILE} 2>${ERRFILE} &
+OUTFILE=GENE_${SLURM_JOB_ID}.out<br/>
+ERRFILE=GENE_${SLURM_JOB_ID}.err<br/>
 
-wait
+srun --exclusive -N ${n_nodes_GENE} -n ${n_mpi_ranks_GENE} -l -K --cpu_bind=cores ${GENE_EXEC} > ${OUTFILE} 2>${ERRFILE} &<br/>
 
-echo $(date)
+wait<br/>
+
+echo $(date)<br/>
