@@ -1,7 +1,10 @@
 # XGC
 
 ### es_main.F90
-XGC initializes and finalizes adios2 at lines ~ 100 and 637 respectively
+XGC [initializes adios2 around line 100](https://github.com/SCOREC/wdmapp_coupling/blob/c616cb803fd4f3575fc9f3e52dee58352dbb9fa8/XGC_adios2/es_main.F90#L99-L101)
+
+and [finalizes on line 637](https://github.com/SCOREC/wdmapp_coupling/blob/c616cb803fd4f3575fc9f3e52dee58352dbb9fa8/XGC_adios2/es_main.F90#L637)
+
 
 ### coupling_core_edge.F90
 This source contains all the adios2 calls that are used in transferring data. Particularly:
