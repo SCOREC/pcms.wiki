@@ -50,6 +50,7 @@ After cloning the repo and applying the patch:
 ```
 $module load git cray-fftw cray-hdf5-parallel cray-libsci/19.02.1
 $git clone https://github.com/SCOREC/wdmapp_coupling
+$export LD_LIBRARY_PATH = $LD_LIBRARY_PATH:/global/common/sw/cray/cnl7/haswell/libffi/3.2.1/intel/19.0.3.199/uovp7k6/lib/
 $cd wdmapp_coupling/gene-adios2
 $make
 The "./bin/gene_cori" binary should be generated
