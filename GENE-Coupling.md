@@ -48,12 +48,11 @@ Additionally a patch is required to get the current in-development state of the 
 
 After cloning the repo and applying the patch:
 ```
-$module load git cray-fftw adios cray-hdf5-parallel 
+$module load git cray-fftw cray-hdf5-parallel cray-libsci/19.02.1
 $git clone https://github.com/SCOREC/wdmapp_coupling
-$cd wdmapp_coupling/gene-coupling
-$export MACHINE=cori_ecp
+$cd wdmapp_coupling/gene-adios2
 $make
-The "./bin/gene_cori_ecp" binary should be generated
+The "./bin/gene_cori" binary should be generated
 ```
 
 ![GENE Coupling Phases](https://github.com/wrtobin/wdmapp_coupling/blob/master/doc/coupling-phases-gene-highlight.png?raw=true)
