@@ -38,7 +38,16 @@ There is support for building this with HDF5, but it shouldn't be required for t
 1. Load module "pspline/nersc1.0" or install pspline and ezcdf.
 
 ```
-module load git cmake cray-netcdf-hdf5parallel
+
+#setup module load cmake
+
+module load git cmake cray-netcdf-hdf5parallel cray-hdf5-parallel/1.10.2.0 adios
+export D_LIBRARY_PATH=$LD_LIBRARY_PATH:/global/common/sw/cray/sles15/x86_64/libffi/3.2.1/gcc/8.2.0/nprkfvh/lib64
+export PETSC_DIR=/project/projectdirs/m499/Software/petsc/DEFAULT/cori_haswell/DEFAULT/bin
+export ADIOS_DIR=/project/projectdirs/m499/Software/adios/DEFAULT/cori_haswell/DEFAULT/bin
+export ADIOS2_DIR=/project/projectdirs/m499/Software/adios2/DEFAULT/cori_haswell/DEFAULT/bin
+module load  cray-netcdf-hdf5parallel/4.6.1.3
+
 
 $git clone https://github.com/SCOREC/xgc_scorec XGCM
 $cd XGCM/XGC1
