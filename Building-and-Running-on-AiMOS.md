@@ -24,3 +24,12 @@ export OMPI_CC=gcc
 export OMPI_FC=gfortran
 ```
 
+### Build
+
+```
+source envGeneDcsGnu.sh
+cd /path/to/wdmapp_coupling/gene_adios2
+make GENE_COMPILE_VERBOSE=1
+```
+
+If all goes well, `bin/gene_aimos` will be created.
