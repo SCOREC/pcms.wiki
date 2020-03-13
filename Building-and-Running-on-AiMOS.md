@@ -2,7 +2,8 @@ This page details the steps needed to build and run XGC, GENE, and the coupler o
 
 ## Initial Setup
 
-If you have not done so already, setup the github proxy: https://secure.cci.rpi.edu/wiki/index.php?title=Proxy
+If you have not done so already, setup the github proxy to enable access to github from the CCI.
+https://secure.cci.rpi.edu/wiki/index.php?title=Proxy
 
 Clone the repo:
 
