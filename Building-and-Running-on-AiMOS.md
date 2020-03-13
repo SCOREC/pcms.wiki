@@ -7,11 +7,14 @@ All of the instructions below must be executed on `dcsfen01` or `dcsfen02`.
 If you have not done so already, setup the github proxy to enable access to github from the CCI.
 https://secure.cci.rpi.edu/wiki/index.php?title=Proxy
 
-Clone the repo:
+Clone the repos:
 
 ```
 cd ~/barn
 git clone https://github.com/SCOREC/wdmapp_coupling.git
+git clone https://github.com/kokkos/kokkos.git
+cd kokkos
+git checkout 3.0.00
 ```
 
 ## Build Kokkos
@@ -32,7 +35,9 @@ export PATH=$PATH:$cuda/bin
 ## Build
 
 ```
-cd ~/barn/wdmapp_coupling
+cd ~/barn/
+mkdir build-kokkos3-aimos-gnu74
+cd !$
 cmake ../kokkos/ \
 -DCMAKE_CXX_COMPILER=~/barn/kokkos/bin/nvcc_wrapper \
 -DKokkos_ARCH_VOLTA70=ON \
@@ -41,7 +46,7 @@ cmake ../kokkos/ \
 -DKokkos_ENABLE_CUDA_LAMBDA=on \
 -DKokkos_ENABLE_DEBUG=on \
 -DKokkos_ENABLE_PROFILING=on \
--DCMAKE_INSTALL_PREFIX=~/barn/build-dcs-gcc74-kokkos3/install
+-DCMAKE_INSTALL_PREFIX=~/barn/build-kokkos3-aimos-gnu74/install
 ```
 
 ## Build GENE
@@ -97,6 +102,8 @@ module load \
   openblas/0.3.7-x7m3b6w \
   zlib/1.2.11-lpgvqh7 \
   hdf5/1.10.3-ftn-tgragps
+
+export kk=~/barn/build-kokkos3-aimos-gnu74/install
 
 export OMPI_CXX=g++
 export OMPI_CC=gcc
