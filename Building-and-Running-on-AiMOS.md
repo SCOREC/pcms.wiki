@@ -48,6 +48,8 @@ cmake ../kokkos/ \
 -DKokkos_ENABLE_DEBUG=on \
 -DKokkos_ENABLE_PROFILING=on \
 -DCMAKE_INSTALL_PREFIX=~/barn/build-kokkos3-aimos-gnu74/install
+
+make -j8 install
 ```
 
 ## Build GENE
