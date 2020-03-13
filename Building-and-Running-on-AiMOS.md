@@ -1,5 +1,7 @@
 This page details the steps needed to build and run XGC, GENE, and the coupler on AiMOS using the GNU compilers and OpenMPI.  **This setup will not provide optimal performance in MPI communications and should not be used for performance testing.**
 
+All of the instructions below must be executed on `dcsfen01` or `dcsfen02`.
+
 ## Initial Setup
 
 If you have not done so already, setup the github proxy to enable access to github from the CCI.
@@ -10,6 +12,36 @@ Clone the repo:
 ```
 cd ~/barn
 git clone https://github.com/SCOREC/wdmapp_coupling.git
+```
+
+## Build Kokkos
+
+## Setup
+
+Create an environment script `~/barn/kokkos/envKkAimosGnu.sh` with the following contents:
+
+```
+module use /gpfs/u/software/dcs-spack-install/v0133gcc/lmod/linux-rhel7-ppc64le/gcc/7.4.0-1/
+module load gcc/7.4.0/1
+module load cmake/3.15.4-mnqjvz6
+
+cuda=/usr/local/cuda-10.2/
+export PATH=$PATH:$cuda/bin
+```
+
+## Build
+
+```
+cd ~/barn/wdmapp_coupling
+cmake ../kokkos/ \
+-DCMAKE_CXX_COMPILER=~/barn/kokkos/bin/nvcc_wrapper \
+-DKokkos_ARCH_VOLTA70=ON \
+-DKokkos_ENABLE_SERIAL=ON \
+-DKokkos_ENABLE_CUDA=on \
+-DKokkos_ENABLE_CUDA_LAMBDA=on \
+-DKokkos_ENABLE_DEBUG=on \
+-DKokkos_ENABLE_PROFILING=on \
+-DCMAKE_INSTALL_PREFIX=~/barn/build-dcs-gcc74-kokkos3/install
 ```
 
 ## Build GENE
@@ -39,7 +71,6 @@ export OMPI_FC=gfortran
 ### Build
 
 ```
-ssh dcsfen02 # or dcsfen01
 cd ~/barn/wdmapp_coupling
 source envGeneAimosGnu.sh
 cd gene_adios2
@@ -75,7 +106,6 @@ export OMPI_FC=gfortran
 ### Build
 
 ```
-ssh dcsfen02 # or dcsfen01
 cd ~/barn
 source wdmapp_coupling/envCplAimosGnu.sh
 mkdir build-wdmCoupler-aimosGnu 
