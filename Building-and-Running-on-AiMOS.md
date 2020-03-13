@@ -8,6 +8,7 @@ https://secure.cci.rpi.edu/wiki/index.php?title=Proxy
 Clone the repo:
 
 ```
+cd ~/barn
 git clone https://github.com/SCOREC/wdmapp_coupling.git
 ```
 
@@ -15,7 +16,7 @@ git clone https://github.com/SCOREC/wdmapp_coupling.git
 
 ### Setup
 
-Create an environment script `envGeneDcsGnu.sh` with the following contents:
+Create an environment script `~/barn/wdmapp_coupling/envGeneAimosGnu.sh` with the following contents:
 
 ```
 module use /gpfs/u/software/dcs-spack-install/v0133gcc/lmod/linux-rhel7-ppc64le/gcc/7.4.0-1/
@@ -39,9 +40,47 @@ export OMPI_FC=gfortran
 
 ```
 ssh dcsfen02 # or dcsfen01
-source envGeneDcsGnu.sh
-cd /path/to/wdmapp_coupling/gene_adios2
+cd ~/barn/wdmapp_coupling
+source envGeneAimosGnu.sh
+cd gene_adios2
 make GENE_COMPILE_VERBOSE=1
 ```
 
 If all goes well, `bin/gene_aimos` will be created.
+
+## Build Coupler
+
+### Setup
+
+Create an environment script `~/barn/wdmapp_coupling/envCplAimosGnu.sh` with the following contents:
+
+```
+module use /gpfs/u/software/dcs-spack-install/v0133gcc/lmod/linux-rhel7-ppc64le/gcc/7.4.0-1/
+module load gcc/7.4.0/1
+module load openmpi/3.1.4-mm5hjuq
+module load \
+  adios/1.13.1-zrrxpbi \
+  adios2/2.5.0-rqsvxj4 \
+  fftw/3.3.8-b2oxdb5 \
+  netlib-scalapack/2.0.2-7bndnga \
+  openblas/0.3.7-x7m3b6w \
+  zlib/1.2.11-lpgvqh7 \
+  hdf5/1.10.3-ftn-tgragps
+
+export OMPI_CXX=g++
+export OMPI_CC=gcc
+export OMPI_FC=gfortran
+```
+
+### Build
+
+```
+ssh dcsfen02 # or dcsfen01
+cd ~/barn
+source wdmapp_coupling/envCplAimosGnu.sh
+mkdir build-wdmCoupler-aimosGnu 
+cd !$
+cmake ../wdmapp_coupling/cpl <args>
+```
+
+
