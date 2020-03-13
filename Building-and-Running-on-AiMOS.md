@@ -98,19 +98,15 @@ module use /gpfs/u/software/dcs-spack-install/v0133gcc/lmod/linux-rhel7-ppc64le/
 module load gcc/7.4.0/1
 module load openmpi/3.1.4-mm5hjuq
 module load \
-  adios/1.13.1-zrrxpbi \
-  adios2/2.5.0-rqsvxj4 \
-  fftw/3.3.8-b2oxdb5 \
-  netlib-scalapack/2.0.2-7bndnga \
-  openblas/0.3.7-x7m3b6w \
-  zlib/1.2.11-lpgvqh7 \
-  hdf5/1.10.3-ftn-tgragps
+  cmake/3.15.4-mnqjvz6 \
+  adios2/2.5.0-rqsvxj4
 
-export kk=~/barn/build-kokkos3-aimos-gnu74/install
+export CMAKE_PREFIX_PATH=$CMAKE_PREFIX_PATH:~/barn/build-dcs-gcc74-kokkos3/install
+export kk=~/barn/kokkos
+export OMPI_CXX=$kk/bin/nvcc_wrapper
 
-export OMPI_CXX=g++
-export OMPI_CC=gcc
-export OMPI_FC=gfortran
+export CUDA_DIR=/usr/local/cuda-10.2/
+export PATH=$PATH:${CUDA_DIR}/bin
 ```
 
 ### Build
@@ -120,7 +116,10 @@ cd ~/barn
 source wdmapp_coupling/envCplAimosGnu.sh
 mkdir build-wdmCoupler-aimosGnu 
 cd !$
-cmake ../wdmapp_coupling/cpl <args>
+cmake ../wdmapp_coupling/cpl -DCMAKE_CXX_COMPILER=mpicxx
+make
 ```
+
+If all goes well, this will create `src/cpl`.
 
 
