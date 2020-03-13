@@ -1,0 +1,26 @@
+This page details the steps needed to build and run XGC, GENE, and the coupler on AiMOS using the GNU compilers and OpenMPI.  **This setup will not provide optimal performance in MPI communications and should not be used for performance testing.**
+
+## Build GENE
+
+### Setup
+
+Create an environment script `envGeneDcsGnu.sh` with the following contents:
+
+```
+module use /gpfs/u/software/dcs-spack-install/v0133gcc/lmod/linux-rhel7-ppc64le/gcc/7.4.0-1/
+module load gcc/7.4.0/1
+module load openmpi/3.1.4-mm5hjuq
+module load \
+  adios/1.13.1-zrrxpbi \
+  adios2/2.5.0-rqsvxj4 \
+  fftw/3.3.8-b2oxdb5 \
+  netlib-scalapack/2.0.2-7bndnga \
+  openblas/0.3.7-x7m3b6w \
+  zlib/1.2.11-lpgvqh7 \
+  hdf5/1.10.3-ftn-tgragps
+
+export OMPI_CXX=g++
+export OMPI_CC=gcc
+export OMPI_FC=gfortran
+```
+
