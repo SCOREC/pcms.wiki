@@ -1,5 +1,15 @@
 This page details the steps needed to build and run XGC, GENE, and the coupler on AiMOS using the GNU compilers and OpenMPI.  **This setup will not provide optimal performance in MPI communications and should not be used for performance testing.**
 
+## Initial Setup
+
+If you have not done so already, setup the github proxy: https://secure.cci.rpi.edu/wiki/index.php?title=Proxy
+
+Clone the repo:
+
+```
+git clone https://github.com/SCOREC/wdmapp_coupling.git
+```
+
 ## Build GENE
 
 ### Setup
@@ -27,6 +37,7 @@ export OMPI_FC=gfortran
 ### Build
 
 ```
+ssh dcsfen02 # or dcsfen01
 source envGeneDcsGnu.sh
 cd /path/to/wdmapp_coupling/gene_adios2
 make GENE_COMPILE_VERBOSE=1
