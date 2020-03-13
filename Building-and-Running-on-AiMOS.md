@@ -85,7 +85,7 @@ cd gene_adios2
 make GENE_COMPILE_VERBOSE=1
 ```
 
-If all goes well, `bin/gene_aimos` will be created.
+If all goes well, the `bin/gene_aimos` executable will be created.
 
 ## Build Coupler
 
@@ -120,6 +120,6 @@ cmake ../wdmapp_coupling/cpl -DCMAKE_CXX_COMPILER=mpicxx
 make
 ```
 
-If all goes well, this will create `src/cpl`.
+If all goes well, the `src/cpl` executable will be created.
 
 
