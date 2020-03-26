@@ -46,15 +46,30 @@ Additionally a patch is required to get the current in-development state of the 
 
 ### Building GENE on NERSC CORI
 
-After cloning the repo and applying the patch:
+Clone the repo:
 ```
-$module load git cray-fftw cray-hdf5-parallel cray-libsci/19.02.1
 $git clone https://github.com/SCOREC/wdmapp_coupling
-$export LD_LIBRARY_PATH = $LD_LIBRARY_PATH:/global/common/sw/cray/cnl7/haswell/libffi/3.2.1/intel/19.0.3.199/uovp7k6/lib/
 $cd wdmapp_coupling/gene-adios2
-$make
-The "./bin/gene_cori" binary should be generated
 ```
+The following environment settings should be set within a new shell to build GENE on cori using ADIOS2 2.5.0
+
+```
+module swap cray-libsci cray-libsci/19.02.1
+
+module load \
+cray-hdf5-parallel/1.10.2.0 \
+cray-fftw/3.3.8.2 \
+
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/global/common/sw/cray/cnl7/haswell/libffi/3.2.1/intel/19.0.3.199/uovp7k6/lib
+
+a2=/project/projectdirs/m499/Software/adios2/DEFAULT/cori_haswell/DEFAULT
+export ADIOS2_DIR=$a2/bin
+```
+Then, run `make`
+```
+$make -j8
+```
+If all goes well, the "./bin/gene_cori" binary should be generated
 
 ![GENE Coupling Phases](https://github.com/wrtobin/wdmapp_coupling/blob/master/doc/coupling-phases-gene-highlight.png?raw=true)
 
