@@ -32,6 +32,13 @@ export SWDIR=/project/projectdirs/m499/Software
 export XGC_EXEC=/global/homes/z/zhangc20/wdm/XGC_GENE/XGC/xgc-es
 export GENE_EXEC=/global/homes/z/zhangc20/wdm/XGC_GENE/GENE/bin/gene_cori_ecp
 
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/global/common/sw/cray/sles15/x86_64/libffi/3.2.1/gcc/8.2.0/nprkfvh/lib64
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/project/projectdirs/m499/Software/pspline/DEFAULT/cori_haswell/DEFAULT/lib
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/project/projectdirs/m499/Software/camtimers/DEFAULT/cori_haswell/DEFAULT/lib
+
+echo "Using ADIOS2 m499 install"
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/project/projectdirs/m499/Software/adios2/DEFAULT/cori_haswell/DEFAULT/lib64
+
 echo ''
 echo 'XGC run:'
 echo 'Number of nodes: '                $n_nodes_XGC
