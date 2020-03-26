@@ -71,8 +71,6 @@ $make -j8
 ```
 If all goes well, the "./bin/gene_cori" binary should be generated
 
-![GENE Coupling Phases](https://github.com/wrtobin/wdmapp_coupling/blob/master/doc/coupling-phases-gene-highlight.png?raw=true)
-
 # Files with coupling operations
 * `coupling_base_setup.F90`
 * `coupling_core_edge.F90`
