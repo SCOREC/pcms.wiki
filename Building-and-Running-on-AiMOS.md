@@ -123,3 +123,13 @@ make
 If all goes well, the `src/cpl` executable will be created.
 
 
+## XGC
+
+XGC (from https://github.com/wdmapp/XGC1/commits/master) was installed via spack and is available via a module:
+
+```
+module use /gpfs/u/software/dcs-spack-install/v0133gcc/lmod/linux-rhel7-ppc64le/gcc/7.4.0-1/
+module load gcc/7.4.0/1 openmpi/3.1.4-mm5hjuq xgc1
+```
+
+`xgc-es` is now in your PATH.
