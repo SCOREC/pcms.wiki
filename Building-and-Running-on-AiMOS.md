@@ -100,7 +100,8 @@ module load gcc/7.4.0/1
 module load openmpi/3.1.4-mm5hjuq
 module load \
   cmake/3.15.4-mnqjvz6 \
-  adios2/2.5.0-rqsvxj4
+  adios2/2.5.0-rqsvxj4 \
+  fftw/3.3.8-b2oxdb5
 
 export CMAKE_PREFIX_PATH=$CMAKE_PREFIX_PATH:~/barn/build-dcs-gcc74-kokkos3/install
 export kk=~/barn/kokkos
