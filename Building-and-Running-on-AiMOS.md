@@ -103,7 +103,7 @@ module load \
   adios2/2.5.0-rqsvxj4 \
   fftw/3.3.8-b2oxdb5
 
-export CMAKE_PREFIX_PATH=$CMAKE_PREFIX_PATH:~/barn/build-dcs-gcc74-kokkos3/install
+export CMAKE_PREFIX_PATH=$CMAKE_PREFIX_PATH:~/barn/build-kokkos3-aimos-gnu74/install
 export kk=~/barn/kokkos
 export OMPI_CXX=$kk/bin/nvcc_wrapper
 
