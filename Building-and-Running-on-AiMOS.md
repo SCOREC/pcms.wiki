@@ -35,6 +35,7 @@ export PATH=$PATH:${CUDA_DIR}/bin
 ## Build
 
 ```
+source ~/barn/kokkos/envKkAimosGnu.sh
 cd ~/barn/
 mkdir build-kokkos3-aimos-gnu74
 cd !$
