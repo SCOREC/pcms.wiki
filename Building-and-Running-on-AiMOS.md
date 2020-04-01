@@ -40,7 +40,7 @@ cd ~/barn/
 mkdir build-kokkos3-aimos-gnu74
 cd !$
 cmake ../kokkos/ \
--DCMAKE_CXX_COMPILER=~/barn/kokkos/bin/nvcc_wrapper \
+-DCMAKE_CXX_COMPILER=$HOME/barn/kokkos/bin/nvcc_wrapper \
 -DKokkos_ARCH_VOLTA70=ON \
 -DKokkos_ENABLE_SERIAL=ON \
 -DKokkos_ENABLE_CUDA=on \
