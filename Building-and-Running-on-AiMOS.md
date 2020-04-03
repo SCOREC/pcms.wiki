@@ -128,6 +128,80 @@ make
 
 If all goes well, the `src/cpl` executable will be created.
 
+### Scripts for running the coupler
+
+The following scripts will run the coupler `cpl`.  They are just meant for demonstration purposes; the coupler will only do meaningful work if XGC and GENE are also running.
+
+Create a directory for running the coupler: 
+
+```
+mkdir ~/barn/runWdmCpl/
+```
+
+Create a SLURM submission script named `~/barn/runWdmCpl/submitCplAimosSlurm.sh` with the following contents:
+
+```
+#!/bin/bash
+nodes=$1
+ppn=$2
+set -x
+sbatch -N $nodes -n $((nodes*ppn)) -t 10 --gres=gpu:$ppn ./runCplAimosSlurm.sh
+set +x
+```
+
+Create a run script named `~/barn/runWdmCpl/runCplAimosSlurm.sh` with the following contents:
+
+```
+#!/bin/bash -x 
+if [ "x$SLURM_NPROCS" = "x" ] 
+then
+  if [ "x$SLURM_NTASKS_PER_NODE" = "x" ] 
+  then
+    SLURM_NTASKS_PER_NODE=1
+  fi
+  SLURM_NPROCS=`expr $SLURM_JOB_NUM_NODES \* $SLURM_NTASKS_PER_NODE`
+else
+  if [ "x$SLURM_NTASKS_PER_NODE" = "x" ]
+  then
+    SLURM_NTASKS_PER_NODE=`expr $SLURM_NPROCS / $SLURM_JOB_NUM_NODES`
+  fi
+fi
+
+srun hostname -s | sort -u > /tmp/hosts.$SLURM_JOB_ID
+awk "{ print \$0 \"-ib slots=$SLURM_NTASKS_PER_NODE\"; }" /tmp/hosts.$SLURM_JOB_ID >/tmp/tmp.$SLURM_JOB_ID
+mv /tmp/tmp.$SLURM_JOB_ID /tmp/hosts.$SLURM_JOB_ID
+
+source ~/barn/wdmapp_coupling/envCplAimosGnu.sh
+
+bin=~/barn/build-wdmCoupler-aimosGnu/src/cpl
+mpirun -hostfile /tmp/hosts.$SLURM_JOB_ID -np ${SLURM_NPROCS} $bin 
+
+rm /tmp/hosts.$SLURM_JOB_ID
+```
+
+Make the scripts executable:
+
+```
+chmod +x ~/barn/runWdmCpl/*.sh
+```
+
+Submit the job on one node with four MPI processes:
+
+```
+cd ~/barn/runWdmCpl
+/submitCplAimosSlurm.sh 1 4
+```
+
+If all goes well a `slurm-<JOBID>.out` file will be created with the following output:
+
+```
+Hello World on Kokkos execution space N6Kokkos4CudaE
+Warning:  Preferred DataPlane "rdma" not found.Hello from kokkos thread i = 0
+Hello from kokkos thread i = 1
+Hello from kokkos thread i = 2
+Hello from kokkos thread i = 3
+Warning:  Preferred DataPlane "rdma" not found.Warning:  Preferred DataPlane "rdma" not found.Warning:  Preferred DataPlane "rdma" not found.
+```
 
 ## XGC
 
