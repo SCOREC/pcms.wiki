@@ -144,15 +144,13 @@ Create a SLURM submission script named `~/barn/runWdmCpl/submitCplAimosSlurm.sh`
 #!/bin/bash
 nodes=$1
 ppn=$2
-set -x
 sbatch -N $nodes -n $((nodes*ppn)) -t 10 --gres=gpu:$ppn ./runCplAimosSlurm.sh
-set +x
 ```
 
 Create a run script named `~/barn/runWdmCpl/runCplAimosSlurm.sh` with the following contents:
 
 ```
-#!/bin/bash -x 
+#!/bin/bash
 if [ "x$SLURM_NPROCS" = "x" ] 
 then
   if [ "x$SLURM_NTASKS_PER_NODE" = "x" ] 
@@ -174,7 +172,9 @@ mv /tmp/tmp.$SLURM_JOB_ID /tmp/hosts.$SLURM_JOB_ID
 source ~/barn/wdmapp_coupling/envCplAimosGnu.sh
 
 bin=~/barn/build-wdmCoupler-aimosGnu/src/cpl
+set -x
 mpirun -hostfile /tmp/hosts.$SLURM_JOB_ID -np ${SLURM_NPROCS} $bin 
+set +x
 
 rm /tmp/hosts.$SLURM_JOB_ID
 ```
