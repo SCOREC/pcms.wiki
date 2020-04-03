@@ -106,6 +106,10 @@ module load \
 export CMAKE_PREFIX_PATH=$CMAKE_PREFIX_PATH:~/barn/build-kokkos3-aimos-gnu74/install
 export kk=~/barn/kokkos
 export OMPI_CXX=$kk/bin/nvcc_wrapper
+export OMPI_CC=gcc
+export OMPI_FC=gfortran
+export CC=gcc
+export FC=gfortran
 
 export CUDA_DIR=/usr/local/cuda-10.2/
 export PATH=$PATH:${CUDA_DIR}/bin
