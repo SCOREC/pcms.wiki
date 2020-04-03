@@ -144,7 +144,7 @@ Create a SLURM submission script named `~/barn/runWdmCpl/submitCplAimosSlurm.sh`
 #!/bin/bash
 nodes=$1
 ppn=$2
-sbatch -N $nodes -n $((nodes*ppn)) -t 10 --gres=gpu:$ppn ./runCplAimosSlurm.sh
+sbatch -N $nodes -n $((nodes*ppn)) -t 5 --gres=gpu:$ppn ./runCplAimosSlurm.sh
 ```
 
 Create a run script named `~/barn/runWdmCpl/runCplAimosSlurm.sh` with the following contents:
@@ -192,7 +192,7 @@ cd ~/barn/runWdmCpl
 ./submitCplAimosSlurm.sh 1 4
 ```
 
-If all goes well a `slurm-<JOBID>.out` file will be created with the following output:
+If all goes well a `slurm-<JOBID>.out` file will be created with the following output (the ordering of the output may be different):
 
 ```
 Hello World on Kokkos execution space N6Kokkos4CudaE
