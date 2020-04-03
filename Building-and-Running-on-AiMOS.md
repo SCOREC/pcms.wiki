@@ -189,7 +189,7 @@ Submit the job on one node with four MPI processes:
 
 ```
 cd ~/barn/runWdmCpl
-/submitCplAimosSlurm.sh 1 4
+./submitCplAimosSlurm.sh 1 4
 ```
 
 If all goes well a `slurm-<JOBID>.out` file will be created with the following output:
