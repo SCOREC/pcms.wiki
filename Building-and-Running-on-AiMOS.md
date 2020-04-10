@@ -215,3 +215,8 @@ module load gcc/7.4.0/1 openmpi/3.1.4-mm5hjuq xgc1/passThroughCpl-dwsfurn
 `xgc-es` is now in your PATH.
 
 This version should support the pass-through coupler.
+
+
+## Running 
+
+See https://github.com/SCOREC/wdmapp_coupling_aimosScripts/blob/master/README.md
