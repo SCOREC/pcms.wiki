@@ -7,10 +7,14 @@
 
 ## Component Codes:
 
+Developments are targeting the `rpi` `XGC-Devel` branch (https://github.com/wdmapp/XGC-Devel/tree/rpi) and the GENE branch (coming soon).
+
+The previous ECP GENE and XGC (~November 2017 version) are in a read-only private repo: https://github.com/SCOREC/wdmapp_ecpXgcGene
+
 Build instructions for each code on the SCOREC RHEL7 and NERSC CORI systems are in the links below.
 
-[[XGC Coupling]]
+[[XGC Coupling]] (~November 2017 version)
 
-[[GENE Coupling]]
+[[GENE Coupling]] (ECP version)
 
 [[Our Coupling Library]]
