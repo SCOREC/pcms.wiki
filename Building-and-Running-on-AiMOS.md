@@ -172,7 +172,7 @@ Hello from kokkos thread i = 3
 Warning:  Preferred DataPlane "rdma" not found.Warning:  Preferred DataPlane "rdma" not found.Warning:  Preferred DataPlane "rdma" not found.
 ```
 
-## XGC
+## XGC1
 
 The following instructions are for accessing or building XGC from https://github.com/wdmapp/XGC1/commits/cws/passThroughCpl. This is the version used with ECP GENE with a few additional modifications to work with the pass-through coupler.
 
@@ -235,6 +235,64 @@ make install -j8
 `xgc-es` is now available in `~/barn/build-xgc1PassThrough-aimosGnu/install/bin/`
 
 
-## Running 
+## XGC-Devel
+
+The following instructions are for building XGC-Devel from https://github.com/wdmapp/XGC-Devel/tree/rpi . This is the latest/production version of XGC.
+
+### Manual install
+
+Clone the repo:
+
+```
+cd ~/barn/
+git clone https://github.com/wdmapp/XGC-Devel
+cd XGC-Devel
+git checkout rpi
+```
+
+Create an environment file `~/barn/XGC-Devel/envXgcAimosGnu.sh` with the following contents:
+
+```
+module use /gpfs/u/software/dcs-spack-install/v0133gcc/lmod/linux-rhel7-ppc64le/gcc/7.4.0-1/
+module load gcc/7.4.0/1 openmpi/3.1.4-mm5hjuq cmake/3.15.4-mnqjvz6
+module load \
+  adios/1.13.1-ev2p4am \
+  adios2/2.5.0-mklg6ph \
+  petsc/3.7.7-int32-hdf5+ftn-real-c-7ewou4w \
+  fftw/3.3.8-b2oxdb5 \
+  pkg-config/system-cyeqmxc \
+  cabana/develop-pdrz6py 
+```
+
+Source the environment file
+
+```
+source ~/barn/xgc1/envXgcAimosGnu.sh
+```
+
+Create a build directory, run cmake, then make:
+
+```
+cd ~/barn
+mkdir build-xgcDevelRpi-aimosGnu
+cd !$
+cmake ../XGC-Devel \
+  -DCMAKE_CXX_COMPILER=g++ \
+  -DCMAKE_C_COMPILER=gcc \
+  -DCMAKE_Fortran_COMPILER=gfortran \
+  -DXGC_USE_ADIOS1=ON \
+  -DXGC_USE_ADIOS2=ON \
+  -DXGC_USE_CABANA=ON \
+  -DXGC_USE_FusionIO=OFF \
+  -DUSE_SYSTEM_PSPLINE=OFF \
+  -DBUILD_TESTING=OFF
+
+make install -j8
+```
+
+`xgc-es-cpp` is now available in `~/barn/build-xgcDevelRpi-aimosGnu/install/bin/`
+
+
+## Running
 
 See https://github.com/SCOREC/wdmapp_coupling_aimosScripts/blob/master/README.md
