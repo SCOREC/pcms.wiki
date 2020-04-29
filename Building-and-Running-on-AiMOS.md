@@ -91,11 +91,11 @@ cd ~/barn
 source wdmapp_coupling/envCplAimosGnu.sh
 mkdir build-wdmCoupler-aimosGnu 
 cd !$
-cmake ../wdmapp_coupling/cpl -DCMAKE_CXX_COMPILER=mpicxx
+cmake ../wdmapp_coupling -DCMAKE_CXX_COMPILER=mpicxx
 make
 ```
 
-If all goes well, the `src/cpl` executable will be created.
+If all goes well, the `bin/cpl` executable will be created.
 
 ### Scripts for running the coupler
 
