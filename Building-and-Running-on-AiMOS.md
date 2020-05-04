@@ -11,6 +11,7 @@ Clone the repos:
 
 ```
 cd ~/barn
+git clone https://github.com/SCOREC/wdmapp_coupling_data.git
 git clone https://github.com/SCOREC/wdmapp_coupling.git
 git clone https://github.com/kokkos/kokkos.git
 cd kokkos
@@ -91,7 +92,7 @@ cd ~/barn
 source wdmapp_coupling/envCplAimosGnu.sh
 mkdir build-wdmCoupler-aimosGnu 
 cd !$
-cmake ../wdmapp_coupling -DCMAKE_CXX_COMPILER=mpicxx
+cmake ../wdmapp_coupling -DCMAKE_CXX_COMPILER=mpicxx -DTEST_DATA_DIR=~/barn/wdmapp_coupling_data
 make
 ```
 
