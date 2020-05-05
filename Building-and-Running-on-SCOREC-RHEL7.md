@@ -28,3 +28,10 @@ make
 ```
 
 If all goes well you will have a `cpl` binary in the `src` directory.
+
+## Test
+
+```
+cd build-wdmCoupler-rhel7
+ctest
+```
