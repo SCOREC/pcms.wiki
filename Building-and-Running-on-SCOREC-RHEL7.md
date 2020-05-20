@@ -15,7 +15,7 @@ make -j install
 ```
 
 ## Coupler
-## Setup
+### Setup
 
 Clone the repo and create a build directory:
 
@@ -48,7 +48,7 @@ export CUDA_DIR=/usr/local/cuda-10.2/
 export PATH=$PATH:${CUDA_DIR}/bin
 ```
 
-## Build
+### Build
 
 ```
 cd build-wdmCoupler-rhel7
@@ -58,7 +58,7 @@ make
 
 If all goes well you will have a `cpl` binary in the `src` directory.
 
-## Test
+### Test
 
 ```
 cd build-wdmCoupler-rhel7
