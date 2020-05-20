@@ -14,6 +14,7 @@ cmake ../kokkos -DCMAKE_CXX_COMPILER=/path/to/kokkos/bin/nvcc_wrapper -DKokkos_A
 make -j install
 ```
 
+## Coupler
 ## Setup
 
 Clone the repo and create a build directory:
