@@ -13,17 +13,29 @@ for dependencies.  *This needs to be done every time you create a new shell and
 build within it.*
 
 ```
-module purge
 module unuse /opt/scorec/spack/lmod/linux-rhel7-x86_64/Core
 module use /opt/scorec/spack/dev/lmod/linux-rhel7-x86_64/Core
-module load gcc mpich adios2
+module load gcc mpich adios2 \
+    fftw/3.3.8-rnniogk \
+    cmake/3.15.4-4m6f3eu
+
+export kk=/path/to/kokkos3/install
+export CMAKE_PREFIX_PATH=$CMAKE_PREFIX_PATH:$kk
+export MPICH_CXX=$kk/bin/nvcc_wrapper
+export MPICH_CC=gcc
+export MPICH_FC=gfortran
+export CC=gcc
+export FC=gfortran
+
+export CUDA_DIR=/usr/local/cuda-10.2/
+export PATH=$PATH:${CUDA_DIR}/bin
 ```
 
 ## Build
 
 ```
 cd build-wdmCoupler-rhel7
-cmake ../wdmapp_coupling/cpl -DCMAKE_CXX_COMPILER=mpicxx
+cmake ../wdmapp_coupling -DCMAKE_CXX_COMPILER=mpicxx -DTEST_DATA_DIR=/lore/cwsmith/develop/wdmapp_coupling_data
 make
 ```
 
