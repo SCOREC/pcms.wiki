@@ -1,3 +1,19 @@
+## Kokkos
+
+```
+git clone git@github.com:kokkos/kokkos.git
+cd kokkos
+git checkout 3.0.00
+cd -
+module use /opt/scorec/spack/dev/lmod/linux-rhel7-x86_64/Core
+module unuse /opt/scorec/spack/lmod/linux-rhel7-x86_64/Core
+module load gcc/7.4.0-c5aaloy cmake/3.15.4-4m6f3eu cuda/10.1-p7tcmhk
+mkdir build-kokkos3-rhel7-cuda
+cd !$
+cmake ../kokkos -DCMAKE_CXX_COMPILER=/path/to/kokkos/bin/nvcc_wrapper -DKokkos_ARCH_TURING75=ON -DKokkos_ENABLE_OPENMP=off -DKokkos_ENABLE_CUDA=on -DKokkos_ENABLE_CUDA_LAMBDA=on -DKokkos_ENABLE_DEBUG=on -DCMAKE_INSTALL_PREFIX=$PWD/install
+make -j install
+```
+
 ## Setup
 
 Clone the repo and create a build directory:
