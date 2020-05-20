@@ -10,7 +10,8 @@ module unuse /opt/scorec/spack/lmod/linux-rhel7-x86_64/Core
 module load gcc/7.4.0-c5aaloy cmake/3.15.4-4m6f3eu cuda/10.1-p7tcmhk
 mkdir build-kokkos3-rhel7-cuda
 cd !$
-cmake ../kokkos -DCMAKE_CXX_COMPILER=/path/to/kokkos/bin/nvcc_wrapper -DKokkos_ARCH_TURING75=ON -DKokkos_ENABLE_OPENMP=off -DKokkos_ENABLE_CUDA=on -DKokkos_ENABLE_CUDA_LAMBDA=on -DKokkos_ENABLE_DEBUG=on -DCMAKE_INSTALL_PREFIX=$PWD/install
+# this assume you are building on a machine with a NVIDIA Turing GPU (e.g., blockade, cranium, etc.)
+cmake ../kokkos -DCMAKE_CXX_COMPILER=../kokkos/bin/nvcc_wrapper -DKokkos_ARCH_TURING75=ON -DKokkos_ENABLE_OPENMP=off -DKokkos_ENABLE_CUDA=on -DKokkos_ENABLE_CUDA_LAMBDA=on -DKokkos_ENABLE_DEBUG=on -DCMAKE_INSTALL_PREFIX=$PWD/install
 make -j install
 ```
 
