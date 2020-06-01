@@ -58,6 +58,15 @@ make -j8 install
 
 See https://wdmapp.readthedocs.io/en/latest/machines/aimos.html .
 
+
+## XGC-Devel
+
+The following instructions are for building XGC-Devel from https://github.com/wdmapp/XGC-Devel/tree/rpi . This is the latest/production version of XGC.
+
+### Manual install
+
+https://wdmapp.readthedocs.io/en/latest/machines/aimos.html#xgc-devel
+
 ## Build Coupler
 
 ### Setup
@@ -97,6 +106,11 @@ make
 ```
 
 If all goes well, the `bin/cpl` executable will be created.
+
+
+## Running
+
+See https://github.com/SCOREC/wdmapp_coupling_aimosScripts/blob/master/README.md
 
 
 ## XGC1
@@ -161,15 +175,3 @@ make install -j8
 
 `xgc-es` is now available in `~/barn/build-xgc1PassThrough-aimosGnu/install/bin/`
 
-
-## XGC-Devel
-
-The following instructions are for building XGC-Devel from https://github.com/wdmapp/XGC-Devel/tree/rpi . This is the latest/production version of XGC.
-
-### Manual install
-
-https://wdmapp.readthedocs.io/en/latest/machines/aimos.html#xgc-devel
-
-## Running
-
-See https://github.com/SCOREC/wdmapp_coupling_aimosScripts/blob/master/README.md
