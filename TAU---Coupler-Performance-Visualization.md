@@ -2,6 +2,7 @@ Your spack install of wdmapp should already install `tau@develop+pthreads` as a 
 
 Within the job submission directory, run the following
 ```
+$ module unload darshan-runtime
 $ spack load tau@develop
 ```
 you might `export` these optional parameters
@@ -19,7 +20,7 @@ TAU_TRACK_MESSAGE=1
 TAU_CALLPATH_DEPTH=2
 TAU_PROFILE=1
 ```
-
+Also, ensure the coupler is compiled with this flag `-DPERFSTUBS_USE_TIMERS=ON`
 Run the job using either the `batch` script method or the `effis` method, pointing to the correct `tau_exec` install
 
 After the jobs runs successfully (TAU results are only produced after the application exits cleanly), there should be a `N` (number of processes) X 23 [0-22] profiles within the output `coupler` directory. Only a subset of these files are needed for visualization. Within this  `coupler` directory, run the following
