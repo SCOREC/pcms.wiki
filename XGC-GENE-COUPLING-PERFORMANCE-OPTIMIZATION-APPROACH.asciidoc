@@ -7,11 +7,26 @@ The XGC version used is the `rpi` branch of https://github.com/wdmapp/XGC-Devel
 The coupler version is https://github.com/Damilare06/wdmapp_coupling/tree/perfstubs built using my local `spack  setup` with the flag -DPERFSTUBS_USE_TIMERS=ON 
 
 The run scripts are adapted from the `effisConfigs` branch of git@github.com:SCOREC/testcases.git 
+We are running (1 to 25 timesteps of) the circular testcase provided by Gabriele at the `effisConfigs` branch of git@github.com:SCOREC/testcases
+
 
 #### SUGGESTED APPROACH
+
+Preliminary Actions
+
+- Identifying the most time-consuming loops in functions, 
+- Removing print statements from those loops, and when possible
+- Precomputing any data used by multiple/all loop iterations.
+
+In-depth actions
+
 https://drive.google.com/file/d/1_ec-Nasuw0EJv8Eojny3e6s5vV9iLTe9/view?usp=sharing[Here] is an image of the most expensive routines within the coupler and for which we are seeking hardware-level optimization using `tau`, which should have the following properties:
 
 - We propose to use `tau` hardware counter to identify cache misses
 - Begin at the function level and possibly with only one function at first
 - Show the cache performance within the functions; thereby facilitating cache-friendliness.
 - This `tau` implementation should be able to ignore `adios2` and `mpi` noise/ output for ease of tracing.
+- Which TAU counters to use?
+- How will you measure/record the?
+
+
