@@ -33,12 +33,12 @@ https://drive.google.com/file/d/1XrkMphFjJ8IGPxJUWze_-Gj_92huuply/view?usp=shari
 
 At a high level, 4 phases have been identified within `AssemDensiSendtoPart3`
 
-. setup1: creating the global 3D array
-. setup2: transferring some local and interpolated density values into the global array
-. exchange: performing the mpi_gather and reshuffle in the z direction
-. cleanup: freeing allocated memory
+- `setup1`: creating the global 3D array
+- `setup2`: transferring some local and interpolated density values into the global array
+- `exchange`: performing the mpi_gather and reshuffle in the z direction
+- `cleanup`: freeing allocated memory
 
-Expectation: Preliminary timing results show that
+Preliminary timing results show that
 
 ``` 
  5731 rank 1 setup1 took 0.009642 seconds
@@ -62,16 +62,17 @@ Expectation: Preliminary timing results show that
  5746 rank 3 cleanup took 0.000384 seconds
 ```
 
-Thus, `setup2` was the most expensive and should be optimized, if feasible.
+Notes:
+- `setup2` was the most expensive and should be optimized, if feasible.
 
-Moreover, `setup` and `cleanup` are performed for each timestep; this is not optimal, considering they are constant sized allocations and deallocations.
+- `setup1` and `cleanup` are performed for each timestep; this is not optimal, considering they involve constant-sized allocations and deallocations.
 
 #### Actions
 
 - **Code Cleanup**: Remove the fixed-size memory allocations and deallocations that occurs for each timestep within the most expensive routine - `AssemDensiSendtoPart3`. 
-- Expectation: No apparent time saving but better code and memory use.
-- Result: This has been done and the code for this is found https://github.com/Damilare06/wdmapp_coupling/blob/5d1fd90aa41ba118cbdfd0652e1945d9ac0fbd6d/src/dataprocess.cc[here].
+  - Expectation: No apparent time saving but better code and memory use.
+  - Result: This has been done and the code for this is found https://github.com/Damilare06/wdmapp_coupling/blob/5d1fd90aa41ba118cbdfd0652e1945d9ac0fbd6d/src/dataprocess.cc[here].
 
 - **Reduce copying**: Based on the results shown in this git issue, https://github.com/SCOREC/wdmapp_coupling/issues/95 .The second step would be to minimize the copying within the `setup2` phase defined https://github.com/Damilare06/wdmapp_coupling/blob/5d1fd90aa41ba118cbdfd0652e1945d9ac0fbd6d/src/dataprocess.cc#L548-L568[here] to gain some performance (since it is the most expensive chunk of the routine).
- - Expectation: Eliminating the iterative copy should gain some performance.
- - Results: My attempt to use `std::copy` proved difficult (and returns a seg-fault) as the third dimension of the `densinterpo` and `loc_data` has a varying size `p3->mylk0[i]`
+   - Expectation: Eliminating the iterative copy should gain some performance.
+   - Results: My attempt to use `std::copy` proved difficult (and returns a seg-fault) as the third dimension of the `densinterpo` and `loc_data` has a varying size `p3->mylk0[i]`
