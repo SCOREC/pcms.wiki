@@ -6,18 +6,18 @@
 - The run scripts is [here](https://github.com/Damilare06/testcases/tree/effisConfigs).We are running (1 to 25 timesteps of) the circular testcase provided by Gabriele
 
 
-### SUGGESTED APPROACH
+## SUGGESTED APPROACH
 
 ![Cut comparison](https://github.com/Damilare06/wdmapp_coupling/blob/9747a60f2fc6065d6d0e4c4ae6efee904b859910/ccomparison-25.jpg)
 
 The image above shows the most expensive routines within the coupler and for which we are seeking optimization using `tau`, which should have the following properties:
 
-Preliminary Actions
+#### Preliminary Actions
 - Remove print statements from within loops where possible
 - Precompute constant (non-changing) data used in multiple/all loop iteration e.g. (RK loops)
 - Identify and optimize the most time-consuming loops in function 
 
-#### Optimizing the Most Expensive routine - `AssemDensiSendtoPart3`
+##### Optimizing the Most Expensive routine - `AssemDensiSendtoPart3`
 
 At a high level, 4 phases have been identified within `AssemDensiSendtoPart3`
 
