@@ -33,10 +33,10 @@ https://drive.google.com/file/d/1XrkMphFjJ8IGPxJUWze_-Gj_92huuply/view?usp=shari
 
 At a high level, 4 phases have been identified within `AssemDensiSendtoPart3`
 
-- `setup1`: creating the global 3D array
-- `setup2`: transferring some local and interpolated density values into the global array
-- `exchange`: performing the mpi_gather and reshuffle in the z direction
-- `cleanup`: freeing allocated memory
+- [setup1](https://github.com/SCOREC/wdmapp_coupling/blob/1fa8726657fa356561e015ece53d7a23501eeab4/src/dataprocess.cc#L460-L469): creating the global 3D array
+- [setup2](https://github.com/SCOREC/wdmapp_coupling/blob/1fa8726657fa356561e015ece53d7a23501eeab4/src/dataprocess.cc#L486-L530): transferring some local and interpolated density values into the global array
+- [exchange](https://github.com/SCOREC/wdmapp_coupling/blob/1fa8726657fa356561e015ece53d7a23501eeab4/src/dataprocess.cc#L536-L583): performing the mpi_gather and reshuffle in the z direction
+- [cleanup](https://github.com/SCOREC/wdmapp_coupling/blob/1fa8726657fa356561e015ece53d7a23501eeab4/src/dataprocess.cc#L585-L603): freeing allocated memory
 
 Preliminary timing results show that
 
