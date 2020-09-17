@@ -1,4 +1,4 @@
-### VERSIONS USED 
+## VERSIONS USED 
 
 - The GENE version used is from the `rpi` branch of [GENE](https://github.com/phyboyzhang/gene)
 - The XGC version used is the `rpi` branch of [XGC](https://github.com/wdmapp/XGC-Devel)
@@ -8,24 +8,14 @@
 
 ### SUGGESTED APPROACH
 
-
 ![Cut comparison](https://github.com/Damilare06/wdmapp_coupling/blob/9747a60f2fc6065d6d0e4c4ae6efee904b859910/ccomparison-25.jpg)
 
 The image above shows the most expensive routines within the coupler and for which we are seeking optimization using `tau`, which should have the following properties:
 
 Preliminary Actions
-- Removing print statements from those loops, and when possible
-- Optimizing the most time-consuming loops in function 
-- Precomputing any data used by multiple/all loop iteration
-
-In-depth actions
-
-- We propose to use `tau` hardware counter to identify cache misses
-- Begin at the function level and possibly with only one function at first
-- Show the cache performance within the functions; thereby facilitating cache-friendliness.
-- This `tau` implementation should be able to ignore `adios2` and `mpi` noise/ output for ease of tracing.
-- Which TAU counters to use?
-- How will you measure/record the?
+- Remove print statements from within loops where possible
+- Precompute constant (non-changing) data used in multiple/all loop iteration e.g. (RK loops)
+- Identify and optimize the most time-consuming loops in function 
 
 #### Optimizing the Most Expensive routine - `AssemDensiSendtoPart3`
 
@@ -54,3 +44,14 @@ Notes:
 - **Reduce copying**: Based on the results shown in this git [issue](https://github.com/SCOREC/wdmapp_coupling/issues/95).The second step would be to minimize the copying within the `setup2` phase defined [here](https://github.com/Damilare06/wdmapp_coupling/blob/5d1fd90aa41ba118cbdfd0652e1945d9ac0fbd6d/src/dataprocess.cc#L548-L568) to gain some performance (since it is the most expensive chunk of the routine).
    - Expectation: Eliminating the iterative copy should gain some performance.
    - Results: My [attempt](https://github.com/Damilare06/wdmapp_coupling/blob/dca9052edbfd7e0a7199d2f5da40c70333cdfbe7/src/dataprocess.cc#L547) to use `std::copy` proved difficult (and returns a seg-fault) as the third dimension of the `densinterpo` and `loc_data` has a varying size `p3->mylk0[i]`
+
+
+
+In-depth actions
+
+- We propose to use `tau` hardware counter to identify cache misses
+- Begin at the function level and possibly with only one function at first
+- Show the cache performance within the functions; thereby facilitating cache-friendliness.
+- This `tau` implementation should be able to ignore `adios2` and `mpi` noise/ output for ease of tracing.
+- Which TAU counters to use?
+- How will you measure/record the?
