@@ -13,10 +13,10 @@ We are running (1 to 25 timesteps of) the circular testcase provided by Gabriele
 #### SUGGESTED APPROACH
 
 Preliminary Actions
-
-- Identifying the most time-consuming loops in functions, 
 - Removing print statements from those loops, and when possible
-- Precomputing any data used by multiple/all loop iterations.
+- Optimizing the most time-consuming loops in function 
+- Precomputing any data used by multiple/all loop iteration
+
 
 In-depth actions
 
@@ -30,3 +30,10 @@ https://drive.google.com/file/d/1XrkMphFjJ8IGPxJUWze_-Gj_92huuply/view?usp=shari
 - How will you measure/record the?
 
 
+**Code Cleanup**
+
+This involves removing the fixed-size memory allocations and deallocations that occurs for each timestep within the most expensive routine - `AssemDensiSendtoPart3` routine. This has been done and the code for this is found https://github.com/Damilare06/wdmapp_coupling/blob/5d1fd90aa41ba118cbdfd0652e1945d9ac0fbd6d/src/dataprocess.cc[here].
+
+**Performance saving**
+
+The second step would be to minimize the `setup` phase defined https://github.com/Damilare06/wdmapp_coupling/blob/5d1fd90aa41ba118cbdfd0652e1945d9ac0fbd6d/src/dataprocess.cc#L548-L568[here] to gain some performance 
