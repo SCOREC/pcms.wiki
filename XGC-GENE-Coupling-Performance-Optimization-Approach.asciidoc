@@ -35,5 +35,4 @@ https://drive.google.com/file/d/1XrkMphFjJ8IGPxJUWze_-Gj_92huuply/view?usp=shari
 This involves removing the fixed-size memory allocations and deallocations that occurs for each timestep within the most expensive routine - `AssemDensiSendtoPart3` routine. This has been done and the code for this is found https://github.com/Damilare06/wdmapp_coupling/blob/5d1fd90aa41ba118cbdfd0652e1945d9ac0fbd6d/src/dataprocess.cc[here].
 
 **Performance saving**
-
-The second step would be to minimize the `setup` phase defined https://github.com/Damilare06/wdmapp_coupling/blob/5d1fd90aa41ba118cbdfd0652e1945d9ac0fbd6d/src/dataprocess.cc#L548-L568[here] to gain some performance 
+Based on the results shown in this git issue, https://github.com/SCOREC/wdmapp_coupling/issues/95 .The second step would be to minimize the `setup` phase defined https://github.com/Damilare06/wdmapp_coupling/blob/5d1fd90aa41ba118cbdfd0652e1945d9ac0fbd6d/src/dataprocess.cc#L548-L568[here] to gain some performance (since it is the most expensive chunk of the routine)
