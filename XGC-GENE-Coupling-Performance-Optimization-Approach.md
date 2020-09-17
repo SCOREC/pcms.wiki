@@ -1,4 +1,4 @@
-#### VERSIONS USED 
+### VERSIONS USED 
 
 - The GENE version used is from the `rpi` branch of https://github.com/phyboyzhang/gene 
 - The XGC version used is the `rpi` branch of https://github.com/wdmapp/XGC-Devel 
@@ -7,19 +7,19 @@
 We are running (1 to 25 timesteps of) the circular testcase provided by Gabriele at the `effisConfigs` branch of https://github.com/SCOREC/testcases/tree/master
 
 
-#### SUGGESTED APPROACH
+### SUGGESTED APPROACH
+
+
+![Cut comparison](https://github.com/Damilare06/wdmapp_coupling/blob/9747a60f2fc6065d6d0e4c4ae6efee904b859910/ccomparison-25.jpg)
+
+The image above shows the most expensive routines within the coupler and for which we are seeking optimization using `tau`, which should have the following properties:
 
 Preliminary Actions
 - Removing print statements from those loops, and when possible
 - Optimizing the most time-consuming loops in function 
 - Precomputing any data used by multiple/all loop iteration
 
-
 In-depth actions
-
-![Cut comparison](https://github.com/Damilare06/wdmapp_coupling/blob/9747a60f2fc6065d6d0e4c4ae6efee904b859910/ccomparison-25.jpg)
-
-Above is an image of the most expensive routines within the coupler and for which we are seeking hardware-level optimization using `tau`, which should have the following properties:
 
 - We propose to use `tau` hardware counter to identify cache misses
 - Begin at the function level and possibly with only one function at first
