@@ -29,14 +29,52 @@ https://drive.google.com/file/d/1XrkMphFjJ8IGPxJUWze_-Gj_92huuply/view?usp=shari
 - Which TAU counters to use?
 - How will you measure/record the?
 
+#### Optimizing the Most Expensive routine - `AssemDensiSendtoPart3`
 
-**Code Cleanup**
+At a high level, 4 phases have been identified within `AssemDensiSendtoPart3`
 
-This involves removing the fixed-size memory allocations and deallocations that occurs for each timestep within the most expensive routine - `AssemDensiSendtoPart3` routine. This has been done and the code for this is found https://github.com/Damilare06/wdmapp_coupling/blob/5d1fd90aa41ba118cbdfd0652e1945d9ac0fbd6d/src/dataprocess.cc[here].
+. setup1: creating the global 3D array
+. setup2: transferring some local and interpolated density values into the global array
+. exchange: performing the mpi_gather and reshuffle in the z direction
+. cleanup: freeing allocated memory
 
-**Performance saving**
+Expectation: Preliminary timing results show that
 
-Based on the results shown in this git issue, https://github.com/SCOREC/wdmapp_coupling/issues/95 .The second step would be to minimize the `setup` phase defined https://github.com/Damilare06/wdmapp_coupling/blob/5d1fd90aa41ba118cbdfd0652e1945d9ac0fbd6d/src/dataprocess.cc#L548-L568[here] to gain some performance (since it is the most expensive chunk of the routine).
+``` 
+ 5731 rank 1 setup1 took 0.009642 seconds
+ 5732 rank 0 setup1 took 0.009823 seconds
+ 5733 rank 2 setup1 took 0.025053 seconds
+ 5734 rank 3 setup1 took 0.025047 seconds
 
-Eliminating the iterative copy should gain some performance.
-My attempt to use `std::copy` proved difficult as the third dimension of the `densinterpo` and `loc_data` has a varying size `p3->mylk0[i]`
+ 5735 rank 1 setup2 took 1.436609 seconds
+ 5736 rank 0 setup2 took 1.469711 seconds
+ 5741 rank 2 setup2 took 3.735463 seconds
+ 5742 rank 3 setup2 took 3.735804 seconds
+
+ 5737 rank 0 exchange took 0.113759 seconds
+ 5738 rank 1 exchange took 0.140350 seconds
+ 5743 rank 2 exchange took 0.237557 seconds
+ 5744 rank 3 exchange took 0.236666 seconds
+
+ 5739 rank 0 cleanup took 0.000424 seconds
+ 5740 rank 1 cleanup took 0.000430 seconds
+ 5745 rank 2 cleanup took 0.000416 seconds
+ 5746 rank 3 cleanup took 0.000384 seconds
+```
+Thus, `setup2` was the most expensive and should be optimized, if feasible.
+
+Moreover, `setup` and `cleanup` are performed for each timestep; this is not optimal, considering they are constant sized allocations and deallocations.
+
+#### Actions
+
+- **Code Cleanup**: Remove the fixed-size memory allocations and deallocations that occurs for each timestep within the most expensive routine - `AssemDensiSendtoPart3`. 
+
+Expectation: No apparent time saving but better code and memory use.
+
+Result: This has been done and the code for this is found https://github.com/Damilare06/wdmapp_coupling/blob/5d1fd90aa41ba118cbdfd0652e1945d9ac0fbd6d/src/dataprocess.cc[here].
+
+- **Reduce copying**: Based on the results shown in this git issue, https://github.com/SCOREC/wdmapp_coupling/issues/95 .The second step would be to minimize the copying within the `setup` phase defined https://github.com/Damilare06/wdmapp_coupling/blob/5d1fd90aa41ba118cbdfd0652e1945d9ac0fbd6d/src/dataprocess.cc#L548-L568[here] to gain some performance (since it is the most expensive chunk of the routine).
+
+Expectation: Eliminating the iterative copy should gain some performance.
+
+Results: My attempt to use `std::copy` proved difficult (and returns a seg-fault) as the third dimension of the `densinterpo` and `loc_data` has a varying size `p3->mylk0[i]`
