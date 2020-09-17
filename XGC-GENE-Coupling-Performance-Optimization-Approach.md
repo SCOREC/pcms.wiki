@@ -20,7 +20,9 @@ Preliminary Actions
 
 In-depth actions
 
-[Here](https://github.com/Damilare06/wdmapp_coupling/blob/9747a60f2fc6065d6d0e4c4ae6efee904b859910/ccomparison-25.jpg) is an image of the most expensive routines within the coupler and for which we are seeking hardware-level optimization using `tau`, which should have the following properties:
+![Cut comparison](https://github.com/Damilare06/wdmapp_coupling/blob/9747a60f2fc6065d6d0e4c4ae6efee904b859910/ccomparison-25.jpg)
+
+Above is an image of the most expensive routines within the coupler and for which we are seeking hardware-level optimization using `tau`, which should have the following properties:
 
 - We propose to use `tau` hardware counter to identify cache misses
 - Begin at the function level and possibly with only one function at first
