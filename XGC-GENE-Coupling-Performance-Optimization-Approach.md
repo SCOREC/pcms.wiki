@@ -12,8 +12,8 @@
 
 The image above shows the most expensive routines within the coupler and for which we are seeking optimization using `tau`, which should have the following properties:
 
-#### Preliminary Actions
-- Remove print statements from within loops where possible
+#### Software Optimization Actions
+- Remove and/or minimize print statements within loops (where possible)
 - Precompute constant (non-changing) data used in multiple/all loop iteration e.g. (RK loops)
 - Identify and optimize the most time-consuming loops in function 
 
@@ -23,10 +23,10 @@ At a high level, 4 phases have been identified within `AssemDensiSendtoPart3`
 
 - [setup1](https://github.com/SCOREC/wdmapp_coupling/blob/1fa8726657fa356561e015ece53d7a23501eeab4/src/dataprocess.cc#L460-L469): creating the global 3D array
 - [setup2](https://github.com/SCOREC/wdmapp_coupling/blob/1fa8726657fa356561e015ece53d7a23501eeab4/src/dataprocess.cc#L486-L530): transferring some local and interpolated density values into the global array
-- [exchange](https://github.com/SCOREC/wdmapp_coupling/blob/1fa8726657fa356561e015ece53d7a23501eeab4/src/dataprocess.cc#L536-L583): performing the mpi_gather and reshuffle in the z direction
+- [exchange](https://github.com/SCOREC/wdmapp_coupling/blob/1fa8726657fa356561e015ece53d7a23501eeab4/src/dataprocess.cc#L536-L583): performing the mpi_gather and reshuffle in the z-direction
 - [cleanup](https://github.com/SCOREC/wdmapp_coupling/blob/1fa8726657fa356561e015ece53d7a23501eeab4/src/dataprocess.cc#L585-L603): freeing allocated memory
 
-Preliminary `MPI_Wtime` timing for the 4 phases within the routine show that:
+Preliminary `MPI_Wtime` timing for the 4 phases within the routine shows that:
 
 ![phase timing](https://github.com/Damilare06/wdmapp_coupling/blob/perfstub/Assem-timing-1.jpg)
 
@@ -35,13 +35,11 @@ Notes:
 
 - `setup1` and `cleanup` are performed for each timestep; this is not optimal, considering they involve constant-sized allocations and deallocations.
 
-#### Actions
+#### Execution
 
-- **Code Cleanup**: Remove the fixed-size memory allocations and deallocations that occurs for each timestep within the most expensive routine - `AssemDensiSendtoPart3`. 
-  - Expectation: No apparent time saving but better code and memory use.
-  - Result: This has been done and the code for this is found [here](https://github.com/Damilare06/wdmapp_coupling/blob/5d1fd90aa41ba118cbdfd0652e1945d9ac0fbd6d/src/dataprocess.cc).
+- **Code Cleanup**: Remove the fixed-size memory allocations and deallocations that occurs for each timestep within the routine - `AssemDensiSendtoPart3`. This is expected to offer no significant time saving but it would promote better coding practice and efficient memory use during scaling and production runs. A [version](https://github.com/Damilare06/wdmapp_coupling/blob/5d1fd90aa41ba118cbdfd0652e1945d9ac0fbd6d/src/dataprocess.cc) of this routine has been modified to include this change. Further action would be to replicate similar allocation and deallocation extractions to be outside the loop for other routines.
 
-- **Reduce copying**: Based on the results shown in this git [issue](https://github.com/SCOREC/wdmapp_coupling/issues/95).The second step would be to minimize the copying within the `setup2` phase defined [here](https://github.com/Damilare06/wdmapp_coupling/blob/5d1fd90aa41ba118cbdfd0652e1945d9ac0fbd6d/src/dataprocess.cc#L548-L568) to gain some performance (since it is the most expensive chunk of the routine).
+- **Reduce copying**: Based on the results shown in this git [issue](https://github.com/SCOREC/wdmapp_coupling/issues/95). The second step would be to minimize the copying within the `setup2` phase defined [here](https://github.com/Damilare06/wdmapp_coupling/blob/5d1fd90aa41ba118cbdfd0652e1945d9ac0fbd6d/src/dataprocess.cc#L548-L568) to gain some performance (since it is the most expensive chunk of the routine).
    - Expectation: Eliminating the iterative copy should gain some performance.
    - Results: My [attempt](https://github.com/Damilare06/wdmapp_coupling/blob/dca9052edbfd7e0a7199d2f5da40c70333cdfbe7/src/dataprocess.cc#L547) to use `std::copy` proved difficult (and returns a seg-fault) as the third dimension of the `densinterpo` and `loc_data` has a varying size `p3->mylk0[i]`
 
