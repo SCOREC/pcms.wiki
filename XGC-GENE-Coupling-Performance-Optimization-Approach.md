@@ -53,7 +53,7 @@ Notes:
 
 - **Code Cleanup**: Remove the fixed-size memory allocations and deallocations that occurs for each timestep within the most expensive routine - `AssemDensiSendtoPart3`. 
   - Expectation: No apparent time saving but better code and memory use.
-  - Result: This has been done and the code for this is found https://github.com/Damilare06/wdmapp_coupling/blob/5d1fd90aa41ba118cbdfd0652e1945d9ac0fbd6d/src/dataprocess.cc[here].
+  - Result: This has been done and the code for this is found [here](https://github.com/Damilare06/wdmapp_coupling/blob/5d1fd90aa41ba118cbdfd0652e1945d9ac0fbd6d/src/dataprocess.cc).
 
 - **Reduce copying**: Based on the results shown in this git issue, https://github.com/SCOREC/wdmapp_coupling/issues/95 .The second step would be to minimize the copying within the `setup2` phase defined https://github.com/Damilare06/wdmapp_coupling/blob/5d1fd90aa41ba118cbdfd0652e1945d9ac0fbd6d/src/dataprocess.cc#L548-L568[here] to gain some performance (since it is the most expensive chunk of the routine).
    - Expectation: Eliminating the iterative copy should gain some performance.
