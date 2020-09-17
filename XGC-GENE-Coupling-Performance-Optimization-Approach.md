@@ -38,29 +38,9 @@ At a high level, 4 phases have been identified within `AssemDensiSendtoPart3`
 - [exchange](https://github.com/SCOREC/wdmapp_coupling/blob/1fa8726657fa356561e015ece53d7a23501eeab4/src/dataprocess.cc#L536-L583): performing the mpi_gather and reshuffle in the z direction
 - [cleanup](https://github.com/SCOREC/wdmapp_coupling/blob/1fa8726657fa356561e015ece53d7a23501eeab4/src/dataprocess.cc#L585-L603): freeing allocated memory
 
-Preliminary timing results show that
+Preliminary `MPI_Wtime` timing for the 4 phases within the routine show that:
 
-``` 
- 5731 rank 1 setup1 took 0.009642 seconds
- 5732 rank 0 setup1 took 0.009823 seconds
- 5733 rank 2 setup1 took 0.025053 seconds
- 5734 rank 3 setup1 took 0.025047 seconds
-
- 5735 rank 1 setup2 took 1.436609 seconds
- 5736 rank 0 setup2 took 1.469711 seconds
- 5741 rank 2 setup2 took 3.735463 seconds
- 5742 rank 3 setup2 took 3.735804 seconds
-
- 5737 rank 0 exchange took 0.113759 seconds
- 5738 rank 1 exchange took 0.140350 seconds
- 5743 rank 2 exchange took 0.237557 seconds
- 5744 rank 3 exchange took 0.236666 seconds
-
- 5739 rank 0 cleanup took 0.000424 seconds
- 5740 rank 1 cleanup took 0.000430 seconds
- 5745 rank 2 cleanup took 0.000416 seconds
- 5746 rank 3 cleanup took 0.000384 seconds
-```
+![phase timing](https://github.com/Damilare06/wdmapp_coupling/blob/perfstub/Assem-timing-1.jpg)
 
 Notes:
 - `setup2` was the most expensive and should be optimized, if feasible.
