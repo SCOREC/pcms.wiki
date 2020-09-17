@@ -1,7 +1,7 @@
 ### VERSIONS USED 
 
-- The GENE version used is from the `rpi` branch of https://github.com/phyboyzhang/gene 
-- The XGC version used is the `rpi` branch of https://github.com/wdmapp/XGC-Devel 
+- The GENE version used is from the `rpi` branch of [GENE](https://github.com/phyboyzhang/gene)
+- The XGC version used is the `rpi` branch of [XGC](https://github.com/wdmapp/XGC-Devel)
 - The coupler version is https://github.com/Damilare06/wdmapp_coupling/tree/perfstubs built using my local `spack  setup` with the flag -DPERFSTUBS_USE_TIMERS=ON 
 - The run scripts are adapted from the `effisConfigs` branch of https://github.com/SCOREC/testcases 
 We are running (1 to 25 timesteps of) the circular testcase provided by Gabriele at the `effisConfigs` branch of https://github.com/SCOREC/testcases/tree/master
