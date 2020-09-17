@@ -55,6 +55,6 @@ Notes:
   - Expectation: No apparent time saving but better code and memory use.
   - Result: This has been done and the code for this is found [here](https://github.com/Damilare06/wdmapp_coupling/blob/5d1fd90aa41ba118cbdfd0652e1945d9ac0fbd6d/src/dataprocess.cc).
 
-- **Reduce copying**: Based on the results shown in this git issue, https://github.com/SCOREC/wdmapp_coupling/issues/95 .The second step would be to minimize the copying within the `setup2` phase defined https://github.com/Damilare06/wdmapp_coupling/blob/5d1fd90aa41ba118cbdfd0652e1945d9ac0fbd6d/src/dataprocess.cc#L548-L568[here] to gain some performance (since it is the most expensive chunk of the routine).
+- **Reduce copying**: Based on the results shown in this git [issue](https://github.com/SCOREC/wdmapp_coupling/issues/95).The second step would be to minimize the copying within the `setup2` phase defined [here](https://github.com/Damilare06/wdmapp_coupling/blob/5d1fd90aa41ba118cbdfd0652e1945d9ac0fbd6d/src/dataprocess.cc#L548-L568) to gain some performance (since it is the most expensive chunk of the routine).
    - Expectation: Eliminating the iterative copy should gain some performance.
    - Results: My [attempt](https://github.com/Damilare06/wdmapp_coupling/blob/dca9052edbfd7e0a7199d2f5da40c70333cdfbe7/src/dataprocess.cc#L547) to use `std::copy` proved difficult (and returns a seg-fault) as the third dimension of the `densinterpo` and `loc_data` has a varying size `p3->mylk0[i]`
