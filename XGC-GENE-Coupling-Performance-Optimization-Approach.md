@@ -34,7 +34,7 @@ Notes:
 - `setup2` was the most expensive and should be optimized, if feasible.
 - `setup1` and `cleanup` are performed for each timestep; this is not optimal, considering they involve constant-sized allocations and deallocations.
 
-#### Execution
+#### Optimization Steps
 
 **Code Cleanup**: This involves removing the fixed-size memory allocations and deallocations that occurs during each RK loop (within the routine). This is expected to offer no significant time saving but it would promote better coding practice and efficient memory use during scaling and production runs. A [version](https://github.com/Damilare06/wdmapp_coupling/blob/5d1fd90aa41ba118cbdfd0652e1945d9ac0fbd6d/src/dataprocess.cc) of this routine has been modified to include this change. Further action would be to replicate similar allocation and deallocation extractions to be outside the loop for other routines.
 
