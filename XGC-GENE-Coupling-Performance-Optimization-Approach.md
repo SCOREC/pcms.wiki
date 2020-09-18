@@ -1,4 +1,4 @@
-## VERSIONS USED 
+## Versions Used
 
 - The GENE version used is from the `rpi` branch of [GENE](https://github.com/phyboyzhang/gene)
 - The XGC version used is the `rpi` branch of [XGC](https://github.com/wdmapp/XGC-Devel)
@@ -6,7 +6,7 @@
 - The run scripts is [here](https://github.com/Damilare06/testcases/tree/effisConfigs).We are running (1 to 25 timesteps of) the circular testcase provided by Gabriele
 
 
-## EXISTING PERFORMANCE OVERVIEW
+## Existing Performance Overview
 
 ![Cut comparison](https://github.com/Damilare06/wdmapp_coupling/blob/9747a60f2fc6065d6d0e4c4ae6efee904b859910/ccomparison-25.jpg)
 
@@ -43,4 +43,4 @@ Notes:
 
 #### Hardware Optimization Actions
 
-In the event that the above methods fail to deliver desirable improvements, we would use the `TAU` hardware performance counters for performance analysis, including identifying cache misses and FLOPS measurement. This approach would be tested on a single function (considering a function-level analysis) to highlight the cache performance within the function; thereby verifying and improving cache-friendliness, if lacking. Also, this `TAU` implementation would be setup to ignore `adios2` and `mpi` noise/ output for ease of tracing. Once at this stage of the analysis, some decisions have to be made such as deciding what events to measure, how many `TAU` counters to use (papi, cpu, linux) and how to ignore timing for the adios2 and mpi routines. Given Summit's support of `papi`, the tau papi counter would be used. The expectation for this action is that it points to hotspots within the coupler that can be optimized, either for memory optimization or for performance improvement.
+In the event that the above software optimization actions fail to deliver desirable improvements, we would use the `TAU` hardware performance counters for performance analysis, including identifying cache misses and FLOPS measurement. This approach would be tested on a single function (considering a function-level analysis) to highlight the cache performance within the function; thereby verifying and improving cache-friendliness, if lacking. Also, this `TAU` implementation would be setup to ignore `adios2` and `mpi` noise/ output for ease of tracing. Once at this stage of the analysis, some decisions have to be made such as deciding what events to measure, how many `TAU` counters to use (papi, cpu, linux) and how to ignore timing for the adios2 and mpi routines. Given Summit's support of `papi`, the tau papi counter would be used. The expectation for this action is that it points to hotspots within the coupler that can be optimized, either for memory optimization or for performance improvement.
