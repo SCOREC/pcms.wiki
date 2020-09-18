@@ -3,7 +3,7 @@
 - The GENE version used is from the `rpi` branch of [GENE](https://github.com/phyboyzhang/gene)
 - The XGC version used is the `rpi` branch of [XGC](https://github.com/wdmapp/XGC-Devel)
 - [This](https://github.com/Damilare06/wdmapp_coupling/tree/perfstubs) is the coupler version used, built using my local `spack  setup` with the flag `-DPERFSTUBS_USE_TIMERS=ON`
-- The run scripts is [here](https://github.com/Damilare06/testcases/tree/effisConfigs).We are running (1 to 25 timesteps of) the circular testcase provided by Gabriele
+- The run script is [here](https://github.com/Damilare06/testcases/tree/effisConfigs).We are running (1 to 25 timesteps of) the circular testcase provided by Gabriele
 
 
 ## Existing Performance Overview
