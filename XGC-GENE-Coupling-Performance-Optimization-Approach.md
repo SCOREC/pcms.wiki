@@ -17,7 +17,7 @@ The image above shows the most expensive routines within the coupler and for whi
 2. Precompute constant (non-changing) data used in multiple/all loop iteration e.g. (RK loops)
 3. Identify and optimize the most time-consuming loops in function 
 
-##### Optimizing the Most Expensive routine - `AssemDensiSendtoPart3`
+### Optimizing the Most Expensive routine - `AssemDensiSendtoPart3`
 
 At a high level, 4 phases have been identified within `AssemDensiSendtoPart3`
 
