@@ -13,18 +13,18 @@
 The image above shows the most expensive routines within the coupler and for which we are seeking optimization using `tau`, which should have the following properties:
 
 #### Software Optimization Actions
-- Remove and/or minimize print statements within loops (where possible)
-- Precompute constant (non-changing) data used in multiple/all loop iteration e.g. (RK loops)
-- Identify and optimize the most time-consuming loops in function 
+1. Remove and/or minimize print statements within loops (where possible)
+2. Precompute constant (non-changing) data used in multiple/all loop iteration e.g. (RK loops)
+3. Identify and optimize the most time-consuming loops in function 
 
 ##### Optimizing the Most Expensive routine - `AssemDensiSendtoPart3`
 
 At a high level, 4 phases have been identified within `AssemDensiSendtoPart3`
 
-- [setup1](https://github.com/SCOREC/wdmapp_coupling/blob/1fa8726657fa356561e015ece53d7a23501eeab4/src/dataprocess.cc#L460-L469): creating the global 3D array
-- [setup2](https://github.com/SCOREC/wdmapp_coupling/blob/1fa8726657fa356561e015ece53d7a23501eeab4/src/dataprocess.cc#L486-L530): transferring some local and interpolated density values into the global array
-- [exchange](https://github.com/SCOREC/wdmapp_coupling/blob/1fa8726657fa356561e015ece53d7a23501eeab4/src/dataprocess.cc#L536-L583): performing the mpi_gather and reshuffle in the z-direction
-- [cleanup](https://github.com/SCOREC/wdmapp_coupling/blob/1fa8726657fa356561e015ece53d7a23501eeab4/src/dataprocess.cc#L585-L603): freeing allocated memory
+1. [setup1](https://github.com/SCOREC/wdmapp_coupling/blob/1fa8726657fa356561e015ece53d7a23501eeab4/src/dataprocess.cc#L460-L469): creating the global 3D array
+2. [setup2](https://github.com/SCOREC/wdmapp_coupling/blob/1fa8726657fa356561e015ece53d7a23501eeab4/src/dataprocess.cc#L486-L530): transferring some local and interpolated density values into the global array
+3. [exchange](https://github.com/SCOREC/wdmapp_coupling/blob/1fa8726657fa356561e015ece53d7a23501eeab4/src/dataprocess.cc#L536-L583): performing the mpi_gather and reshuffle in the z-direction
+4. [cleanup](https://github.com/SCOREC/wdmapp_coupling/blob/1fa8726657fa356561e015ece53d7a23501eeab4/src/dataprocess.cc#L585-L603): freeing allocated memory
 
 Preliminary `MPI_Wtime` timing for the 4 phases within the routine shows that:
 
@@ -43,11 +43,7 @@ Notes:
 
 
 
-In-depth actions
-
-- We propose to use `tau` hardware counter to identify cache misses
-- Begin at the function level and possibly with only one function at first
-- Show the cache performance within the functions; thereby facilitating cache-friendliness.
-- This `tau` implementation should be able to ignore `adios2` and `mpi` noise/ output for ease of tracing.
+**Further actions**
+In the event that the above methods fail to deliver desirable improvements, we would use the `TAU` hardware performance counters for performance analysis, involving identifying cache misses. This approach would be tested on a single function (considering a function-level analysis) to highlight the cache performance within the function; thereby verifying and improving cache-friendliness, if lacking. Also, this `TAU` implementation would be setup to ignore `adios2` and `mpi` noise/ output for ease of tracing.
 - Which TAU counters to use?
 - How will you measure/record the?
