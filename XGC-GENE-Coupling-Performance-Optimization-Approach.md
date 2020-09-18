@@ -6,11 +6,11 @@
 - The run scripts is [here](https://github.com/Damilare06/testcases/tree/effisConfigs).We are running (1 to 25 timesteps of) the circular testcase provided by Gabriele
 
 
-## SUGGESTED APPROACH
+## EXISTING PERFORMANCE OVERVIEW
 
 ![Cut comparison](https://github.com/Damilare06/wdmapp_coupling/blob/9747a60f2fc6065d6d0e4c4ae6efee904b859910/ccomparison-25.jpg)
 
-The image above shows the most expensive routines within the coupler and for which we are seeking optimization using `tau`.
+The image above shows the most expensive routines within the coupler and for which we are seeking optimization using `tau`. It also shows the load imbalance within the coupler, which can be attributed to the parallelization (with most expensive routines not being done by all processes because they represent different dimensions). This imbalance might also be minimized.
 
 #### Software Optimization Actions
 1. Remove and/or minimize print statements within loops (where possible)
@@ -41,7 +41,6 @@ Notes:
 **Reduce copying**: Based on the results shown above, `setup2` should be optimized via minimizing the copying shown [here](https://github.com/Damilare06/wdmapp_coupling/blob/5d1fd90aa41ba118cbdfd0652e1945d9ac0fbd6d/src/dataprocess.cc#L548-L568) to gain some performance (since it is the most expensive chunk of the routine). We expect this to give a more significant performance gain. My [attempt](https://github.com/Damilare06/wdmapp_coupling/blob/dca9052edbfd7e0a7199d2f5da40c70333cdfbe7/src/dataprocess.cc#L547) to use `std::copy` proved difficult (and returns a seg-fault) as the third dimension of the `densinterpo` and `loc_data` has a varying size `p3->mylk0[i]`
 
 
-
-#### Software Optimization Actions
+#### Hardware Optimization Actions
 
 In the event that the above methods fail to deliver desirable improvements, we would use the `TAU` hardware performance counters for performance analysis, including identifying cache misses and FLOPS measurement. This approach would be tested on a single function (considering a function-level analysis) to highlight the cache performance within the function; thereby verifying and improving cache-friendliness, if lacking. Also, this `TAU` implementation would be setup to ignore `adios2` and `mpi` noise/ output for ease of tracing. Once at this stage of the analysis, some decisions have to be made such as deciding what events to measure, how many `TAU` counters to use (papi, cpu, linux) and how to ignore timing for the adios2 and mpi routines. Given Summit's support of `papi`, the tau papi counter would be used. The expectation for this action is that it points to hotspots within the coupler that can be optimized, either for memory optimization or for performance improvement.
