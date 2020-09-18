@@ -29,7 +29,6 @@ At a high level, 4 phases have been identified within `AssemDensiSendtoPart3`
 Preliminary `MPI_Wtime` timing for the 4 phases within the routine shows that:
 
 ![phase timing](https://github.com/Damilare06/wdmapp_coupling/blob/perfstub/Assem-timing-1.jpg)
-
 Notes:
 - `setup2` was the most expensive and should be optimized, if feasible.
 - `setup1` and `cleanup` are performed for each timestep; this is not optimal, considering they involve constant-sized allocations and deallocations.
