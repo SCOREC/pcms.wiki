@@ -10,7 +10,7 @@
 
 ![Cut comparison](https://github.com/Damilare06/wdmapp_coupling/blob/9747a60f2fc6065d6d0e4c4ae6efee904b859910/ccomparison-25.jpg)
 
-The image above shows the most expensive routines within the coupler and for which we are seeking optimization using `tau`. It also shows the load imbalance within the coupler, which can be attributed to the parallelization (with most expensive routines not being done by all processes because they represent different dimensions). This imbalance might also be minimized.
+The image above shows the most expensive routines within the coupler and for which we are seeking optimization using `tau`. It also shows the load imbalance, which can be attributed to the parallelization (with most expensive routines not being done by all processes because they represent different dimensions). This imbalance might also be minimized.
 
 #### Software Optimization Actions
 1. Remove and/or minimize print statements within loops (where possible)
