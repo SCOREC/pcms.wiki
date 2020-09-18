@@ -32,7 +32,6 @@ Preliminary `MPI_Wtime` timing for the 4 phases within the routine shows that:
 
 Notes:
 - `setup2` was the most expensive and should be optimized, if feasible.
-
 - `setup1` and `cleanup` are performed for each timestep; this is not optimal, considering they involve constant-sized allocations and deallocations.
 
 #### Execution
@@ -44,6 +43,5 @@ Notes:
 
 
 **Further actions**
-In the event that the above methods fail to deliver desirable improvements, we would use the `TAU` hardware performance counters for performance analysis, involving identifying cache misses. This approach would be tested on a single function (considering a function-level analysis) to highlight the cache performance within the function; thereby verifying and improving cache-friendliness, if lacking. Also, this `TAU` implementation would be setup to ignore `adios2` and `mpi` noise/ output for ease of tracing.
-- Which TAU counters to use?
+In the event that the above methods fail to deliver desirable improvements, we would use the `TAU` hardware performance counters for performance analysis, including identifying cache misses and FLOPS measurement. This approach would be tested on a single function (considering a function-level analysis) to highlight the cache performance within the function; thereby verifying and improving cache-friendliness, if lacking. Also, this `TAU` implementation would be setup to ignore `adios2` and `mpi` noise/ output for ease of tracing. Once at this stage of the analysis, some decisions have to be made such as what `TAU` counter to use (PAPI vs PCL)?
 - How will you measure/record the?
