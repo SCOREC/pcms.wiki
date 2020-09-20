@@ -42,6 +42,7 @@ Notes:
 
 From sources such as [here](http://www.cplusplus.com/forum/general/103106/), `std::copy` is deemed afast copying function within the C++ library. So we decided to use it to copy the entire buffer from `&densinterpo[0][0][0]` to `&densinterpo[0][0][0]+(p1->li0)*(p1->lj0)*(p3->mylk0[p1->li0])` into the buffer, starting at `&loc_data[0][0][0]`. My [attempt](https://github.com/Damilare06/wdmapp_coupling/blob/dca9052edbfd7e0a7199d2f5da40c70333cdfbe7/src/dataprocess.cc#L547) to use `std::copy` proved difficult (and returns a `seg-fault`) as the third dimension of the `densinterpo` and `loc_data` has a varying size `p3->mylk0[i]`. My guess is that since `p3->mylk0[i]` varies on each process, this is not a `regular` 3D memory chunk that can be copied using this method.
 
+Alternatively, I used a pointer copy method seen here [here](https://github.com/Damilare06/wdmapp_coupling/blob/0a56e7731782e5913bbb9b83e4b5fe0256c1fd9a/src/dataprocess.cc#L550) but got no performance gain (most likely given its deployment within the loop).
 
 ## Hardware Optimization Actions
 
