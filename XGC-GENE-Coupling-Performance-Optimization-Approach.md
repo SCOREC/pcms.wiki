@@ -50,18 +50,18 @@ In the event that the above software optimization actions fail to deliver desira
 
 
 **UPDATE**
-I proceeded to optimize the initialization of the routines to 0 by utilizing the calloc method [here](https://github.com/Damilare06/wdmapp_coupling/blob/ce5f5fe72b982db16be4501a119c9da1d604f349/src/dataprocess.cc#L567). However, there were no gains.  `AssemDensiSendtoPart3` involved only dense matrix operations. Some answers to the questions raised on the 09/24/20 meeting are listed below. 
-For each RK loop, there is a loop over each point in the toroidal space (y-direction) and in the radial direction (r ~ each flux surface), do the following:
+I proceeded to optimize the initialization (to 0) of some arrays within the routines by utilizing the calloc method as shown [here](https://github.com/Damilare06/wdmapp_coupling/blob/ce5f5fe72b982db16be4501a119c9da1d604f349/src/dataprocess.cc#L567). However, there were no gains.  Moreover, `AssemDensiSendtoPart3` involved only dense matrix operations and some answers to the questions raised on the 09/24/20 meeting are listed below. 
+
+For each RK loop, there is a loop over each point in the toroidal space (y-direction) and in the radial direction (r ~ each flux surface), that does the following:
 
 What are the operands? 
 1. Sum the count of all nodes from the beginning of the coupling regime to the current flux surface for the xgc mesh [here](https://github.com/Damilare06/wdmapp_coupling/blob/ce5f5fe72b982db16be4501a119c9da1d604f349/src/dataprocess.cc#L609)
 2. From this beginning node, copy all nodal density values from a `tmp` 2D array into a 1D array [here](https://github.com/Damilare06/wdmapp_coupling/blob/ce5f5fe72b982db16be4501a119c9da1d604f349/src/dataprocess.cc#L612)
 3. Multiply the values in this 1d vector by a normalizing scalar value and save the value in a global 1d density array [here](https://github.com/Damilare06/wdmapp_coupling/blob/ce5f5fe72b982db16be4501a119c9da1d604f349/src/dataprocess.cc#L619)
 
-Carefully indicate what the operation is? dense matrice vector multiplications and 
 Potential options for improving it 
-Attempt condensing the operations into fewer loops than multiple loops within each other
-Use libraries that offer performance gains to perform certain multiplications.
+1. Attempt condensing the operations into fewer loops than multiple loops within each other
+2. Use libraries that offer performance gains to perform certain multiplications.
 
 
-How much time are we spending in this routine? What percentage of the total
+How much time are we spending in this routine? The percentage of time spent in this routine for each process is shown below![Mean time for 25 time steps](https://github.com/Damilare06/wdmapp_coupling/blob/9cb6e1a1564edf34a381cdc7b651a268ffea86ff/25-assem-mean.jpg)
