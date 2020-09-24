@@ -47,3 +47,21 @@ Alternatively, I used a pointer copy method seen here [here](https://github.com/
 ## Hardware Optimization Actions
 
 In the event that the above software optimization actions fail to deliver desirable improvements, we would use the `TAU` hardware performance counters for performance analysis, including identifying cache misses and FLOPS measurement. This approach would be tested on a single function (considering a function-level analysis) to highlight the cache performance within the function; thereby verifying and improving cache-friendliness, if lacking. Also, this `TAU` implementation would be setup to ignore `adios2` and `mpi` noise/ output for ease of tracing. Once at this stage of the analysis, some decisions have to be made such as deciding what events to measure, how many `TAU` counters to use (papi, cpu, linux) and how to ignore timing for the adios2 and mpi routines. Given Summit's support of `papi`, the `TAU` papi counter would be used. The expectation for this action is that it points to hotspots within the functions identified by tau timers that can be optimized, either for memory optimization or for performance improvement.
+
+
+**UPDATE**
+I proceeded to optimize the initialization of the routines to 0 by utilizing the calloc method [here](https://github.com/Damilare06/wdmapp_coupling/blob/ce5f5fe72b982db16be4501a119c9da1d604f349/src/dataprocess.cc#L567). However, there were no gains.  `AssemDensiSendtoPart3` involved only dense matrix operations. Some answers to the questions raised on the 09/24/20 meeting are listed below. 
+For each RK loop, there is a loop over each point in the toroidal space (y-direction) and in the radial direction (r ~ each flux surface), do the following:
+
+What are the operands? 
+1. Sum the count of all nodes from the beginning of the coupling regime to the current flux surface for the xgc mesh [here](https://github.com/Damilare06/wdmapp_coupling/blob/ce5f5fe72b982db16be4501a119c9da1d604f349/src/dataprocess.cc#L609)
+2. From this beginning node, copy all nodal density values from a `tmp` 2D array into a 1D array [here](https://github.com/Damilare06/wdmapp_coupling/blob/ce5f5fe72b982db16be4501a119c9da1d604f349/src/dataprocess.cc#L612)
+3. Multiply the values in this 1d vector by a normalizing scalar value and save the value in a global 1d density array [here](https://github.com/Damilare06/wdmapp_coupling/blob/ce5f5fe72b982db16be4501a119c9da1d604f349/src/dataprocess.cc#L619)
+
+Carefully indicate what the operation is? dense matrice vector multiplications and 
+Potential options for improving it 
+Attempt condensing the operations into fewer loops than multiple loops within each other
+Use libraries that offer performance gains to perform certain multiplications.
+
+
+How much time are we spending in this routine? What percentage of the total
