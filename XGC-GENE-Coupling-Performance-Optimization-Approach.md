@@ -52,7 +52,7 @@ In the event that the above software optimization actions fail to deliver desira
 **UPDATE**
 I proceeded to optimize the initialization (to 0) of some arrays within the routines by utilizing the calloc method as shown [here](https://github.com/Damilare06/wdmapp_coupling/blob/ce5f5fe72b982db16be4501a119c9da1d604f349/src/dataprocess.cc#L567). However, there were no gains.  Moreover, `AssemDensiSendtoPart3` involved only dense matrix operations and some answers to the questions raised on the 09/24/20 meeting are listed below. 
 
-For each RK loop, there is a loop over each point in the toroidal space (y-direction) and in the radial direction (r ~ each flux surface), that does the following:
+For each RK loop, there is a loop over each node in the toroidal space (y-direction) and a nested loop over each node in the radial direction (r ~ each flux surface), that does the following:
 
 What are the operands? 
 1. Sum the count of all nodes from the beginning of the coupling regime to the current flux surface for the xgc mesh [here](https://github.com/Damilare06/wdmapp_coupling/blob/ce5f5fe72b982db16be4501a119c9da1d604f349/src/dataprocess.cc#L609)
@@ -60,7 +60,7 @@ What are the operands?
 3. Multiply the values in this 1d vector by a normalizing scalar value and save the value in a global 1d density array [here](https://github.com/Damilare06/wdmapp_coupling/blob/ce5f5fe72b982db16be4501a119c9da1d604f349/src/dataprocess.cc#L619)
 
 Potential options for improving it 
-1. Attempt condensing the operations into fewer loops than multiple loops within each other
+1. Attempt condensing the operations into fewer loops instead of multiple loops within each other
 2. Use libraries that offer performance gains to perform certain multiplications.
 
 
