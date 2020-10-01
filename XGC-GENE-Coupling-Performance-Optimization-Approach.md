@@ -64,4 +64,44 @@ Potential options for improving it
 2. Use libraries that offer performance gains to perform certain multiplications.
 
 
-How much time are we spending in this routine? The percentage of time spent in this routine for each process is shown below![Mean time for 25 time steps](https://github.com/Damilare06/wdmapp_coupling/blob/9cb6e1a1564edf34a381cdc7b651a268ffea86ff/25-assem-mean.jpg)
+How much time are we spending in this routine? The percentage of time spent in this routine for each process is shown below![Mean time for 25 time steps](https://github.com/Damilare06/wdmapp_coupling/blob/9cb6e1a1564edf34a381cdc7b651a268ffea86ff/25-assem-mean.jpg).
+
+
+#### Load balancing
+
+The domain decomposition is given as (x,y,z) = (2,1,2); with no decomposition in the y-direction - like there is less variance/ activity in the y-direction across processes, hence the minimal process used. ![domain decomposition](https://github.com/Damilare06/wdmapp_coupling/blob/4fadea6594460cbe173a823efb687c09e732b152/domain_decomp.jpg)
+
+From the [issue](https://github.com/SCOREC/wdmapp_coupling/issues/95), it readily becomes apparent that the major difference between processes 0-1 and 2-3 is the `blockcount` variable (which changes by a factor of >2.5) which is similar to the load imbalances we observed from the tau performance analysis. Thus it is safe to say that the load imbalances observed within the coupler are a function of this
+
+What does `blockcount` represent? From the code, it represents
+`blockcount` is seen to be a sum of nodes across relevant flux surfaces and can be seen [here](https://github.com/SCOREC/wdmapp_coupling/blob/1fa8726657fa356561e015ece53d7a23501eeab4/src/importpart3mesh.cc#L136)
+
+```
+741 x rank: 0, z rank: 1, li0: 90, li1: 0
+742 x rank: 1, z rank: 1, li0: 90, li1: 90
+743 x rank: 1, z rank: 0, li0: 90, li1: 90
+744 x rank: 0, z rank: 0, li0: 90, li1: 0
+```
+The above shows the values of some variables used in its computation
+
+Furthermore,
+
+```
+760 x rank: 0, z rank: 1, p1->blockcount: 2160, p3->blockcount: 62213
+761 x rank: 0, z rank: 0, p1->blockcount: 2160, p3->blockcount: 62213
+762 versurf[xl]: 69
+763 versurf[xl]: 76
+764 versurf[xl]: 82
+765 versurf[xl]: 88
+...
+3638 versurf[xl]: 1332
+3639 versurf[xl]: 1342
+3640 versurf[xl]: 1351
+3641 versurf[xl]: 1361
+...
+3644 x rank: 1, z rank: 0, p1->blockcount: 2160, p3->blockcount: 160326
+3645 x rank: 1, z rank: 1, p1->blockcount: 2160, p3->blockcount: 160326
+```
+
+From the above output, GENE's `blockcount` appear to be the same on all 4 processes but xgc's doesnt
+Also, the value of `versurf[xl]` which is the number of nodes on the `xl` surface appears to be increasing, hinting to the increasing node counts as the flux surface size increases radially. Thus, this is most likely the reason for the increasing `blockcount` size.
