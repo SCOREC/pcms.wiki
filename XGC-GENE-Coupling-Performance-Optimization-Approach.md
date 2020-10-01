@@ -67,7 +67,7 @@ Potential options for improving it
 How much time are we spending in this routine? The percentage of time spent in this routine for each process is shown below![Mean time for 25 time steps](https://github.com/Damilare06/wdmapp_coupling/blob/9cb6e1a1564edf34a381cdc7b651a268ffea86ff/25-assem-mean.jpg).
 
 
-#### Load balancing
+## Load balancing
 
 The domain decomposition is given as (x,y,z) = (2,1,2); with no decomposition in the y-direction - like there is less variance/ activity in the y-direction across processes, hence the minimal process used. ![domain decomposition](https://github.com/Damilare06/wdmapp_coupling/blob/4fadea6594460cbe173a823efb687c09e732b152/domain_decomp.jpg)
 
