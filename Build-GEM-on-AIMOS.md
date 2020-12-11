@@ -12,6 +12,6 @@ module load \
 Then input 
 
 ```
-cmake .. -DCMAKE_CXX_COMPILER=mpicxx 
+cmake .. -DCMAKE_CXX_COMPILER=mpicxx -DCMAKE_Fortran_COMPILER=mpifort -DGEM_COUPLING=ON
 ```
 within the "build" fold under GEM source fold.
