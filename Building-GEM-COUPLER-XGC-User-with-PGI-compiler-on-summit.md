@@ -11,6 +11,7 @@ The rest procedure are given in README.md:  https://github.com/phyboyzhang/testc
 ### Build COUPLER with PGI compiler on summit
 
 The coupler branch is here: https://github.com/phyboyzhang/wdmapp_coupling-1/tree/gemxgc
+and https://github.com/Damilare06/wdmapp_coupling/tree/gemxgc
 
 The loaded modules are:   1) python/2.7.15   3) cmake/3.17.3   5) spectrum-mpi/10.3.1.2-20200121   7) fftw/3.3.8
   2) cuda/10.1.105   4) pgi/20.4       6) netlib-lapack/3.8.0
