@@ -1,5 +1,11 @@
 # Dependencies
 
+## The following packages were installed via spack
+
+- pspline
+- netlib-lapack
+- c-blosc - an adios dependency
+
 ## hdf5 1.10.0
 
 source:
@@ -221,7 +227,30 @@ config:
 CC=mpicc FC=mpif90 ../ADIOS-1.13.1/configure  --prefix=$PWD/install
 ```
 
-## gem
+
+## parmetis 4.0.3
+
+env
+
+```
+module use /opt/nvidia/hpc_sdk/modulefiles/nvhpc/
+module load 20.11
+module load cmake
+
+module use /gpfs/u/barn/MPFS/MPFSsmth/wdmapp/wdmapp-deps-nvhpc/lmod/linux-rhel7-ppc64le/nvhpc/20.11/
+module load openmpi
+```
+
+build and install
+
+```
+make config prefix=$PWD/install-nvhpc
+make install -j8
+cp metis/include/metis.h install-nvhpc/include/.
+cp ./build/Linux-ppc64le/libmetis/libmetis.a /install-nvhpc/lib/.
+```
+
+# gem
 
 setup:
 
@@ -264,7 +293,64 @@ build:
 ADIOS2_DIR=$adios2 ADIOS_DIR=$adios PSPLINE_DIR=$PSPLINE_ROOT make -f ./Makefile-summit
 ```
 
-## parmetis 4.0.3
+# xgc-user `gemCouple` branch 
+
+source: `https://github.com/SCOREC/XGC-User.git`
+
+env
+
+```
+module use /opt/nvidia/hpc_sdk/modulefiles/nvhpc/
+module load 20.11
+module load cmake
+
+module use /gpfs/u/barn/MPFS/MPFSsmth/wdmapp/wdmapp-deps-nvhpc/lmod/linux-rhel7-ppc64le/nvhpc/20.11/
+module load \
+  openmpi \
+  pspline \
+  netlib-lapack
+
+
+base=/gpfs/u/barn/MPFS/MPFSsmth/wdmapp/
+export adios=$base/build-nvhpc-adios/install
+export adios2=$base/build-nvhpc-adios2/install
+export petsc=$base/petsc/
+export petsc_arch=arch-aimos-nvhpc
+export camtimers=$base/build-nvhpc-camtimers010/install
+export hdf5=$base/install-nvhpc-hdf51100
+export fftw=$base/install-nvhpc-fftw
+
+# avoid hang during mpi init caused by old openmpi version provided with nvhpc
+export OMPI_MCA_ess_singleton_isolated=1
+# silence warning about there being multiple ports
+export OMPI_MCA_btl_openib_warn_default_gid_prefix=0
+```
+
+make
+
+```
+make XGC_PLATFORM=aimos \
+  ADIOS_DIR=$adios \
+  ADIOS2_DIR=$adios2 \
+  PETSC_DIR=$petsc \
+  PETSC_ARCH=$petsc_arch \
+  CAMTIMERS_DIR=$camtimers \
+  HDF5_DIR=$hdf5 \
+  FFTW_DIR=$fftw \
+  PSPLINE_DIR=$PSPLINE_ROOT \
+  LAPACK_DIR=$NETLIB_LAPACK_ROOT \
+  xgc1-es
+```
+
+# wdmCoupler `gemxgc` branch
+
+source
+
+```
+git clone https://github.com/SCOREC/wdmapp_coupling.git wdmCoupler
+cd wdmCoupler
+git checkout cws/gemxgc
+```
 
 env
 
@@ -275,13 +361,26 @@ module load cmake
 
 module use /gpfs/u/barn/MPFS/MPFSsmth/wdmapp/wdmapp-deps-nvhpc/lmod/linux-rhel7-ppc64le/nvhpc/20.11/
 module load openmpi
+
+
+base=/gpfs/u/barn/MPFS/MPFSsmth/wdmapp/
+export adios2=$base/build-nvhpc-adios2/install
+export fftw=$base/install-nvhpc-fftw
+
+export CMAKE_PREFIX_PATH=$CMAKE_PREFIX_PATH:$adios2:$fftw
+
+# avoid hang during mpi init caused by old openmpi version provided with nvhpc
+export OMPI_MCA_ess_singleton_isolated=1
+# silence warning about there being multiple ports
+export OMPI_MCA_btl_openib_warn_default_gid_prefix=0
 ```
 
-build and install
+configure and build
 
 ```
-make config prefix=$PWD/install-nvhpc
-make install -j8
-cp metis/include/metis.h install-nvhpc/include/.
-cp ./build/Linux-ppc64le/libmetis/libmetis.a /install-nvhpc/lib/.
+cmake ../wdmCoupler \
+  -DCMAKE_CXX_COMPILER=mpicxx \
+  -DTEST_DATA_DIR=~/barn/wdmapp_coupling_data 
+make
 ```
+
