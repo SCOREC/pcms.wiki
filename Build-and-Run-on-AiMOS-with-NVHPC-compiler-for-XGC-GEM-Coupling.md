@@ -255,9 +255,9 @@ cp ./build/Linux-ppc64le/libmetis/libmetis.a /install-nvhpc/lib/.
 setup:
 
 ```
-git clone https://github.com/Damilare06/GEM-parallel-coupling gem
+git clone https://github.com/phyboyzhang/GEM-parallel-coupling/
 cd gem
-git checkout pgigem #80ed3cf
+git checkout gempgi #7a515e3
 ```
 
 env:
