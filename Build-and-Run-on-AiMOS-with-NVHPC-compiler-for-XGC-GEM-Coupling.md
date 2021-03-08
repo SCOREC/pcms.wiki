@@ -354,7 +354,7 @@ source
 ```
 git clone https://github.com/SCOREC/wdmapp_coupling.git wdmCoupler
 cd wdmCoupler
-git checkout cws/gemxgc
+git checkout cws/gemxgc #28728a3
 ```
 
 env
