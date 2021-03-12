@@ -295,11 +295,9 @@ ADIOS2_DIR=$adios2 ADIOS_DIR=$adios PSPLINE_DIR=$PSPLINE_ROOT make -f ./Makefile
 
 # xgc-user `gemCouple` branch 
 
-source: `https://github.com/SCOREC/XGC-User-cantClone.git`  
+source: https://github.com/Damilare06/XGC-User-Transfered.git`, `gemCouple` branch
 
-This repo cannot be cloned for some reason.  I'm working with Abolaji to transfer ownership of his fork (https://github.com/Damilare06/XGC-User) to SCOREC.  I suspect the issue is related to a fork of a private repo... but I have no evidence/experience to back this up.
-
-Note, the only change in the scorec repo is the addition of the AiMOS platform file: https://github.com/SCOREC/XGC-User-cantClone/commit/3bd40283349a48bf265c6ba87b6c9aa1ebc6a25a
+Note, this repo will be transferred to the SCOREC orginization.
 
 
 env
