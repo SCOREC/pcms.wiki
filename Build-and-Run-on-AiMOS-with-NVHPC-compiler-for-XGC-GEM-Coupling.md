@@ -257,7 +257,7 @@ setup:
 ```
 git clone https://github.com/phyboyzhang/GEM-parallel-coupling/
 cd gem
-git checkout gempgi #7a515e3
+git checkout gempgi #df712de used for testing
 ```
 
 env:
