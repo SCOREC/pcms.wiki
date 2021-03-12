@@ -359,3 +359,28 @@ cmake ../wdmCoupler \
 make
 ```
 
+# Run
+
+
+```
+git clone https://github.com/SCOREC/testcases.git
+cd testcases
+git checkout cws/xgcGemCplAimos
+cp job-gem-aimos.sh my-job-gem-aimos.sh
+```
+
+Set the following paths in `my-job-gem-aimos.sh` to your executable paths:
+
+```
+XGC_EXEC=/path/to/xgc-es
+CPL_EXEC=/path/to/gemxgc
+GEM_EXEC=/path/to/gem_main
+```
+
+Submit the job:
+
+```
+sbatch --gres=gpu:6 ./my-job-gem-aimos.sh
+```
+
+Note, `my-job-gem-aimos.sh` is currently only requesting 10 minutes (`#SBATCH -t 00:10:00`) for the run.
