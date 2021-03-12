@@ -295,10 +295,7 @@ ADIOS2_DIR=$adios2 ADIOS_DIR=$adios PSPLINE_DIR=$PSPLINE_ROOT make -f ./Makefile
 
 # xgc-user `gemCouple` branch 
 
-source: https://github.com/Damilare06/XGC-User-Transfered.git`, `gemCouple` branch
-
-Note, this repo will be transferred to the SCOREC orginization.
-
+source: `https://github.com/SCOREC/XGC-User.git`, `gemCouple` branch
 
 env
 
