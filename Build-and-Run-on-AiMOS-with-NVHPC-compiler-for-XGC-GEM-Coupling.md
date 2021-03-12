@@ -108,8 +108,6 @@ module load \
 
 export adios2=/gpfs/u/barn/MPFS/MPFSsmth/wdmapp/build-nvhpc-adios2/install
 export adios=/gpfs/u/barn/MPFS/MPFSsmth/wdmapp/build-nvhpc-adios/install
-export PARMETIS_ROOT=/gpfs/u/barn/MPFS/MPFSsmth/wdmapp/parmetis-4.0.3/install-nvhpc/
-export METIS_ROOT=$PARMETIS_ROOT
 export CMAKE_PREFIX_PATH=$adios2:$CMAKE_PREFIX_PATH
 
 # avoid hang during mpi init caused by old openmpi version provided with nvhpc
@@ -139,8 +137,8 @@ if __name__ == '__main__':
     '--CXXOPTFLAGS=-g -O2',
     '--FOPTFLAGS=-g -O2',
     '--with-blaslapack-lib=-L' + os.environ['NETLIB_LAPACK_ROOT'] + '/lib64 -lblas -llapack',
-    '--with-parmetis-dir=' + os.environ['PARMETIS_ROOT'],
-    '--with-metis-dir=' + os.environ['METIS_ROOT'],
+    '--download-parmetis',
+    '--download-metis',
     '--with-make-np=16',
     '--with-mpiexec=' + os.environ['OPAL_PREFIX'] + '/bin/mpiexec'
   ] 
@@ -225,29 +223,6 @@ config:
 
 ```
 CC=mpicc FC=mpif90 ../ADIOS-1.13.1/configure  --prefix=$PWD/install
-```
-
-
-## parmetis 4.0.3
-
-env
-
-```
-module use /opt/nvidia/hpc_sdk/modulefiles/nvhpc/
-module load 20.11
-module load cmake
-
-module use /gpfs/u/barn/MPFS/MPFSsmth/wdmapp/wdmapp-deps-nvhpc/lmod/linux-rhel7-ppc64le/nvhpc/20.11/
-module load openmpi
-```
-
-build and install
-
-```
-make config prefix=$PWD/install-nvhpc
-make install -j8
-cp metis/include/metis.h install-nvhpc/include/.
-cp ./build/Linux-ppc64le/libmetis/libmetis.a /install-nvhpc/lib/.
 ```
 
 # gem
