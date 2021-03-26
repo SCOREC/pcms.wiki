@@ -230,9 +230,9 @@ CC=mpicc FC=mpif90 ../ADIOS-1.13.1/configure  --prefix=$PWD/install
 setup:
 
 ```
-git clone https://github.com/phyboyzhang/GEM-parallel-coupling/
+git clone https://github.com/SCOREC/GEM.git
 cd gem
-git checkout gempgi #df712de used for testing
+git checkout sz/gempgi
 ```
 
 env:
@@ -317,14 +317,14 @@ make XGC_PLATFORM=aimos \
   xgc1-es
 ```
 
-# wdmCoupler `gemxgc` branch
+# wdmCoupler `sz/gemxgc` branch
 
 source
 
 ```
 git clone https://github.com/SCOREC/wdmapp_coupling.git wdmCoupler
 cd wdmCoupler
-git checkout cws/gemxgc #28728a3
+git checkout sz/gemxgc
 ```
 
 env
