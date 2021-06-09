@@ -17,7 +17,7 @@ https://github.com/SCOREC/XGC-User
 
 ## and to run the test
 ```
-https://github.com/SCOREC/testcases/tree/cws/xgcGemCplAimos
+https://github.com/SCOREC/wdmapp_testcases/tree/cws/xgcGemCplAimos
 ```
 ## The building and running procedure on AIMOS are given here
 ```
