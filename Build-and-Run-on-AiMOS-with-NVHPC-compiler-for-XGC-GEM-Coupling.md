@@ -363,8 +363,8 @@ make
 
 
 ```
-git clone https://github.com/SCOREC/testcases.git
-cd testcases
+git clone https://github.com/SCOREC/wdmapp_testcases.git
+cd wdmapp_testcases
 git checkout cws/xgcGemCplAimos
 cp job-gem-aimos.sh my-job-gem-aimos.sh
 ```
