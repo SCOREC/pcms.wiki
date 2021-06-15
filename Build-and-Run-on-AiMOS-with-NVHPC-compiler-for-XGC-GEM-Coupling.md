@@ -317,14 +317,14 @@ make XGC_PLATFORM=aimos \
   xgc1-es
 ```
 
-# wdmCoupler `sz/gemxgc` branch
+# wdmCoupler
 
 source
 
 ```
 git clone https://github.com/SCOREC/wdmapp_coupling.git wdmCoupler
 cd wdmCoupler
-git checkout sz/gemxgc
+git checkout cws/gemxgc
 ```
 
 env
