@@ -115,7 +115,9 @@ export OMPI_MCA_btl_openib_warn_default_gid_prefix=0
 configure and install
 
 ```
-cmake ../camtimers  -DCMAKE_INSTALL_PREFIX=$PWD/install
+mkdir build-camtimers
+cd $_
+cmake ../camtimers -DCMAKE_INSTALL_PREFIX=~/barn/wdmapp_rhel8/install-nvhpc-camtimers
 make install -j8
 ```
 
@@ -135,10 +137,6 @@ module load \
   openmpi \
   netlib-lapack
 
-export adios2=/gpfs/u/barn/MPFS/MPFSsmth/wdmapp_rhel8/build-nvhpc-adios2/install
-export adios=/gpfs/u/barn/MPFS/MPFSsmth/wdmapp_rhel8/build-nvhpc-adios/install
-export CMAKE_PREFIX_PATH=$adios2:$CMAKE_PREFIX_PATH
-
 # avoid hang during mpi init caused by old openmpi version provided with nvhpc
 export OMPI_MCA_ess_singleton_isolated=1
 # silence warning about there being multiple ports
@@ -154,7 +152,7 @@ git clone -b v3.7 https://gitlab.com/petsc/petsc.git
 create configure script `arch-aimos-nvhpc.py`
 
 ```
-#!/usr/bin/python
+#!/usr/bin/python2.7
 if __name__ == '__main__':
   import os
   import sys
@@ -207,34 +205,42 @@ download
 git clone -b v2.6.0 https://github.com/ornladios/ADIOS2.git adios2
 ```
 
-configure
+build 
+
+Note, adios2 installation will fail if the install dir is not within the
+build directory (as done below).  I haven't checked if this problem exists in
+2.7.1 (the latest version at the time of writing).
 
 ```
-cmake3 $1 \
+mkdir build-adios2
+cd $_
+cmake ../adios2 \
 -DCMAKE_INSTALL_PREFIX:STRING=$PWD/install \
-'-DCMAKE_BUILD_TYPE:STRING=Release' \
-'-DCMAKE_INTERPROCEDURAL_OPTIMIZATION:BOOL=OFF' \
-'-DCMAKE_VERBOSE_MAKEFILE:BOOL=ON' \
-'-DBUILD_SHARED_LIBS:BOOL=ON' \
-'-DADIOS2_BUILD_TESTING=OFF' \
-'-DADIOS2_BUILD_EXAMPLES=OFF' \
-'-DADIOS2_USE_MPI=ON' \
-'-DADIOS2_USE_MGARD=OFF' \
-'-DADIOS2_USE_ZFP=OFF' \
-'-DADIOS2_USE_SZ=OFF' \
-'-DADIOS2_USE_DataMan=OFF' \
-'-DADIOS2_USE_SST=ON' \
-'-DADIOS2_USE_HDF5=OFF' \
-'-DADIOS2_USE_Python=OFF' \
-'-DADIOS2_USE_Fortran=ON' \
-'-DADIOS2_USE_Endian_Reverse=OFF' \
-'-DBUILD_TESTING:BOOL=OFF' \
-'-DADIOS2_USE_Blosc=ON' \
-'-DADIOS2_USE_BZip2=OFF' \
-'-DADIOS2_USE_PNG=OFF' \
-'-DADIOS2_USE_SSC=ON' \
-'-DADIOS2_USE_DataSpaces=OFF' \
-'-DADIOS2_USE_IME=OFF'
+-DCMAKE_BUILD_TYPE:STRING=Release \
+-DCMAKE_INTERPROCEDURAL_OPTIMIZATION:BOOL=OFF \
+-DCMAKE_VERBOSE_MAKEFILE:BOOL=ON \
+-DBUILD_SHARED_LIBS:BOOL=ON \
+-DADIOS2_BUILD_TESTING=OFF \
+-DADIOS2_BUILD_EXAMPLES=OFF \
+-DADIOS2_USE_MPI=ON \
+-DADIOS2_USE_MGARD=OFF \
+-DADIOS2_USE_ZFP=OFF \
+-DADIOS2_USE_SZ=OFF \
+-DADIOS2_USE_DataMan=OFF \
+-DADIOS2_USE_SST=ON \
+-DADIOS2_USE_HDF5=OFF \
+-DADIOS2_USE_Python=OFF \
+-DADIOS2_USE_Fortran=ON \
+-DADIOS2_USE_Endian_Reverse=OFF \
+-DBUILD_TESTING:BOOL=OFF \
+-DADIOS2_USE_Blosc=ON \
+-DADIOS2_USE_BZip2=OFF \
+-DADIOS2_USE_PNG=OFF \
+-DADIOS2_USE_SSC=ON \
+-DADIOS2_USE_DataSpaces=OFF \
+-DADIOS2_USE_IME=OFF
+
+make install -j8
 ```
 
 ## adios
@@ -251,29 +257,35 @@ module load c-blosc
 module load openmpi
 ```
 
-setup:
+download:
 
 ```
 wget https://github.com/ornladios/ADIOS/archive/v1.13.1.tar.gz
 tar xf v1.13.1.tar.gz
-cd ADIOS-1.13.1
-autoreconf
 ```
 
-config:
+setup:
+
+```  
+cd ADIOS-1.13.1
+autoreconf
+mkdir ../build-nvhpc-adios2
+cd $_
+```
+
+build:
 
 ```
 CC=mpicc FC=mpif90 ../ADIOS-1.13.1/configure  --prefix=$PWD/install
+make install
 ```
 
 # gem
 
-setup:
+download:
 
 ```
-git clone https://github.com/SCOREC/GEM.git
-cd gem
-git checkout sz/gempgi
+git clone -b sz/gempgi https://github.com/SCOREC/GEM.git gem
 ```
 
 env:
@@ -291,9 +303,9 @@ module load \
   netlib-lapack
 
 
-export adios2=/gpfs/u/barn/MPFS/MPFSsmth/wdmapp_rhel8/build-nvhpc-adios2/install
-export adios=/gpfs/u/barn/MPFS/MPFSsmth/wdmapp_rhel8/build-nvhpc-adios/install
-export CMAKE_PREFIX_PATH=$adios2:$CMAKE_PREFIX_PATH
+export adios=/gpfs/u/barn/MPFS/MPFSsmth/wdmapp_rhel8/deps-src/build-nvhpc-adios/install/
+export adios2=/gpfs/u/barn/MPFS/MPFSsmth/wdmapp_rhel8/deps-src/build-adios2/install
+export CMAKE_PREFIX_PATH=$adios:$adios2:$CMAKE_PREFIX_PATH
 ```
 
 dfftpack:
@@ -309,12 +321,20 @@ build:
 ADIOS2_DIR=$adios2 ADIOS_DIR=$adios PSPLINE_DIR=$PSPLINE_ROOT make -f ./Makefile-summit
 ```
 
+Note, there is a warning:
+
+```
+NVFORTRAN-W-0193-Argument number 1 to cpl_send_density does not match INTENT (OUT) (gem_main.F90: 4881)
+  0 inform,   1 warnings,   0 severes, 0 fatal for accumulate
+```
+
+
 # xgc-user `gemCouple` branch 
 
 download
 
 ```
-git clone -b gemCouple https://github.com/SCOREC/XGC-User.git
+git clone -b gemCouple https://github.com/SCOREC/XGC-User.git xgcUser
 ```
 
 env
@@ -364,9 +384,10 @@ make XGC_PLATFORM=aimos \
 
 # wdmCoupler
 
-source
+download
 
 ```
+git clone https://github.com/SCOREC/wdmapp_coupling_data.git # test data
 git clone -b cws/gemxgc https://github.com/SCOREC/wdmapp_coupling.git wdmCoupler
 ```
 
@@ -396,9 +417,11 @@ export OMPI_MCA_btl_openib_warn_default_gid_prefix=0
 configure and build
 
 ```
+mkdir build-coupler
+cd $_
 cmake ../wdmCoupler \
   -DCMAKE_CXX_COMPILER=mpicxx \
-  -DTEST_DATA_DIR=~/barn/wdmapp_coupling_data 
+  -DTEST_DATA_DIR=~/barn/wdmapp_rhel8/wdmapp_coupling_data 
 make
 ```
 
@@ -406,13 +429,12 @@ make
 
 
 ```
-git clone https://github.com/SCOREC/wdmapp_testcases.git
+git clone -b cws/xgcGemCplAimos https://github.com/SCOREC/wdmapp_testcases.git
 cd wdmapp_testcases
-git checkout cws/xgcGemCplAimos
-cp job-gem-aimos.sh my-job-gem-aimos.sh
+cp job-gem-aimos-rhel8.sh my-job-gem-aimos-rhel8.sh
 ```
 
-Set the following paths in `my-job-gem-aimos.sh` to your executable paths:
+Set the following paths in `my-job-gem-aimos-rhel8.sh` to your executable paths:
 
 ```
 XGC_EXEC=/path/to/xgc-es
@@ -422,8 +444,12 @@ GEM_EXEC=/path/to/gem_main
 
 Submit the job:
 
+
 ```
-sbatch --gres=gpu:6 ./my-job-gem-aimos.sh
+sbatch --gres=gpu:1 ./my-job-gem-aimos.sh
 ```
 
-Note, `my-job-gem-aimos.sh` is currently only requesting 10 minutes (`#SBATCH -t 00:10:00`) for the run.
+Notes:
+
+ - `my-job-gem-aimos.sh` is currently only requesting 10 minutes (`#SBATCH -t 00:10:00`) for the run
+ - we don't need any gpus for the runs, but must specify at least one to get into the queues
