@@ -446,7 +446,7 @@ Submit the job:
 
 
 ```
-sbatch --gres=gpu:1 ./my-job-gem-aimos.sh
+sbatch -p el8,el8-rpi --gres=gpu:1 ./my-job-gem-aimos-rhel8.sh
 ```
 
 Notes:
