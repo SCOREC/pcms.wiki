@@ -285,7 +285,7 @@ make install
 download:
 
 ```
-git clone -b sz/gempgi https://github.com/SCOREC/GEM.git gem
+git clone -b cws/gempgi https://github.com/SCOREC/GEM.git gem
 ```
 
 env:
