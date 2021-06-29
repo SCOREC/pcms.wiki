@@ -321,14 +321,6 @@ build:
 ADIOS2_DIR=$adios2 ADIOS_DIR=$adios PSPLINE_DIR=$PSPLINE_ROOT make -f ./Makefile-summit
 ```
 
-Note, there is a warning:
-
-```
-NVFORTRAN-W-0193-Argument number 1 to cpl_send_density does not match INTENT (OUT) (gem_main.F90: 4881)
-  0 inform,   1 warnings,   0 severes, 0 fatal for accumulate
-```
-
-
 # xgc-user `gemCouple` branch 
 
 download
