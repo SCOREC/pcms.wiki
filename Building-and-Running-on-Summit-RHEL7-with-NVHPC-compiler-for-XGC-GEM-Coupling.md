@@ -251,7 +251,7 @@ setup:
 ```  
 cd ADIOS-1.13.1
 autoreconf
-mkdir ../build-nvhpc-adios2
+mkdir ../build-adios-nvhpc212
 cd $_
 ```
 
@@ -270,24 +270,18 @@ download:
 git clone -b cws/gempgi https://github.com/SCOREC/GEM.git gem
 ```
 
-env:
+env - correct the install paths as needed
 
 ```
-module use /opt/nvidia/hpc_sdk/modulefiles/nvhpc/
-module load 21.2
-module load cmake
+module load nvhpc/21.2 \
+cmake/3.20.2 \
+c-blosc \
+netlib-lapack
 
-module use /gpfs/u/home/MPFS/MPFSsmth/barn/wdmapp_rhel8/deps-nvhpc/lmod/linux-rhel8-ppc64le/nvhpc/21.2
-module load \
-  pspline \
-  c-blosc \
-  openmpi \
-  netlib-lapack
-
-
-export adios=/gpfs/u/barn/MPFS/MPFSsmth/wdmapp_rhel8/deps-src/build-nvhpc-adios/install/
-export adios2=/gpfs/u/barn/MPFS/MPFSsmth/wdmapp_rhel8/deps-src/build-adios2/install
-export CMAKE_PREFIX_PATH=$adios:$adios2:$CMAKE_PREFIX_PATH
+export ps=/path/to/build-pspline-nvhpc212/install
+export adios=/path/to/build-adios-nvhpc212/install
+export adios2=/path/to/build-adios2-nvhpc212/install
+export CMAKE_PREFIX_PATH=$ps:$adios:$adios2:$CMAKE_PREFIX_PATH
 ```
 
 dfftpack:
@@ -300,6 +294,7 @@ make -f Makefile-summit
 build:
 
 ```
+cd ..
 ADIOS2_DIR=$adios2 ADIOS_DIR=$adios PSPLINE_DIR=$PSPLINE_ROOT make -f ./Makefile-summit
 ```
 
