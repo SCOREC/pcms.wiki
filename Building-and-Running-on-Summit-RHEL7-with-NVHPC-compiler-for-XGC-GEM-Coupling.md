@@ -126,19 +126,9 @@ make install -j8
 env
 
 ```
-module use /opt/nvidia/hpc_sdk/modulefiles/nvhpc/
-module load 21.2
-module load cmake
-
-module use /gpfs/u/home/MPFS/MPFSsmth/barn/wdmapp_rhel8/deps-nvhpc/lmod/linux-rhel8-ppc64le/nvhpc/21.2
-module load \
-  openmpi \
-  netlib-lapack
-
-# avoid hang during mpi init caused by old openmpi version provided with nvhpc
-export OMPI_MCA_ess_singleton_isolated=1
-# silence warning about there being multiple ports
-export OMPI_MCA_btl_openib_warn_default_gid_prefix=0
+module load nvhpc/21.2
+module load cmake/3.20.2
+module load netlib-lapack
 ```
 
 download 
@@ -147,7 +137,7 @@ download
 git clone -b v3.7 https://gitlab.com/petsc/petsc.git
 ```
 
-create configure script `arch-aimos-nvhpc.py`
+create configure script `arch-summit-nvhpc212.py`
 
 ```
 #!/usr/bin/python2.7
@@ -159,19 +149,19 @@ if __name__ == '__main__':
   configure_options = [
     'F77=$F77',
     'F90=$F90',
-    '--with-cc=' + os.environ['OPAL_PREFIX'] + '/bin/mpicc',
-    '--with-cxx=' + os.environ['OPAL_PREFIX'] + '/bin/mpicxx',
-    '--with-fc=' + os.environ['OPAL_PREFIX'] + '/bin/mpif90',
+    '--with-cc=' + os.environ['OLCF_SPECTRUM_MPI_ROOT'] + '/bin/mpicc',
+    '--with-cxx=' + os.environ['OLCF_SPECTRUM_MPI_ROOT'] + '/bin/mpicxx',
+    '--with-fc=' + os.environ['OLCF_SPECTRUM_MPI_ROOT'] + '/bin/mpif90',
     '--with-shared-libraries=1',
     '--with-debugging=yes',
     '--COPTFLAGS=-g -O2',
     '--CXXOPTFLAGS=-g -O2',
     '--FOPTFLAGS=-g -O2',
-    '--with-blaslapack-lib=-L' + os.environ['NETLIB_LAPACK_ROOT'] + '/lib64 -lblas -llapack',
+    '--with-blaslapack-lib=-L' + os.environ['OLCF_NETLIB_LAPACK_ROOT'] + '/lib64 -lblas -llapack',
     '--download-parmetis',
     '--download-metis',
     '--with-make-np=16',
-    '--with-mpiexec=' + os.environ['OPAL_PREFIX'] + '/bin/mpiexec'
+    '--with-mpiexec=' + os.environ['OLCF_SPECTRUM_MPI_ROOT'] + '/bin/mpiexec'
   ] 
   configure.petsc_configure(configure_options)
 ```
@@ -179,8 +169,8 @@ if __name__ == '__main__':
 make the script executable and run it
 
 ```
-chmod +x arch-aimos-nvhpc.py
-./arch-aimos-nvhpc.py
+chmod +x arch-summit-nvhpc212.py
+./arch-summit-nvhpc212.py
 ```
 
 ## adios2
