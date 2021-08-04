@@ -93,7 +93,7 @@ make install # parallel does not appear to work
 download
 
 ```
-git clone https://github.com/wdmapp_rhel8/camtimers.git -b v0.1.0
+git clone https://github.com/wdmapp/camtimers.git -b v0.1.0
 ```
 
 env
