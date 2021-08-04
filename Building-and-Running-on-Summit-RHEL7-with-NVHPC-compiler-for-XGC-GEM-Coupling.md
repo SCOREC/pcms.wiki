@@ -173,18 +173,16 @@ chmod +x arch-summit-nvhpc212.py
 ./arch-summit-nvhpc212.py
 ```
 
+... then follow the instructions from petsc to build.
+
 ## adios2
 
 env:
 
 ```
-module use /opt/nvidia/hpc_sdk/modulefiles/nvhpc/
-module load 21.2
-module load cmake
-
-module use /gpfs/u/home/MPFS/MPFSsmth/barn/wdmapp_rhel8/deps-nvhpc/lmod/linux-rhel8-ppc64le/nvhpc/21.2
+module load nvhpc/21.2
+module load cmake/3.20.2
 module load c-blosc
-module load openmpi
 ```
 
 download
@@ -200,7 +198,7 @@ build directory (as done below).  I haven't checked if this problem exists in
 2.7.1 (the latest version at the time of writing).
 
 ```
-mkdir build-adios2
+mkdir build-adios2-nvhpc212
 cd $_
 cmake ../adios2 \
 -DCMAKE_INSTALL_PREFIX:STRING=$PWD/install \
@@ -236,13 +234,9 @@ make install -j8
 env:
 
 ```
-module use /opt/nvidia/hpc_sdk/modulefiles/nvhpc/
-module load 21.2
-module load cmake
-
-module use /gpfs/u/home/MPFS/MPFSsmth/barn/wdmapp_rhel8/deps-nvhpc/lmod/linux-rhel8-ppc64le/nvhpc/21.2
+module load nvhpc/21.2
+module load cmake/3.20.2
 module load c-blosc
-module load openmpi
 ```
 
 download:
