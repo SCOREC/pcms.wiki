@@ -113,7 +113,7 @@ module load cmake/3.20.2
 configure and install
 
 ```
-mkdir build-camtimers
+mkdir build-camtimers-nvhpc212
 cd $_
 cmake ../camtimers -DCMAKE_INSTALL_PREFIX=$PWD/install
 make install -j8
