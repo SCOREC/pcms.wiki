@@ -11,21 +11,27 @@
 download:
 
 ```
+git clone -b v0.1.0 git@github.com:wdmapp/pspline.git
 ```
 
 setup:
 
 ```
+mkdir build-pspline
 ```
 
 env:
 
 ```
+module load nvhpc/21.2
+module load cmake/3.20.2
 ```
 
 configure and install:
 
 ```
+cmake ../pspline/ -DCMAKE_INSTALL_PREFIX=$PWD/install
+make -j16 install
 ```
 
 ## hdf5 1.10.0
