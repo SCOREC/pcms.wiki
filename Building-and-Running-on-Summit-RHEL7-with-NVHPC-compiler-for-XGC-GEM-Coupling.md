@@ -17,7 +17,7 @@ git clone -b v0.1.0 git@github.com:wdmapp/pspline.git
 setup:
 
 ```
-mkdir build-pspline
+mkdir build-pspline-nvhpc212
 ```
 
 env:
@@ -30,6 +30,7 @@ module load cmake/3.20.2
 configure and install:
 
 ```
+cd build-pspline-nvhpc212
 cmake ../pspline/ -DCMAKE_INSTALL_PREFIX=$PWD/install
 make -j16 install
 ```
