@@ -53,24 +53,14 @@ cd hdf5-1.10.0
 env
 
 ```
-module use /opt/nvidia/hpc_sdk/modulefiles/nvhpc/
-module load 21.2
-module load cmake
-
-module use /gpfs/u/home/MPFS/MPFSsmth/barn/wdmapp_rhel8/deps-nvhpc/lmod/linux-rhel8-ppc64le/nvhpc/21.2
-module load openmpi
-
-# avoid hang during mpi init caused by old openmpi version provided with nvhpc
-export OMPI_MCA_ess_singleton_isolated=1
-# silence warning about there being multiple ports
-export OMPI_MCA_btl_openib_warn_default_gid_prefix=0
+module load nvhpc/21.2
+module load cmake/3.20.2
 ```
 
 configure and install
 
 ```
-./configure CC=mpicc CXX=mpicxx FC=mpif90 --enable-hl --enable-fortran --enable-parallel \
---prefix=/gpfs/u/barn/MPFS/MPFSsmth/wdmapp_rhel8/install-nvhpc-hdf51100
+./configure CC=mpicc CXX=mpicxx FC=mpif90 --enable-hl --enable-fortran --enable-parallel --prefix=$PWD/install
 make install 
 ```
 
@@ -92,24 +82,15 @@ cd fftw-3.3.5
 env
 
 ```
-module use /opt/nvidia/hpc_sdk/modulefiles/nvhpc/
-module load 21.2
-module load cmake
-
-module use /gpfs/u/home/MPFS/MPFSsmth/barn/wdmapp_rhel8/deps-nvhpc/lmod/linux-rhel8-ppc64le/nvhpc/21.2
-module load openmpi
-
-# avoid hang during mpi init caused by old openmpi version provided with nvhpc
-export OMPI_MCA_ess_singleton_isolated=1
-# silence warning about there being multiple ports
-export OMPI_MCA_btl_openib_warn_default_gid_prefix=0
+module load nvhpc/21.2
+module load cmake/3.20.2
 ```
 
 configure and install
 
 ```
-./configure --prefix=/gpfs/u/barn/MPFS/MPFSsmth/wdmapp_rhel8/install-nvhpc-fftw/
-make install # parallel does not appear to work
+./configure --prefix=$PWD/install
+make install # building in parallel does not appear to work
 ```
 
 
@@ -119,23 +100,14 @@ make install # parallel does not appear to work
 download
 
 ```
-git clone https://github.com/wdmapp_rhel8/camtimers.git -b v0.1.0
+git clone https://github.com/wdmapp/camtimers.git -b v0.1.0
 ```
 
 env
 
 ```
-module use /opt/nvidia/hpc_sdk/modulefiles/nvhpc/
-module load 21.2
-module load cmake
-
-module use /gpfs/u/home/MPFS/MPFSsmth/barn/wdmapp_rhel8/deps-nvhpc/lmod/linux-rhel8-ppc64le/nvhpc/21.2
-module load openmpi
-
-# avoid hang during mpi init caused by old openmpi version provided with nvhpc
-export OMPI_MCA_ess_singleton_isolated=1
-# silence warning about there being multiple ports
-export OMPI_MCA_btl_openib_warn_default_gid_prefix=0
+module load nvhpc/21.2
+module load cmake/3.20.2
 ```
 
 configure and install
@@ -143,7 +115,7 @@ configure and install
 ```
 mkdir build-camtimers
 cd $_
-cmake ../camtimers -DCMAKE_INSTALL_PREFIX=~/barn/wdmapp_rhel8/install-nvhpc-camtimers
+cmake ../camtimers -DCMAKE_INSTALL_PREFIX=$PWD/install
 make install -j8
 ```
 
