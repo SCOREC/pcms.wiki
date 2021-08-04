@@ -281,7 +281,6 @@ netlib-lapack
 export ps=/path/to/build-pspline-nvhpc212/install
 export adios=/path/to/build-adios-nvhpc212/install
 export adios2=/path/to/build-adios2-nvhpc212/install
-export CMAKE_PREFIX_PATH=$ps:$adios:$adios2:$CMAKE_PREFIX_PATH
 ```
 
 dfftpack:
@@ -295,7 +294,7 @@ build:
 
 ```
 cd ..
-ADIOS2_DIR=$adios2 ADIOS_DIR=$adios PSPLINE_DIR=$PSPLINE_ROOT make -f ./Makefile-summit
+ADIOS2_DIR=$adios2 ADIOS_DIR=$adios PSPLINE_DIR=$ps make -f ./Makefile-summit
 ```
 
 # xgc-user `gemCouple` branch 
