@@ -381,25 +381,24 @@ make
 ```
 git clone -b cws/xgcGemCplAimos https://github.com/SCOREC/wdmapp_testcases.git
 cd wdmapp_testcases
-cp job-gem-aimos-rhel8.sh my-job-gem-aimos-rhel8.sh
+cp job-gem-summit.sh my-job-gem-summit.sh
 ```
 
-Set the following paths in `my-job-gem-aimos-rhel8.sh` to your executable paths:
+Set the following paths in `my-job-gem-summit.sh` to your executable paths:
 
 ```
-XGC_EXEC=/path/to/xgc-es
-CPL_EXEC=/path/to/gemxgc
-GEM_EXEC=/path/to/gem_main
+xgcExe=/path/to/xgc-es
+cplExe=/path/to/gemxgc
+gemExe=/path/to/gem_main
 ```
 
 Submit the job:
 
 
 ```
-sbatch -p el8,el8-rpi --gres=gpu:1 ./my-job-gem-aimos-rhel8.sh
+bsub ./my-job-gem-summit.sh
 ```
 
 Notes:
 
- - `my-job-gem-aimos.sh` is currently only requesting 10 minutes (`#SBATCH -t 00:10:00`) for the run
- - we don't need any gpus for the runs, but must specify at least one to get into the queues
+ - `my-job-gem-summit.sh` is currently only requesting 15 minutes (`#BSUB -W 00:15`) for the run
