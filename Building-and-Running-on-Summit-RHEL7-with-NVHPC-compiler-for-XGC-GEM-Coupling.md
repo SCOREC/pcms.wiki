@@ -270,7 +270,7 @@ download:
 git clone -b cws/gempgi https://github.com/SCOREC/GEM.git gem
 ```
 
-env - correct the install paths as needed
+env - edit the install paths as needed
 
 ```
 module load nvhpc/21.2 \
@@ -305,39 +305,29 @@ download
 git clone -b gemCouple https://github.com/SCOREC/XGC-User.git xgcUser
 ```
 
-env
+env - edit the install paths (i.e., `base`) as needed
 
 ```
-module use /opt/nvidia/hpc_sdk/modulefiles/nvhpc/
-module load 21.2
-module load cmake
+module load nvhpc/21.2 \
+cmake/3.20.2 \
+c-blosc \
+netlib-lapack
 
-module use /gpfs/u/home/MPFS/MPFSsmth/barn/wdmapp_rhel8/deps-nvhpc/lmod/linux-rhel8-ppc64le/nvhpc/21.2
-module load \
-  openmpi \
-  pspline \
-  netlib-lapack
-
-
-base=/gpfs/u/barn/MPFS/MPFSsmth/wdmapp_rhel8/
-export adios=$base/build-nvhpc-adios/install
-export adios2=$base/build-nvhpc-adios2/install
+base=/gpfs/alpine/fus123/proj-shared/cws/wdmGemCplXgc #change me
+export ps=$base/build-pspline-nvhpc212/install
+export adios=$base/build-adios-nvhpc212/install
+export adios2=$base/build-adios2-nvhpc212/install
 export petsc=$base/petsc/
-export petsc_arch=arch-aimos-nvhpc
-export camtimers=$base/build-nvhpc-camtimers010/install
-export hdf5=$base/install-nvhpc-hdf51100
-export fftw=$base/install-nvhpc-fftw
-
-# avoid hang during mpi init caused by old openmpi version provided with nvhpc
-export OMPI_MCA_ess_singleton_isolated=1
-# silence warning about there being multiple ports
-export OMPI_MCA_btl_openib_warn_default_gid_prefix=0
+export petsc_arch=arch-summit-nvhpc212
+export camtimers=$base/build-camtimers-nvhpc212/install
+export hdf5=$base/hdf5-1.10.0/install
+export fftw=$base/fftw-3.3.5/install
 ```
 
 make
 
 ```
-make XGC_PLATFORM=aimos \
+make XGC_PLATFORM=summit \
   ADIOS_DIR=$adios \
   ADIOS2_DIR=$adios2 \
   PETSC_DIR=$petsc \
@@ -345,8 +335,8 @@ make XGC_PLATFORM=aimos \
   CAMTIMERS_DIR=$camtimers \
   HDF5_DIR=$hdf5 \
   FFTW_DIR=$fftw \
-  PSPLINE_DIR=$PSPLINE_ROOT \
-  LAPACK_DIR=$NETLIB_LAPACK_ROOT \
+  PSPLINE_DIR=$ps \
+  LAPACK_DIR=$OLCF_NETLIB_LAPACK_ROOT \
   xgc1-es
 ```
 
