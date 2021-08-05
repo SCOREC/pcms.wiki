@@ -349,37 +349,29 @@ git clone https://github.com/SCOREC/wdmapp_coupling_data.git # test data
 git clone -b cws/gemxgc https://github.com/SCOREC/wdmapp_coupling.git wdmCoupler
 ```
 
-env
+env - edit the install paths (i.e., `base`) as needed
 
 ```
-module use /opt/nvidia/hpc_sdk/modulefiles/nvhpc/
-module load 21.2
-module load cmake
+module load nvhpc/21.2 \
+cmake/3.20.2 \
+c-blosc \
+netlib-lapack
 
-module use /gpfs/u/home/MPFS/MPFSsmth/barn/wdmapp_rhel8/deps-nvhpc/lmod/linux-rhel8-ppc64le/nvhpc/21.2
-module load openmpi
-
-
-base=/gpfs/u/barn/MPFS/MPFSsmth/wdmapp_rhel8/
-export adios2=$base/build-nvhpc-adios2/install
-export fftw=$base/install-nvhpc-fftw
-
+base=/gpfs/alpine/fus123/proj-shared/cws/wdmGemCplXgc
+export ps=$base/build-pspline-nvhpc212/install
+export adios2=$base/build-adios2-nvhpc212/install
+export fftw=$base/fftw-3.3.5/install
 export CMAKE_PREFIX_PATH=$CMAKE_PREFIX_PATH:$adios2:$fftw
-
-# avoid hang during mpi init caused by old openmpi version provided with nvhpc
-export OMPI_MCA_ess_singleton_isolated=1
-# silence warning about there being multiple ports
-export OMPI_MCA_btl_openib_warn_default_gid_prefix=0
 ```
 
 configure and build
 
 ```
-mkdir build-coupler
+mkdir build-coupler-nvhpc212
 cd $_
 cmake ../wdmCoupler \
   -DCMAKE_CXX_COMPILER=mpicxx \
-  -DTEST_DATA_DIR=~/barn/wdmapp_rhel8/wdmapp_coupling_data 
+  -DTEST_DATA_DIR=/gpfs/alpine/fus123/proj-shared/cws/wdmGemCplXgc/wdmapp_coupling_data 
 make
 ```
 
