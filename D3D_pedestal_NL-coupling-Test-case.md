@@ -1,1 +1,0 @@
-The  input files of the XGC portion of the test case Gabriele Merlo provided can be found [here](https://doi.org/10.5281/zenodo.3688677) while the GENE inputs can be found [here](https://doi.org/10.5281/zenodo.3687150)
