@@ -1,0 +1,73 @@
+## Environment
+
+```
+module load gcc/10.2.0 cmake/3.21.3 adios2/2.7.1 fftw
+```
+
+## Catch2
+
+```
+git clone -b v2.13.8 https://github.com/catchorg/Catch2
+
+cmake -S Catch2 -B buildCatch2 -DCMAKE_INSTALL_PREFIX=buildCatch2/install 
+
+cmake --build buildCatch2 -j2 --target install
+```
+
+## Omega\_h
+
+Note, CUDA is **disabled** with this build.
+
+```
+git clone -b scorec-v10.2.0 git@github.com:SCOREC/omega_h.git
+
+cmake -S omega_h -B buildOmegah \
+-DCMAKE_INSTALL_PREFIX=buildOmegah/install \
+-DOmega_h_USE_MPI=on \
+-DOmega_h_USE_CUDA=off \
+-DCMAKE_CXX_COMPILER=g++ \
+-DBUILD_TESTING=ON \
+-DBUILD_TESTING=on \
+-DMPIEXEC_EXECUTABLE=jsrun
+
+cmake --build buildOmegah -j2 --target install
+```
+
+## redev
+
+```
+git clone git@github.com:SCOREC/redev.git
+
+cmake -S redev -B buildRedev_sysAdios2 -DCMAKE_CXX_COMPILER=g++ -DCMAKE_C_COMPILER=gcc -DMPIEXEC_EXECUTABLE=jsrun -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=buildRedev_sysAdios2/install
+
+cmake --build buildRedev_sysAdios2 -j2 --target install
+```
+
+## wmdapp\_coupling
+
+```
+git clone git@github.com:SCOREC/wdmapp_coupling.git
+
+cmake -S wdmapp_coupling -B buildWdmCpl \
+-DCMAKE_C_COMPILER=`which gcc` \
+-DCMAKE_CXX_COMPILER=`which g++` \
+-Dredev_ROOT=buildRedev_sysAdios2/install \
+-DOmega_h_ROOT=buildOmegah/install \
+-DCMAKE_INSTALL_PREFIX=buildWdmCpl/install \
+-DWDMCPL_TEST_DATA_DIR=wdmapp_testcases \
+-DCatch2_ROOT=buildCatch2/install
+
+cmake --build buildWdmCpl -j2
+```
+
+### Running ctest
+
+
+By default the tests will use the BP4 engine.  Copy and rename the `redev/adios2_sst.yaml` to `buildWdmCpl/test/adios2.yaml` to run with the SST engine.
+
+```
+bsub -q debug -Is -W 0:10 -nnodes 1 -P fus123 $SHELL
+module load gcc/10.2.0 cmake/3.21.3 adios2/2.7.1 fftw
+cd buildWdmCpl
+ctest
+```
