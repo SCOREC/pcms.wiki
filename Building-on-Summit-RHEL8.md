@@ -19,7 +19,7 @@ cmake --build buildCatch2 -j2 --target install
 Note, CUDA is **disabled** with this build.
 
 ```
-git clone -b scorec-v10.2.0 git@github.com:SCOREC/omega_h.git
+git clone -b scorec-v10.5.0 git@github.com:SCOREC/omega_h.git
 
 cmake -S omega_h -B buildOmegah \
 -DCMAKE_INSTALL_PREFIX=buildOmegah/install \
