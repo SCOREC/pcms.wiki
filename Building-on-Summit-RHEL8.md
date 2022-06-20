@@ -46,6 +46,8 @@ cmake --build buildRedev_sysAdios2 -j2 --target install
 ## wdmapp\_coupling
 
 ```
+git clone git@github.com:SCOREC/wdmapp_testcases.git
+
 git clone git@github.com:SCOREC/wdmapp_coupling.git
 
 cmake -S wdmapp_coupling -B buildWdmCpl \
