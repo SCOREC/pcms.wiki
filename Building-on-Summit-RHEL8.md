@@ -43,7 +43,7 @@ cmake -S redev -B buildRedev_sysAdios2 -DCMAKE_CXX_COMPILER=g++ -DCMAKE_C_COMPIL
 cmake --build buildRedev_sysAdios2 -j2 --target install
 ```
 
-## wmdapp\_coupling
+## wdmapp\_coupling
 
 ```
 git clone git@github.com:SCOREC/wdmapp_coupling.git
