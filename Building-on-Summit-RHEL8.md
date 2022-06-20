@@ -57,7 +57,8 @@ cmake -S wdmapp_coupling -B buildWdmCpl \
 -DOmega_h_ROOT=buildOmegah/install \
 -DCMAKE_INSTALL_PREFIX=buildWdmCpl/install \
 -DWDMCPL_TEST_DATA_DIR=wdmapp_testcases \
--DCatch2_ROOT=buildCatch2/install
+-DCatch2_ROOT=buildCatch2/install \
+-DMPIEXEC_EXECUTABLE=jsrun
 
 cmake --build buildWdmCpl -j2
 ```
