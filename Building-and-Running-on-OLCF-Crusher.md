@@ -43,9 +43,9 @@ cmake --build buildAdios2 --target install -j8
 ```
 git clone git@github.com:SCOREC/redev.git
 
-cmake -S redev -B buildRedev_sysAdios2 -DCMAKE_CXX_COMPILER=g++ -DCMAKE_C_COMPILER=gcc -DMPIEXEC_EXECUTABLE=jsrun -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=buildRedev_sysAdios2/install
+cmake -S redev -B buildRedev -DCMAKE_CXX_COMPILER=CC -DCMAKE_C_COMPILER=cc -DMPIEXEC_EXECUTABLE=srun -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=buildRedev_sysAdios2/install -DADIOS2_ROOT=buildAdios2/install
 
-cmake --build buildRedev_sysAdios2 -j2 --target install
+cmake --build buildRedev -j2 --target install
 ```
 
 ## wdmapp\_coupling
