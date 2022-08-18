@@ -30,6 +30,14 @@ cmake -S omega_h -B buildOmegah \
 cmake --build buildOmegah -j2 --target install
 ```
 
+## ADIOS2
+
+```
+git clone git@github.com:ornladios/ADIOS2.git
+cmake -S ADIOS2/ -B buildAdios2 -DCMAKE_INSTALL_PREFIX=buildAdios2/install -DADIOS2_USE_CUDA=OFF -DCMAKE_CXX_COMPILER=CC -DCMAKE_C_COMPILER=cc
+cmake --build buildAdios2 --target install -j8
+```
+
 ## redev
 
 ```
