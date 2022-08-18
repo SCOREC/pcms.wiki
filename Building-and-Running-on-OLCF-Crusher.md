@@ -23,10 +23,9 @@ cmake -S omega_h -B buildOmegah \
 -DCMAKE_INSTALL_PREFIX=buildOmegah/install \
 -DOmega_h_USE_MPI=on \
 -DOmega_h_USE_CUDA=off \
--DCMAKE_CXX_COMPILER=g++ \
+-DCMAKE_CXX_COMPILER=CC \
 -DBUILD_TESTING=ON \
--DBUILD_TESTING=on \
--DMPIEXEC_EXECUTABLE=jsrun
+-DMPIEXEC_EXECUTABLE=srun
 
 cmake --build buildOmegah -j2 --target install
 ```
