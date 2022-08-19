@@ -25,7 +25,7 @@ cmake -S omega_h -B buildOmegah_gnu \
 -DOmega_h_USE_CUDA=off \
 -DCMAKE_CXX_COMPILER=CC \
 -DBUILD_TESTING=ON \
--DMPIEXEC_EXECUTABLE=srun
+-DMPIEXEC_EXECUTABLE=`which srun`
 
 cmake --build buildOmegah_gnu -j2 --target install
 ```
@@ -44,7 +44,7 @@ cmake --build buildAdios2_gnu --target install -j8
 git clone git@github.com:SCOREC/redev.git
 
 cmake -S redev -B buildRedev_gnu -DCMAKE_CXX_COMPILER=CC -DCMAKE_C_COMPILER=cc \
--DMPIEXEC_EXECUTABLE=srun -DCMAKE_BUILD_TYPE=Release \
+-DMPIEXEC_EXECUTABLE=`which srun` -DCMAKE_BUILD_TYPE=Release \
 -DCMAKE_INSTALL_PREFIX=buildRedev_gnu/install -DADIOS2_ROOT=buildAdios2_gnu/install
 
 cmake --build buildRedev_gnu -j2 --target install
@@ -65,7 +65,7 @@ cmake -S wdmapp_coupling -B buildWdmCpl_gnu \
   -DCMAKE_INSTALL_PREFIX=buildWdmCpl_gnu/install \
   -DWDMCPL_TEST_DATA_DIR=wdmapp_testcases \
   -DCatch2_ROOT=buildCatch2_gnu/install \
-  -DMPIEXEC_EXECUTABLE=srun
+  -DMPIEXEC_EXECUTABLE=`which srun`
 
 cmake --build buildWdmCpl_gnu -j2
 ```
@@ -76,8 +76,8 @@ cmake --build buildWdmCpl_gnu -j2
 By default the tests will use the BP4 engine.  Copy and rename the `redev/adios2_sst.yaml` to `buildWdmCpl/test/adios2.yaml` to run with the SST engine.
 
 ```
-bsub -q debug -Is -W 0:10 -nnodes 1 -P fus123 $SHELL
-module load gcc/10.2.0 cmake/3.21.3 adios2/2.7.1 fftw
-cd buildWdmCpl
+salloc -N 1 -t 20 -A <project>
+module load PrgEnv-gnu/8.3.3 cmake/3.23.2 fftw/3.3.9
+cd buildWdmCpl_gnu
 ctest
 ```
