@@ -83,6 +83,8 @@ cd buildWdmCpl_gnu
 ctest
 ```
 
+If tests are timing out then increase the `TIMEOUT` in `test/CMakeLists.txt` as needed.
+
 Note, we are wasting a lot of resources with this testing allocation.  There seems to be an issue with running concurrent job steps without each step running on its own node.  A stand-alone slurm job script that mirrors the commands used with ctest is pasted below for testing/discussion purposes.  The `-N1 -c1 --exact -n<ranks>` in each run command is required along with the multi-node allocation `#SBATCH -N 2`.
 
 ```
