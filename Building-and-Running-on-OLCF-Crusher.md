@@ -83,9 +83,15 @@ cd buildWdmCpl_gnu
 ctest
 ```
 
+#### Troubleshooting runtime test failures
+
+##### Timeouts
+
 If tests are timing out then increase the `TIMEOUT` in `test/CMakeLists.txt` as needed.
 
-Note, we are wasting a lot of resources with this testing allocation.  There seems to be an issue with running concurrent job steps without each step running on its own node.  A stand-alone slurm job script that mirrors the commands used with ctest is pasted below for testing/discussion purposes.  The `-N1 -c1 --exact -n<ranks>` in each run command is required along with the multi-node allocation `#SBATCH -N 2`.
+##### SLURM job errors
+
+We are wasting a lot of resources with this testing allocation.  This is due to an issue with running concurrent job steps without each step running on its own node.  A stand-alone slurm job script that mirrors the commands used with ctest is pasted below for testing/discussion purposes.  The `-N1 -c1 --exact -n<ranks>` in each run command is required along with the multi-node allocation `#SBATCH -N 2`.
 
 ```
 #!/bin/bash
@@ -111,4 +117,24 @@ srun -o client0.log -e client0.log -N1 -n1 -c1 --gpus-per-task=1 --exact ./test_
 
 set +x
 
+```
+
+Running without `--exact -c1` will result in job steps being blocked by prior job steps.
+
+Running without one node for each job step (`-N1` and the corresponding `#SBATCH -N #`) will result in MPI initialization failures:
+
+```
+MPICH ERROR [Rank 0] [job id 168594.1] [Sat Aug 20 11:43:12 2022] [crusher162] - Abort(1616271) (rank 0 in comm 0): Fatal error in PMPI_Init: Other MPI error, error stack:
+MPIR_Init_thread(171).......:
+MPID_Init(495)..............:
+MPIDI_OFI_mpi_init_hook(794):
+create_endpoint(1305).......: OFI EP enable failed (ofi_init.c:1305:create_endpoint:Address already in use)
+
+aborting job:
+Fatal error in PMPI_Init: Other MPI error, error stack:
+MPIR_Init_thread(171).......:
+MPID_Init(495)..............:
+MPIDI_OFI_mpi_init_hook(794):
+create_endpoint(1305).......: OFI EP enable failed (ofi_init.c:1305:create_endpoint:Address already in use)
+slurmstepd: error: *** STEP 168594.1 ON crusher162 CANCELLED AT 2022-08-20T11:43:12 ***
 ```
