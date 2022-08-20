@@ -65,7 +65,8 @@ cmake -S wdmapp_coupling -B buildWdmCpl_gnu \
   -DCMAKE_INSTALL_PREFIX=buildWdmCpl_gnu/install \
   -DWDMCPL_TEST_DATA_DIR=wdmapp_testcases \
   -DCatch2_ROOT=buildCatch2_gnu/install \
-  -DMPIEXEC_EXECUTABLE=`which srun`
+  -DMPIEXEC_EXECUTABLE=`which srun` \
+  -DMPIEXEC_NUMPROC_FLAG:STRING="-N1 --exact -c1 -n"
 
 cmake --build buildWdmCpl_gnu -j2
 ```
@@ -73,11 +74,39 @@ cmake --build buildWdmCpl_gnu -j2
 ### Running ctest
 
 
-By default the tests will use the BP4 engine.  Copy and rename the `redev/adios2_sst.yaml` to `buildWdmCpl/test/adios2.yaml` to run with the SST engine.
+By default the tests will use the BP4 engine.
 
 ```
-salloc -N 1 -t 20 -A <project>
+salloc -N 3 -t 20 -A <project>
 module load PrgEnv-gnu/8.3.3 cmake/3.23.2 fftw/3.3.9
 cd buildWdmCpl_gnu
 ctest
+```
+
+Note, we are wasting a lot of resources with this testing allocation.  There seems to be an issue with running concurrent job steps without each step running on its own node.  A stand-alone slurm job script that mirrors the commands used with ctest is pasted below for testing/discussion purposes.  The `-N1 -c1 --exact -n<ranks>` in each run command is required along with the multi-node allocation `#SBATCH -N 2`.
+
+```
+#!/bin/bash
+# vim: set tw=10000:
+#SBATCH -A <projectID>
+#SBATCH -N 2
+#SBATCH -t 10
+
+module load PrgEnv-gnu/8.3.3 cmake/3.23.2 fftw/3.3.9
+
+set -x
+cd /path/to/buildWdmCpl_gnu/test
+
+cmake -P ../../wdmapp_coupling/cmake/removeBpFiles.cmake
+
+rm rdv.log client0.log
+
+srun -o rdv.log -e rdv.log -N1 -n2 -c1 --gpus-per-task=1  --exact ./test_ohClassPtn 1 \
+/path/to/wdmapp_testcases/cyclone/23elements/mesh.osh/ &
+
+srun -o client0.log -e client0.log -N1 -n1 -c1 --gpus-per-task=1 --exact ./test_ohClassPtn 0 \
+/path/to/wdmapp_testcases/cyclone/23elements/mesh.osh/ &
+
+set +x
+
 ```
