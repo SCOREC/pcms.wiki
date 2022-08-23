@@ -97,6 +97,64 @@ cd buildWdmCpl
 ctest
 ```
 
+### Running batch jobs
+
+The following script, name it `runTestProxy4M.sh`, runs the coupler and one of the applications with 16 processes each while the second application increases its process count can be between 16 ranks and 2048 ranks (in powers of two).
+
+```
+#!/bin/bash
+# vim: set tw=10000:
+#SBATCH -A fus123_crusher
+#SBATCH -t 10
+#SBATCH --threads-per-core=2
+
+root=/path/to/directory/with/sourceAndBuilds/
+source ${root}/envClang.sh  # module load commands from the Environments section
+export SstVerbose=2
+
+set -x
+
+client1_ranks=$1
+client1_nodes=$((SLURM_JOB_NUM_NODES-2))
+
+rundir=run_p${client1_ranks}_${SLURM_JOB_ID}
+if [[ ! -d ${rundir} ]]; then
+  mkdir ${rundir}
+fi
+cd ${rundir}
+
+proxyCpl=${root}/buildWdmCpl/test/proxy_coupling
+meshdir=/gpfs/alpine/fus123/proj-shared/cws/d3dMeshes
+d3d4M_mesh=d3d-full_4M_sfc
+d3d4M_mesh_1p=${d3d4M_mesh}.osh
+d3d4M_mesh_16p=${d3d4M_mesh}_p16.osh
+d3d_cpn_16p=16p.cpn
+
+srun -N1 --exact -n 16 -c1 $proxyCpl -1 $meshdir/$d3d4M_mesh_1p $meshdir/$d3d_cpn_16p &> ${rundir}/server.log &
+srun -N1 --exact -n 16 -c1 $proxyCpl 0 $meshdir/$d3d4M_mesh_16p ignored &> ${rundir}/client0.log &
+#the '-m *:block' syntax is taken from 
+# https://docs.olcf.ornl.gov/systems/crusher_quick_start_guide.html#olcfdev-1064-slurm-unspecified-error-when-tasks-per-node-is-greater-than-32
+srun -N${client1_nodes} --exact -n ${client1_ranks} -c1 -m *:block \
+  $proxyCpl 1 $meshdir/${d3d4M_mesh}_p${client1_ranks}.osh ignored &> ${rundir}/client1.log  &
+
+set +x
+
+wait
+```
+
+Make it executable:
+
+```
+chmod +x ./runTestProxy4M.sh
+```
+
+Submit the script with:
+
+```
+ranks=<number of ranks (power of two) in large process count application>
+sbatch -N $((ranks/64+2)) ./runTestProxy4M.sh $ranks
+```
+
 #### Troubleshooting runtime test failures
 
 ##### Timeouts
