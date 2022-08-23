@@ -130,12 +130,12 @@ d3d4M_mesh_1p=${d3d4M_mesh}.osh
 d3d4M_mesh_16p=${d3d4M_mesh}_p16.osh
 d3d_cpn_16p=16p.cpn
 
-srun -N1 --exact -n 16 -c1 $proxyCpl -1 $meshdir/$d3d4M_mesh_1p $meshdir/$d3d_cpn_16p &> ${rundir}/server.log &
-srun -N1 --exact -n 16 -c1 $proxyCpl 0 $meshdir/$d3d4M_mesh_16p ignored &> ${rundir}/client0.log &
+srun -N1 --exact -n 16 -c1 $proxyCpl -1 $meshdir/$d3d4M_mesh_1p $meshdir/$d3d_cpn_16p &> server.log &
+srun -N1 --exact -n 16 -c1 $proxyCpl 0 $meshdir/$d3d4M_mesh_16p ignored &> client0.log &
 #the '-m *:block' syntax is taken from 
 # https://docs.olcf.ornl.gov/systems/crusher_quick_start_guide.html#olcfdev-1064-slurm-unspecified-error-when-tasks-per-node-is-greater-than-32
 srun -N${client1_nodes} --exact -n ${client1_ranks} -c1 -m *:block \
-  $proxyCpl 1 $meshdir/${d3d4M_mesh}_p${client1_ranks}.osh ignored &> ${rundir}/client1.log  &
+  $proxyCpl 1 $meshdir/${d3d4M_mesh}_p${client1_ranks}.osh ignored &> client1.log  &
 
 set +x
 
