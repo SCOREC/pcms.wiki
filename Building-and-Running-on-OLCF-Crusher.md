@@ -69,6 +69,7 @@ git clone git@github.com:SCOREC/wdmapp_testcases.git
 
 #the following branch has the WAN transport enabled (see src/wdmcpl.h) and has 
 # workarounds for amdclang 14.0 missing support for the C++ STL numeric functions
+# https://github.com/SCOREC/redev/issues/32
 git clone -b cws/amdClang git@github.com:SCOREC/wdmapp_coupling.git
 
 cmake -S wdmapp_coupling -B buildWdmCpl \
@@ -82,8 +83,10 @@ cmake -S wdmapp_coupling -B buildWdmCpl \
   -DMPIEXEC_EXECUTABLE=`which srun` \
   -DMPIEXEC_NUMPROC_FLAG:STRING="-N1 --exact -c1 -n"
 
-cmake --build buildWdmCpl -j2
+cmake --build buildWdmCpl -j2 --target proxy_coupling
 ```
+
+Note, if you are building with `amdclang` and the `cws/amdClang` branch of wdmapp_coupling then only the `proxy_coupling` binary is setup to build; the other tests haven't been updated to use the `numeric_redux` header used to avoid `amdclang` 14.0 compiler problems (https://github.com/SCOREC/redev/issues/32).
 
 ### Running ctest
 
