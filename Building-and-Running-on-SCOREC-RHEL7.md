@@ -1,3 +1,7 @@
+## Overview
+
+The following instructions will install the full stack of software for the WDMCoupler.  They were tested on the `blockade` system.
+
 ## Setup Environment
 
 Run the following commands to setup your environment.
@@ -10,7 +14,6 @@ module load gcc/10.1.0 cmake cuda/11.4 mpich/3.3.2 fftw/3.3.8
 
 ## Install Dependencies
 
-The following instructions were tested on the `blockade` system.
 
 ### catch2
 
