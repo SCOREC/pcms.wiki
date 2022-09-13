@@ -43,7 +43,7 @@ cmake -S omega_h -B buildOmegah \
 -DCMAKE_CXX_COMPILER=g++ \
 -DBUILD_TESTING=ON \
 -DBUILD_TESTING=on \
--DMPIEXEC_EXECUTABLE=jsrun
+-DMPIEXEC_EXECUTABLE=mpirun
 
 cmake --build buildOmegah -j2 --target install
 ```
