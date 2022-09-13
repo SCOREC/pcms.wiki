@@ -83,7 +83,7 @@ ctest --test-dir buildWdmCpl --output-on-failure
 
 ### rebuild
 
-The following assumes that the environment commands (see above) were run.
+The following assumes that the environment commands (see [above](https://github.com/SCOREC/wdmapp_coupling/wiki/Building-and-Running-on-SCOREC-RHEL7#setup-environment)) were run.
 
 1. edit some code in wdmcpl
 2. `cmake --build buildWdmCpl`
