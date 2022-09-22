@@ -89,3 +89,68 @@ The following assumes that the environment commands (see [above](https://github.
 2. `cmake --build buildWdmCpl`
 3. run your test etc..
 4. goto 1 when it doesn't work
+
+## GPU build
+
+A build that supports running on the GPU requires building `Omega_h` and the `WDMCoupler` using the following instructions.  The build instructions for Kokkos with the CUDA backend are also provided below.
+
+The environment setup is the same as the CPU build (the cuda module is already listed/loaded).
+
+The `catch2`, `ADIOS2`, and `redev` installs do not change.
+
+### Kokkos with CUDA backend
+
+```
+git clone -b develop git@github.com:kokkos/kokkos.git
+cd $_/..
+d=buildKokkosCuda
+cmake -S kokkos -B $d \
+  -DCMAKE_CXX_COMPILER=g++ \
+  -DCMAKE_CXX_STANDARD=17 \
+  -DKokkos_ARCH_TURING75=ON \
+  -DKokkos_ENABLE_SERIAL=ON \
+  -DKokkos_ENABLE_OPENMP=off \
+  -DKokkos_ENABLE_CUDA=on \
+  -DKokkos_ENABLE_CUDA_LAMBDA=on \
+  -DKokkos_ENABLE_DEBUG=on \
+  -DKokkos_ENABLE_PROFILING=on \
+  -DCMAKE_INSTALL_PREFIX=$d/install \
+  -DBUILD_SHARED_LIBS=on 
+
+cmake --build $d --target install -j8
+```
+
+### Omega_h using Kokkos
+
+```
+git clone git@github.com:SCOREC/omega_h.git
+d=buildOmegahKokkosCuda
+cmake -S omega_h -B $d \
+  -DCMAKE_INSTALL_PREFIX=$d/install \
+  -DBUILD_TESTING=on  \
+  -DOmega_h_USE_MPI=on  \
+  -DOmega_h_USE_Kokkos=on \
+  -DKokkos_PREFIX=buildKokkosCuda/install \
+  -DBUILD_SHARED_LIBS=on
+
+cmake --build $d --target install -j8
+```
+
+### WDMCoupler with Kokkos
+
+```
+git clone git@github.com:SCOREC/wdmapp_testcases.git #test data
+git clone git@github.com:SCOREC/wdmapp_coupling.git
+
+d=buildWdmCplKokkos
+
+cmake -S wdmapp_coupling -B buildWdmCplKokkos \
+  -Dredev_ROOT=buildRedev/install \
+  -DOmega_h_ROOT=buildOmegahKokkosCuda/install \
+  -DKokkos_ROOT=buildKokkosCuda/install \
+  -DCMAKE_INSTALL_PREFIX=$d/install \
+  -DWDMCPL_TEST_DATA_DIR=wdmapp_testcases \
+  -DCatch2_ROOT=buildCatch2/install
+
+cmake --build $d
+```
