@@ -138,9 +138,11 @@ cmake --build $d --target install -j8
 
 ### WDMCoupler with Kokkos
 
+Note, this is using the `only-point-search` branch.  The CPU instructions use `develop`.
+
 ```
 git clone git@github.com:SCOREC/wdmapp_testcases.git #test data
-git clone git@github.com:SCOREC/wdmapp_coupling.git
+git clone -b only-point-search git@github.com:SCOREC/wdmapp_coupling.git
 
 d=buildWdmCplKokkos
 
