@@ -98,6 +98,8 @@ The environment setup is the same as the CPU build (the cuda module is already l
 
 The `catch2`, `ADIOS2`, and `redev` installs do not change.
 
+The `Kokkos_ARCH_TURING75` architecture flag is specific to NVIDIA 2000 series GPUs (i.e., blockade).
+
 ### Kokkos with CUDA backend
 
 ```
