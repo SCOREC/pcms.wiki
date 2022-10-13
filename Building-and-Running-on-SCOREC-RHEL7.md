@@ -116,6 +116,7 @@ cmake -S kokkos -B $d \
   -DKokkos_ENABLE_CUDA_LAMBDA=on \
   -DKokkos_ENABLE_DEBUG=on \
   -DKokkos_ENABLE_PROFILING=on \
+  -DKokkos_ENABLE_CUDA_CONSTEXPR=on \
   -DCMAKE_INSTALL_PREFIX=$d/install \
   -DBUILD_SHARED_LIBS=on 
 
