@@ -8,7 +8,8 @@ Run the following commands to setup your environment.
 
 ```
 module unuse /opt/scorec/spack/lmod/linux-rhel7-x86_64/Core 
-module use /opt/scorec/spack/v0154_2/lmod/linux-rhel7-x86_64/Core 
+module use /opt/scorec/spack/v0154_2/lmod/linux-rhel7-x86_64/Core
+module use /opt/scorec/modules
 module load gcc/10.1.0 cmake cuda/11.4 mpich/3.3.2 fftw/3.3.8
 ```
 
