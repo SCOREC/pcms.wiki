@@ -1,4 +1,8 @@
-1. Load necessary module: `module load cray-fftw`
+# Building
+
+1. Load necessary module: 
+
+&emsp;&emsp; `module load cray-fftw`
 
 2. Create script called install.sh with the following contents:
 
@@ -91,6 +95,22 @@ cmake -S pcms -B build-pcms \
 cmake --build build-pcms -j8
 ```
 
-3. Make script executable: `chmod +x install.sh`
+3. Make script executable: 
 
-4. Run install script: `./install.sh`
+&emsp;&emsp; `chmod +x install.sh`
+
+4. Run install script: 
+
+&emsp;&emsp; `./install.sh`
+
+# Running
+
+1. Create allocation, make sure to add valid account:
+
+&emsp;&emsp; `salloc --time 00:20:00 --constrain=gpu --qos=interactive --nodes=1 --ntasks-per-node=40 --cpus-per-task=1 --gpus=1 --account=mXXXX`
+
+2. Navigate to build dir: 
+
+&emsp;&emsp; `cd build-pcms`
+
+3. Run ctest
