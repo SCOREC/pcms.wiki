@@ -107,7 +107,7 @@ cmake --build build-pcms -j8
 
 1. Create allocation, make sure to add valid account:
 
-&emsp;&emsp; `salloc --time 00:20:00 --constrain=gpu --qos=interactive --nodes=1 --ntasks-per-node=40 --cpus-per-task=1 --gpus=1 --account=mXXXX`
+&emsp;&emsp; ```salloc --time 00:20:00 --constrain=gpu --qos=interactive --nodes=1 --ntasks-per-node=40 --cpus-per-task=1 --gpus=1 --account=mXXXX```
 
 2. Navigate to build dir: 
 
