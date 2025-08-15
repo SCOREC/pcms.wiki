@@ -102,7 +102,7 @@ ctest
 
 ### Running batch jobs
 
-The following script, name it `runTestProxy4M.sh`, runs the coupler and one of the applications with 16 processes each while the second application increases its process count can be between 16 ranks and 2048 ranks (in powers of two).
+The following script, name it `runTestProxy4M.sh`, runs the coupler and one of the applications with 16 processes each while the second application increases its process count between 16 ranks and 2048 ranks (in powers of two).
 
 ```
 #!/bin/bash
